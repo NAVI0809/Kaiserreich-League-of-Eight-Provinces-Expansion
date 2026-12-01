@@ -228,6 +228,9 @@ recruit_character = LEP_gu_zhongxiu
 recruit_character = LEP_zhang_yaozeng
 recruit_character = LEP_wang_jiyan
 
+recruit_character = LEP_yu_chengwan
+recruit_character = LEP_fang_xianjue
+
 ### Admirals ###
 recruit_character = LEP_li_shijia
 recruit_character = LEP_wu_zhennan
@@ -264,6 +267,7 @@ recruit_character = LEP_jiang_kanghu
 
 ### Character Setup ###
 # LEPEXP 
+
 LEP_chu_fucheng = { china_set_character_alignment_chinese_southern_republican = yes }
 LEP_zhou_xundian = { #recruit only by on action event
 	retire = yes

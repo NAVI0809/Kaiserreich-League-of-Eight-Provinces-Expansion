@@ -137,6 +137,24 @@ spriteTypes = {
 	}
 	#zigai 
 	spriteType = {
+		name = "GFX_portrait_LEP_yu_chengwan_army_large"
+		texturefile = "gfx/leaders/LEP/LEP_yu_chengwan_army_large.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_LEP_fang_xianjue_army_large"
+		texturefile = "gfx/leaders/LEP/LEP_fang_xianjue_army_large.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_CHI_wang_yaowu_army_large_LEP"
+		texturefile = "gfx/leaders/LEP/CHI_wang_yaowu_army_large_LEP.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_HNN_song_xilian_army_large_LEP"
+		texturefile = "gfx/leaders/LEP/HNN_song_xilian_army_large_LEP.png"
+	}
+
+
+	spriteType = {
 		name = "GFX_portrait_ANQ_sa_benxin_scientist_large"
 		texturefile = "gfx/leaders/LEP/ANQ_sa_benxin_scientist_large.png"
 	}

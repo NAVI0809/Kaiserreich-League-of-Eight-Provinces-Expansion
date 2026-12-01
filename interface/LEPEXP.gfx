@@ -19,6 +19,13 @@ spriteTypes = {
 		noOfFrames = 2 
 	}
 
+	#unit traits
+	spriteType = {
+		name = "GFX_trait_art_of_defense"
+		texturefile = "gfx/interface/traits/trait_art_of_defense.png"
+		legacy_lazy_load = no
+	}
+
 	#texticons
 	spriteType = {
 		name = "GFX_flag_LEP_nanjing_texticons"

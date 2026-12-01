@@ -258,3 +258,7 @@
  league_generic.16.b: "天照大神保佑"
  devastation_strategic_bombing_disruption: "战略轰炸恐慌"
  devastation_strategic_bombing_disruption_2: "严重战略轰炸恐慌"
+
+ art_of_defense: "誓死坚守"
+ art_of_defense_desc: "§L这名指挥官将纵深防御的艺术发挥到了极致。§!"
+ LEPEXP_defence_in_depth: "纵深防御"

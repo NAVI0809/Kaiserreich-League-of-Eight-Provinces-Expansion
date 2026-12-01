@@ -91,7 +91,7 @@ leader_traits = {
 		}
 	}
 
-	LEPEXP_coastline_defender = { #岸防司令
+	LEPEXP_coastline_defender = { #海军突击队
 		sprite = 9
 		max_dig_in = 4
 		production_speed_coastal_bunker_factor = 0.25
@@ -128,6 +128,25 @@ leader_traits = {
 		breakthrough_factor = 0.1
 		army_artillery_attack_factor = 0.1
 		supply_consumption_factor = 0.05
+		
+		modifier = {
+			fort = {
+				attack = 0.20
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	LEPEXP_defence_in_depth = { #纵深防御
+	    sprite = 9
+		
+		org_loss_at_low_org_factor = -0.15
+		army_defence_factor = 0.10
+		army_retreat_speed_factor = 0.25
+		supply_consumption_factor = -0.05
 		
 		modifier = {
 			fort = {
