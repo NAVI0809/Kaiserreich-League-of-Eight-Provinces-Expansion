@@ -269,6 +269,12 @@ recruit_character = LEP_jiang_kanghu
 # LEPEXP 
 
 LEP_chu_fucheng = { china_set_character_alignment_chinese_southern_republican = yes }
+LEP_yu_chengwan = { #recruit only by event
+	retire = yes
+}
+LEP_fang_xianjue = { #recruit only by event
+	retire = yes
+}
 LEP_zhou_xundian = { #recruit only by on action event
 	retire = yes
 }

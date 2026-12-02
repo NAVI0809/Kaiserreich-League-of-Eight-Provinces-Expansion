@@ -2778,7 +2778,7 @@ characters = {
 			}
 		}
 		corps_commander = {
-			desc = LEP_fang_xianjue_high_command_desc
+			desc = LLEP_yu_chengwan_high_command_desc
 			traits = { 
 				career_officer
 				light_infantry_officer

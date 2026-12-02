@@ -1192,7 +1192,19 @@ LEP_change_clothes_of_generals = {
 			army = { large = GFX_portrait_LEP_liu_qingeng_dem_army_large }
 		}
 	}
-	
+}
+
+LEPEXP_new_lkmt_clothing_effect = {
+		CHI_wang_yaowu = {
+			set_portraits = {
+			    army = { large = GFX_portrait_CHI_wang_yaowu_army_large_LEP }
+		    }
+		}
+		HNN_song_xilian = {
+			set_portraits = {
+			    army = { large = GFX_portrait_HNN_song_xilian_army_large_LEP }
+		    }
+		}
 }
 
 LEP_tianyuan_effect = {

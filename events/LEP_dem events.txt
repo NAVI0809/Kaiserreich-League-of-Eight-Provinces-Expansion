@@ -2035,6 +2035,14 @@ country_event = { #谈判成功
 			}
 			set_country_flag = LEP_bury_the_hatchet_sealed
 		}
+		hidden_effect = {
+			LEP_li_yutang ={
+				unit_leader_event = {
+					id = league_military.8
+					days = 150
+				}
+			}
+		}
 	}
 }
 
@@ -7594,6 +7602,121 @@ country_event = { #国防线成功
 				prioritize_state = yes
 			}
 		}
+	}
+}
+
+unit_leader_event = { #方先觉
+	id = league_military.8
+	title = league_military.8.t
+	desc = league_military.8.d
+	picture = GFX_report_event_generic_east_china_map
+
+	is_triggered_only = yes
+
+	option = {
+		log = "[GetLogInfo]: event league_military.8 option league_military.8.a"
+		name = league_military.8.a
+		LEP_fang_xianjue = { 
+			CHN_recruit_character_effect = yes 
+			custom_effect_tooltip = character_becomes_a_general
+			add_unit_leader_trait = compassionate_leader
+			add_unit_leader_trait = art_of_defense
+		}
+	}
+}
+
+country_event = { #74军
+	id = league_military.9
+	title = league_military.9.t
+	desc = league_military.9.d
+	picture = GFX_report_event_generic_east_china_map
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			every_possible_country = {
+				HNN_song_xilian = { CHN_recruit_character_effect = yes }
+				CHI_wang_yaowu = { CHN_recruit_character_effect = yes  }
+			}
+		}
+	}
+
+	option = {
+		log = "[GetLogInfo]: event league_military.9 option league_military.9.a"
+		name = league_military.9.a
+		add_popularity = {
+			ideology = radical_socialist
+			popularity = 0.02
+		}
+		HNN_song_xilian = { custom_effect_tooltip = character_becomes_a_general }
+		CHI_wang_yaowu = { custom_effect_tooltip = character_becomes_a_general }
+		custom_effect_tooltip = LEPEXP_71_74A_TT
+		manpower = -50000
+		custom_effect_tooltip = tooltip_white_line
+		custom_override_tooltip = {
+			tooltip = {
+				localization_key = tooltip_create_division_template
+				NAME = "League Infantry Division"
+				LINE_1 = { localization_key = line_battalion_tt NAME = infantry ICON = GFX_unit_infantry_icon_small COUNT = 8 }
+				SUPPORT_1 = { localization_key = support_battalion_tt NAME = artillery ICON = GFX_unit_artillery_icon_small }
+				SUPPORT_2 = { localization_key = support_battalion_tt NAME = combat_engineer ICON = GFX_unit_engineer_icon_small }
+			}
+			if = {
+				limit = { has_template = "Bu Chong Shi" }
+				delete_unit_template_and_units = { division_template = "Bu Chong Shi" disband = yes } #no cheating
+			}
+			division_template = {
+				name = "Bu Chong Shi"
+				division_names_group = LEP_INF_01
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 0 y = 3 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 1 y = 3 }
+				}
+				support = {
+					combat_engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+				}
+			}
+		}
+		custom_effect_tooltip = tooltip_white_line
+		custom_override_tooltip = {
+			random_owned_controlled_state = {
+				prioritize = { 613 }
+				create_unit = {
+					division = "name = \"第71军-第36师\" division_template = \"Bu Chong Shi\" start_equipment_factor = 0.5 start_experience_factor = 0.8"
+					owner = ROOT
+				}
+				create_unit = {
+					division = "name = \"第71军-第88师\" division_template = \"Bu Chong Shi\" start_equipment_factor = 0.5 start_experience_factor = 0.8"
+					owner = ROOT
+				}
+				create_unit = {
+					division = "name = \"第71军-第87师\" division_template = \"Bu Chong Shi\" start_equipment_factor = 0.5 start_experience_factor = 0.8"
+					owner = ROOT
+				}
+				create_unit = {
+					division = "name = \"第74军-第51师\" division_template = \"Bu Chong Shi\" start_equipment_factor = 0.5 start_experience_factor = 0.8"
+					owner = ROOT
+				}
+				create_unit = {
+					division = "name = \"第74军-第58师\" division_template = \"Bu Chong Shi\" start_equipment_factor = 0.5 start_experience_factor = 0.8"
+					owner = ROOT
+				}
+				create_unit = {
+					division = "name = \"第74军-第57师\" division_template = \"Bu Chong Shi\" start_equipment_factor = 0.5 start_experience_factor = 0.8"
+					owner = ROOT
+				}
+			}
+		}
+		LEPEXP_new_lkmt_clothing_effect = yes
+		custom_effect_tooltip = tooltip_white_line
 	}
 }
 
