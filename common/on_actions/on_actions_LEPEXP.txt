@@ -2,19 +2,36 @@ on_actions = {
 
     on_daily = {
         effect = {
-            if = {
+            if = { #ACE周训典
                 limit = {
                     tag = LEP
                     has_war_with = JAP
                 }
 
-                random = {
-                    chance = 5
+                LEP = {
+					random = {
+                        chance = 5
 
-                    country_event = {
-                        id = league_military.10
+                        country_event = {
+                            id = league_military.10
+                        }
                     }
-                }
+				}               
+            }
+
+			if = { #王耀武/宋希濂
+                limit = {
+                    tag = LEP
+                    has_war_with = JAP
+					has_character = CHI_song_qingling	
+                }	
+
+				LEP = {
+					country_event = {
+                        id = league_military.9
+						days = 7
+                    }
+				}                
             }
 
             # 联赛战争兜底：参战的中国阵营若没拿到 league_collapse_*，
@@ -39,14 +56,15 @@ on_actions = {
 
 	on_ace_killed = {
 		effect = {
-            if = {
+            if = { #ACE周训典killed 可能失效
                 limit = {
                     FROM = { name = "Zhou" surname = "Xundian" }
                 }
-
-                country_event = {
-                    id = league_military.11
-                }
+				LEP = {
+					country_event = {
+                        id = league_military.11
+                    }
+				}                
             }
         }
 	}

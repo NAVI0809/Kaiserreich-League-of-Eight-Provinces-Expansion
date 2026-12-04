@@ -448,7 +448,7 @@ on_actions = {
 
 			603 = { #Guizhou Province guizhou_province_state
 				set_variable = { 603.chinese_province_state = THIS } #Guiyang
-				set_variable = { 1051.chinese_province_state = THIS } #Guiyang
+				set_variable = { 1051.chinese_province_state = THIS } #Anshun
 				set_variable = { 1052.chinese_province_state = THIS } #Kaili
 			}
 
@@ -483,6 +483,7 @@ on_actions = {
 
 			886 = { #Jilin Province jilin_province_state
 				set_variable = { 717.chinese_province_state = THIS } #Hejiang
+				set_variable = { 885.chinese_province_state = THIS } #Songjiang
 				set_variable = { 886.chinese_province_state = THIS } #Jilin
 				set_variable = { 408.chinese_province_state = THIS } #Vladivostok
 				set_variable = { 409.chinese_province_state = THIS } #Khabarovsk
@@ -494,7 +495,6 @@ on_actions = {
 				set_variable = { 714.chinese_province_state = THIS } #Qiqihar
 				set_variable = { 883.chinese_province_state = THIS } #Aigun
 				set_variable = { 884.chinese_province_state = THIS } #Hulunbuir
-				set_variable = { 885.chinese_province_state = THIS } #Songjiang
 				set_variable = { 560.chinese_province_state = THIS } #Nikolayevsk
 				set_variable = { 561.chinese_province_state = THIS } #Amur
 				set_variable = { 657.chinese_province_state = THIS } #Blagoveshchensk
@@ -2495,23 +2495,12 @@ on_actions = {
 						has_idea = league_collapse_LEP
 					}
 				}
-				# [LEP mod 修复] KR 原写 value = FROM.FROM.state_strategic_value —— state_strategic_value
-				# 是动态变量，运算块里这样读会解析失败（error.log: script_math near line 2499）。
-				# 改为：进 state scope，把动态变量当普通 trigger 用（KR 在事件里就写 state_strategic_value > 89），
-				# 直接给全局 temp 变量赋常量 —— 全程不碰运算块的 limit。
-				set_temp_variable = { change_league_war_morale_by = 5 }
-				FROM.FROM = {
-					if = {
-						limit = { state_strategic_value > 50 }
-						set_temp_variable = { change_league_war_morale_by = 25 }
-					}
-					else_if = {
-						limit = { state_strategic_value > 25 }
-						set_temp_variable = { change_league_war_morale_by = 15 }
-					}
-					else_if = {
-						limit = { state_strategic_value > 10 }
-						set_temp_variable = { change_league_war_morale_by = 10 }
+				set_temp_variable = {
+					change_league_war_morale_by = {
+						value = 5 #base
+						if = { limit = { value = FROM.FROM.state_strategic_value greater_than = 50 } add = 20 } #25
+						else_if = { limit = { value = FROM.FROM.state_strategic_value greater_than = 25 } add = 10 } #15
+						else_if = { limit = { value = FROM.FROM.state_strategic_value greater_than = 10 } add = 5 } #10
 					}
 				}
 				china_update_morale = yes

@@ -10,7 +10,6 @@ add_namespace = league_events
 add_namespace = league_war_character_events
 add_namespace = league_german_influence_events
 
-
 unit_leader_event = {
 	id = league_war_character_events.34 #Sun Liren offers to join CHI
 	title = league_war_character_events.34.t
@@ -55,7 +54,7 @@ unit_leader_event = {
 		name = league_war_character_events.35.a
 		add_political_power = -15
 		custom_effect_tooltip = LEP_recruit_sun_liren_tooltip
-		hidden_effect = { ANQ_sun_liren = { demote_to_general = yes } }
+		ANQ_sun_liren = { demote_to_general = yes }
 	}
 	option = {
 		log = "[GetLogInfo]: event league_war_character_events.35 option league_war_character_events.35.b"
@@ -84,7 +83,7 @@ unit_leader_event = {
 		name = league_war_character_events.36.a
 		add_political_power = -15
 		custom_effect_tooltip = LEP_recruit_sun_liren_tooltip
-		hidden_effect = { ANQ_sun_liren = { demote_to_general = yes } }
+		ANQ_sun_liren = { demote_to_general = yes }
 	}
 	option = {
 		log = "[GetLogInfo]: event league_war_character_events.36 option league_war_character_events.36.b"
@@ -111,7 +110,7 @@ unit_leader_event = {
 		log = "[GetLogInfo]: event league_war_character_events.37 option league_war_character_events.37.a"
 		name = league_war_character_events.37.a
 		add_political_power = -15
-		hidden_effect = { ANQ_ma_dengying = { demote_to_general = yes } }
+		ANQ_ma_dengying = { demote_to_general = yes }
 	}
 	option = {
 		log = "[GetLogInfo]: event league_war_character_events.37 option league_war_character_events.37.b"
@@ -119,206 +118,6 @@ unit_leader_event = {
 		ai_chance = { base = 0 }
 		add_political_power = 15
 		ANQ_ma_dengying = { retire = yes }
-	}
-}
-
-#LEP Collapse Decision/Mission Events
-
-unit_leader_event = { #Jiangxi Governor/Deng Ruzhou is rescued
-	id = league_war_character_events.101
-	title = league_war_character_events.101.t
-	desc = league_war_character_events.101.d
-
-	fire_only_once = yes
-	is_triggered_only = yes
-
-	option = {
-		log = "[GetLogInfo]: event league_war_character_events.101 option league_war_character_events.101.a"
-		name = league_war_character_events.101.a
-		add_political_power = 25
-	}
-}
-
-unit_leader_event = { #Jiangxi Governor/Deng Ruzhou Escapes
-	id = league_war_character_events.102
-	title = league_war_character_events.102.t
-	desc = league_war_character_events.102.d
-
-	fire_only_once = yes
-	is_triggered_only = yes
-
-	option = {
-		log = "[GetLogInfo]: event league_war_character_events.102 option league_war_character_events.102.a"
-		name = league_war_character_events.102.a
-		add_political_power = 25
-	}
-}
-
-unit_leader_event = { #Jiangsu General/Zheng Junyuan is rescued
-	id = league_war_character_events.103
-	title = league_war_character_events.103.t
-	desc = league_war_character_events.103.d
-
-	fire_only_once = yes
-	is_triggered_only = yes
-
-	option = {
-		log = "[GetLogInfo]: event league_war_character_events.103 option league_war_character_events.103.a"
-		name = league_war_character_events.103.a
-		add_political_power = 25
-	}
-}
-
-unit_leader_event = { #Jiangsu General/Zheng Junyuan Escapes
-	id = league_war_character_events.104
-	title = league_war_character_events.104.t
-	desc = league_war_character_events.104.d
-
-	fire_only_once = yes
-	is_triggered_only = yes
-
-	option = {
-		log = "[GetLogInfo]: event league_war_character_events.104 option league_war_character_events.104.a"
-		name = league_war_character_events.104.a
-		add_political_power = 25
-	}
-}
-
-unit_leader_event = { #Zhejiang Governor/Chen Yi is rescued
-	id = league_war_character_events.105
-	title = league_war_character_events.105.t
-	desc = league_war_character_events.105.d
-
-	fire_only_once = yes
-	is_triggered_only = yes
-
-	option = {
-		log = "[GetLogInfo]: event league_war_character_events.105 option league_war_character_events.105.a"
-		name = league_war_character_events.105.a
-		add_political_power = 25
-	}
-}
-
-unit_leader_event = { #Zhejiang Governor/Chen Yi Escapes
-	id = league_war_character_events.106
-	title = league_war_character_events.106.t
-	desc = league_war_character_events.106.d
-
-	fire_only_once = yes
-	is_triggered_only = yes
-
-	option = {
-		log = "[GetLogInfo]: event league_war_character_events.106 option league_war_character_events.106.a"
-		name = league_war_character_events.106.a
-		add_political_power = -15
-		ROOT = {
-			gain_xp = 500
-			add_timed_unit_leader_trait = {
-				trait = wounded
-				days = 80
-			}
-		}
-	}
-}
-
-unit_leader_event = { #Zhejiang Governor/Shangguan Yunxiang is rescued
-	id = league_war_character_events.107
-	title = league_war_character_events.107.t
-	desc = league_war_character_events.107.d
-
-	fire_only_once = yes
-	is_triggered_only = yes
-
-	option = {
-		log = "[GetLogInfo]: event league_war_character_events.107 option league_war_character_events.107.a"
-		name = league_war_character_events.107.a
-		add_political_power = -15
-		ROOT = {
-			gain_xp = 500
-			add_timed_unit_leader_trait = {
-				trait = wounded
-				days = 80
-			}
-		}
-	}
-}
-
-unit_leader_event = { #Zhejiang Governor/Shangguan Yunxiang Escapes
-	id = league_war_character_events.108
-	title = league_war_character_events.108.t
-	desc = league_war_character_events.108.d
-
-	fire_only_once = yes
-	is_triggered_only = yes
-
-	option = {
-		log = "[GetLogInfo]: event league_war_character_events.108 option league_war_character_events.108.a"
-		name = league_war_character_events.108.a
-		add_political_power = -15
-		ROOT = {
-			gain_xp = 500
-			add_timed_unit_leader_trait = {
-				trait = wounded
-				days = 80
-			}
-		}
-	}
-}
-
-unit_leader_event = { #Jiangxi Governor/Deng Ruzhou dies
-	id = league_war_character_events.109
-	title = league_war_character_events.109.t
-	desc = league_war_character_events.109.d
-
-	is_triggered_only = yes
-
-	option = {
-		log = "[GetLogInfo]: event league_war_character_events.109 option league_war_character_events.109.a"
-		name = league_war_character_events.109.a
-		LEP_deng_ruzhuo = { kill_character = yes }
-	}
-}
-
-unit_leader_event = { #Jiangsu Governor/Zheng Junyuan dies
-	id = league_war_character_events.110
-	title = league_war_character_events.110.t
-	desc = league_war_character_events.110.d
-
-	fire_only_once = yes
-	is_triggered_only = yes
-
-	option = {
-		log = "[GetLogInfo]: event league_war_character_events.110 option league_war_character_events.110.a"
-		name = league_war_character_events.110.a
-	}
-}
-
-unit_leader_event = { #Zhejiang Governor/Chen Yi dies
-	id = league_war_character_events.111
-	title = league_war_character_events.111.t
-	desc = league_war_character_events.111.d
-
-	fire_only_once = yes
-	is_triggered_only = yes
-
-	option = {
-		log = "[GetLogInfo]: event league_war_character_events.111 option league_war_character_events.111.a"
-		name = league_war_character_events.111.a
-		LEP_chen_yi = { kill_character = yes }
-	}
-}
-
-unit_leader_event = { #Zhejiang Governor/Shangguan Yunxiang dies
-	id = league_war_character_events.112
-	title = league_war_character_events.112.t
-	desc = league_war_character_events.112.d
-
-	is_triggered_only = yes
-
-	option = {
-		log = "[GetLogInfo]: event league_war_character_events.112 option league_war_character_events.112.a"
-		name = league_war_character_events.112.a
-		LEP_shangguan_yunxiang = { kill_character = yes }
 	}
 }
 
@@ -996,6 +795,7 @@ country_event = { # Start of the purge: who?
 		log = "[GetLogInfo]: event league_events.22 option league_events.22.e"
 		name = league_events.22.e
 		set_country_flag = LEP_purge_sun_loyalists_flag
+		ai_chance = { base = 0 }
 	}
 
 	after = {
@@ -1407,8 +1207,6 @@ country_event = { # heavy factory bombing
 	}
 }
 
-
-
 country_event = { # battle
 	id = league_events.47
 	title = league_events.47.t
@@ -1751,7 +1549,6 @@ country_event = {
 				LEP_Crippled_Industrym2a
 				LEP_Crippled_Industrym1
 				LEP_Crippled_Industry
-				LEP_units_bonus
 			}
 
 			LEP_remove_collapse_dm = yes
@@ -1792,20 +1589,30 @@ country_event = {
 
 			set_variable = { lep_kmt_unrest_level = 2 }
 			set_variable = { lep_rural_unrest_level = 2 }
-			set_variable = { lep_suppress_kmt_mission_timeout = 70 }
-			set_variable = { lep_suppress_rural_banditry_mission_timeout = 70 }
 
-			set_temp_variable = { lep_kmt_random_delay = random }
-			subtract_from_temp_variable = { lep_kmt_random_delay = -0.5 }
-			multiply_temp_variable = { lep_kmt_random_delay = 15 }
-			add_to_variable = { lep_suppress_kmt_mission_timeout = lep_kmt_random_delay }
-			
+			set_variable = {
+				lep_suppress_kmt_mission_timeout = {
+					value = 70
+					add = {
+						value = random
+						subtract = -0.5
+						multiply = 15
+					}
+				}
+			}
+			activate_mission = LEP_temp_suppress_kmt
 
-			set_temp_variable = { LEP_rural_banditry_random_delay = random }
-			subtract_from_temp_variable = { LEP_rural_banditry_random_delay = -0.5 }
-			multiply_temp_variable = { LEP_rural_banditry_random_delay = 15 }
-			add_to_variable = { lep_suppress_rural_banditry_mission_timeout = LEP_rural_banditry_random_delay }
-			
+			set_variable = {
+				lep_suppress_rural_banditry_mission_timeout = {
+					value = 70
+					add = {
+						value = random
+						subtract = -0.5
+						multiply = 15
+					}
+				}
+			}
+			activate_mission = LEP_temp_suppress_rural_banditry
 
 			LEC = { country_event = { id = legation_cities_events.92 days = 1 random_days = 3 } }
 			GER = { country_event = { id = germany_foreign_events_new.88 days = 1 } }
@@ -1872,6 +1679,7 @@ country_event = {
 
 		add_ideas = LEP_Chaotic_Order
 		country_event = { id = league_mid.2 hours = 6 }
+		complete_national_focus = LEP_the_marshal_stands_triumphant
 		QIE = {
 			if = {
 				limit = { has_country_flag = wu_intervenes_proLEP }
@@ -2130,7 +1938,7 @@ country_event = {
 		QIE = {
 			has_country_flag = wu_intervenes_proLEP
 			has_war_with = FNG
-			NOT = { controls_state = 608 }
+			NOT = { controls_state = 608 }			
 		}
 		has_country_leader = { character = LEP_qi_xieyuan }
 	}
@@ -2235,7 +2043,9 @@ country_event = { #Heads up to Fengtian of LEP intervention to support QIE
 		QIE = {
 			has_country_flag = wu_intervenes_proLEP
 		}
-		has_country_leader = { character = LEP_qi_xieyuan }
+		trigger = {
+		    has_country_leader = { character = LEP_qi_xieyuan }
+	    }
 	}
 
 	is_triggered_only = yes
@@ -2287,6 +2097,7 @@ country_event = { # new offices
 
 	is_triggered_only = yes
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -2316,12 +2127,11 @@ country_event = { # new offices
 #	is_triggered_only = yes
 #
 #	fire_only_once = yes
-    trigger = {
-		NOT = {
-			has_country_flag = LEP_dem_gov
-		}
-	}
-#
+#   trigger = {
+#		NOT = {
+#			has_country_flag = LEP_dem_gov
+#		}
+#	}
 #
 #	option = { # let it slide
 #		name = league_german_influence_events.3.a
@@ -2381,6 +2191,7 @@ country_event = { # leases
 
 	is_triggered_only = yes #
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -2399,6 +2210,13 @@ country_event = { # leases
 		add_political_power = 75
 		set_temp_variable = { LEP_market_liberal_pp_change = 0.02 }
 		LEP_modify_tsingtau_spirit = yes
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				market_liberal < 0.40
+			}
+		}
 	}
 
 	option = { # demand payment
@@ -2408,6 +2226,13 @@ country_event = { # leases
 		add_timed_idea = {
 			idea = lep_aog_payment_idea
 			days = 120
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				market_liberal > 0.40
+			}
 		}
 		set_temp_variable = { LEP_market_liberal_pp_change = -0.01 }
 		LEP_modify_tsingtau_spirit = yes
@@ -2422,6 +2247,7 @@ country_event = { # factory control
 
 	is_triggered_only = yes #
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -2459,6 +2285,7 @@ country_event = { # investment council
 
 	is_triggered_only = yes #
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -2477,11 +2304,25 @@ country_event = { # investment council
 		set_temp_variable = { LEP_market_liberal_pp_change = 0.025 }
 		LEP_modify_tsingtau_spirit = yes
 		add_offsite_building = { type = industrial_complex level = 2 }
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				market_liberal < 0.40
+			}
+		}
 	}
 	option = { # no
 		log = "[GetLogInfo]: event league_german_influence_events.7 option league_german_influence_events.7.b"
 		name = league_german_influence_events.7.b
 		add_political_power = -35
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				market_liberal > 0.40
+			}
+		}
 	}
 }
 
@@ -2493,6 +2334,7 @@ country_event = { # reconstruction imports
 
 	is_triggered_only = yes #
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -2514,11 +2356,25 @@ country_event = { # reconstruction imports
 		}
 		set_temp_variable = { LEP_market_liberal_pp_change = 0.01 }
 		LEP_modify_tsingtau_spirit = yes
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				market_liberal < 0.30
+			}
+		}
 	}
 	option = { # no deal
 		log = "[GetLogInfo]: event league_german_influence_events.8 option league_german_influence_events.8.b"
 		name = league_german_influence_events.8.b
 		add_political_power = -75
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				market_liberal > 0.30
+			}
+		}
 	}
 }
 
@@ -2529,6 +2385,7 @@ country_event = { # inflation
 	picture = GFX_report_event_FNG_industry
 
 	is_triggered_only = yes #
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -2544,12 +2401,26 @@ country_event = { # inflation
 		}
 		set_temp_variable = { LEP_market_liberal_pp_change = 0.02 }
 		LEP_modify_tsingtau_spirit = yes
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				market_liberal < 0.30
+			}
+		}
 	}
 
 	option = { # go it alone
 		log = "[GetLogInfo]: event league_german_influence_events.9 option league_german_influence_events.9.b"
 		name = league_german_influence_events.9.b
 		add_political_power = 35
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				market_liberal > 0.30
+			}
+		}
 	}
 }
 
@@ -2563,6 +2434,7 @@ country_event = { # introduction
 	is_triggered_only = yes
 
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -2585,6 +2457,7 @@ country_event = { # loan size
 
 	is_triggered_only = yes #
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -2595,16 +2468,53 @@ country_event = { # loan size
 		log = "[GetLogInfo]: event league_german_influence_events.11 option league_german_influence_events.11.a"
 		name = league_german_influence_events.11.a
 		set_country_flag = lepaog_loan_big
+		ai_chance = {
+			base = 40
+			modifier = {
+				factor = 2
+				NOT = { is_guaranteed_by = QIE }
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+			modifier = {
+				factor = 5
+				QIE = { has_completed_focus = QIE_purge_zhili }
+			}
+			modifier = {
+				factor = 2
+				SHD = { is_neighbor_of = QIE }
+			}
+		}
 	}
 	option = { # medium
 		log = "[GetLogInfo]: event league_german_influence_events.11 option league_german_influence_events.11.b"
 		name = league_german_influence_events.11.b
 		set_country_flag = lepaog_loan_medium
+		ai_chance = {
+			base = 30
+			modifier = {
+				factor = 1.5
+				NOT = { is_guaranteed_by = QIE }
+			}
+			modifier = {
+				factor = 1.2
+				SHD = { is_neighbor_of = QIE }
+			}
+		}
 	}
 	option = { # small
 		log = "[GetLogInfo]: event league_german_influence_events.11 option league_german_influence_events.11.c"
 		name = league_german_influence_events.11.c
 		set_country_flag = lepaog_loan_small
+		ai_chance = {
+			base = 30
+			modifier = {
+				factor = 0.5
+				NOT = { is_guaranteed_by = QIE }
+			}
+		}
 	}
 	after = {
 		country_event = { id = league_german_influence_events.12 days = 12 }
@@ -2619,6 +2529,7 @@ country_event = { # loan location
 
 	is_triggered_only = yes #
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -2641,6 +2552,13 @@ country_event = { # loan location
 		}
 	}
 	option = { # production
+		ai_chance = {
+			base = 30
+			modifier = {
+				factor = 0.5
+				NOT = { is_guaranteed_by = QIE }
+			}
+		}
 		log = "[GetLogInfo]: event league_german_influence_events.12 option league_german_influence_events.12.a"
 		name = league_german_influence_events.12.a
 		if = {
@@ -2673,6 +2591,13 @@ country_event = { # loan location
 	}
 
 	option = { # construction
+		ai_chance = {
+			base = 30
+			modifier = {
+				factor = 0
+				NOT = { is_guaranteed_by = QIE }
+			}
+		}
 		log = "[GetLogInfo]: event league_german_influence_events.12 option league_german_influence_events.12.b"
 		name = league_german_influence_events.12.b
 		if = {
@@ -2705,6 +2630,17 @@ country_event = { # loan location
 	}
 
 	option = { # military
+		ai_chance = {
+			base = 40
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				NOT = { is_guaranteed_by = QIE }
+			}
+		}
 		log = "[GetLogInfo]: event league_german_influence_events.12 option league_german_influence_events.12.c"
 		name = league_german_influence_events.12.c
 		if = {
@@ -2745,11 +2681,13 @@ country_event = { # aog wants early repayment, maybe make this a chance based?
 
 	is_triggered_only = yes #
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
 		}
 	}
+
 
 	option = { # agree
 		log = "[GetLogInfo]: event league_german_influence_events.13 option league_german_influence_events.13.a"
@@ -2778,6 +2716,7 @@ country_event = { # aog bank expansion, variable boost based on aog opinion/infl
 
 	is_triggered_only = yes #
 	fire_only_once = yes
+	
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -2812,6 +2751,7 @@ country_event = { # aog bank expansion 2
 
 	is_triggered_only = yes #
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -2858,6 +2798,7 @@ country_event = { # introduction
 	is_triggered_only = yes
 
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -2884,6 +2825,7 @@ country_event = { # interior: chinese rights
 
 	is_triggered_only = yes #
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -2900,18 +2842,21 @@ country_event = { # interior: chinese rights
 		log = "[GetLogInfo]: event league_german_influence_events.17 option league_german_influence_events.17.a"
 		name = league_german_influence_events.17.a
 		set_country_flag = lep_aog_interior_chinese_3
+		ai_chance = { base = 20 }
 	}
 
 	option = { # even
 		log = "[GetLogInfo]: event league_german_influence_events.17 option league_german_influence_events.17.b"
 		name = league_german_influence_events.17.b
 		set_country_flag = lep_aog_interior_chinese_2
+		ai_chance = { base = 30 }
 	}
 
 	option = { # german dominance
 		log = "[GetLogInfo]: event league_german_influence_events.17 option league_german_influence_events.17.c"
 		name = league_german_influence_events.17.c
 		set_country_flag = lep_aog_interior_chinese_1
+		ai_chance = { base = 50 }
 	}
 }
 
@@ -2923,6 +2868,7 @@ country_event = { # rights of germans in the interior
 
 	is_triggered_only = yes #
 	fire_only_once = yes
+	
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -2939,18 +2885,21 @@ country_event = { # rights of germans in the interior
 		log = "[GetLogInfo]: event league_german_influence_events.18 option league_german_influence_events.18.a"
 		name = league_german_influence_events.18.a
 		set_country_flag = lep_aog_interior_german_3
+		ai_chance = { base = 60 }
 	}
 
 	option = { # equality
 		log = "[GetLogInfo]: event league_german_influence_events.18 option league_german_influence_events.18.b"
 		name = league_german_influence_events.18.b
 		set_country_flag = lep_aog_interior_german_2
+		ai_chance = { base = 20 }
 	}
 
 	option = { # priviledged guests
 		log = "[GetLogInfo]: event league_german_influence_events.18 option league_german_influence_events.18.c"
 		name = league_german_influence_events.18.c
 		set_country_flag = lep_aog_interior_german_1
+		ai_chance = { base = 20 }
 	}
 }
 
@@ -2962,6 +2911,7 @@ country_event = { # germans set up shop: get idea based on previous choices
 
 	is_triggered_only = yes #
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -2993,6 +2943,7 @@ country_event = { # chinese vs german business interests
 
 	is_triggered_only = yes #
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -3004,6 +2955,7 @@ country_event = { # chinese vs german business interests
 		name = league_german_influence_events.20.a
 		add_stability = 0.01
 		add_political_power = -85
+		ai_chance = { base = 20 }
 	}
 
 	option = { # favour the germans
@@ -3012,6 +2964,7 @@ country_event = { # chinese vs german business interests
 		add_political_power = 25
 		set_temp_variable = { LEP_market_liberal_pp_change = 0.005 }
 		LEP_modify_tsingtau_spirit = yes
+		ai_chance = { base = 60 }
 	}
 
 	option = { # who's to say
@@ -3019,6 +2972,7 @@ country_event = { # chinese vs german business interests
 		name = league_german_influence_events.20.c
 		add_stability = -0.01
 		add_political_power = -50
+		ai_chance = { base = 20 }
 	}
 }
 
@@ -3030,6 +2984,7 @@ country_event = { # open the interior: results
 
 	is_triggered_only = yes
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -3109,13 +3064,14 @@ country_event = { # railroad ownership
 	picture = GFX_report_event_SHX_tongpu_railway
 
 	is_triggered_only = yes
+
+	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
 		}
 	}
-
-	fire_only_once = yes
 
 	immediate = {
 		hidden_effect = {
@@ -3149,12 +3105,12 @@ country_event = { # railroad reimbursement
 	is_triggered_only = yes #
 
 	fire_only_once = yes
+	
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
 		}
 	}
-
 	option = { # repay with money
 		log = "[GetLogInfo]: event league_german_influence_events.23 option league_german_influence_events.23.a"
 		name = league_german_influence_events.23.a
@@ -3194,6 +3150,7 @@ country_event = { # railroad construction (optional only if you pay up)
 
 	is_triggered_only = yes
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -3275,6 +3232,7 @@ country_event = { # rail tax?
 
 	is_triggered_only = yes #
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -3376,7 +3334,6 @@ country_event = { # introduction
 			has_country_flag = LEP_dem_gov
 		}
 	}
-
 	immediate = {
 		hidden_effect = {
 			country_event = { id = league_german_influence_events.28 days = 7 }
@@ -3408,12 +3365,26 @@ country_event = { # german control of commission
 		name = league_german_influence_events.28.a
 		set_temp_variable = { LEP_market_liberal_pp_change = 0.015 }
 		LEP_modify_tsingtau_spirit = yes
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				market_liberal < 0.30
+			}
+		}
 	}
 
 	option = { # minimal
 		log = "[GetLogInfo]: event league_german_influence_events.28 option league_german_influence_events.28.b"
 		name = league_german_influence_events.28.b
 		add_political_power = -35
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				market_liberal > 0.30
+			}
+		}
 	}
 }
 
@@ -3428,6 +3399,7 @@ country_event = { # renegotiate german rights
 	is_triggered_only = yes
 
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
@@ -3439,12 +3411,26 @@ country_event = { # renegotiate german rights
 		name = league_german_influence_events.29.a
 		set_temp_variable = { LEP_market_liberal_pp_change = 0.03 }
 		LEP_modify_tsingtau_spirit = yes
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				market_liberal < 0.30
+			}
+		}
 	}
 
 	option = { # stay as they are
 		log = "[GetLogInfo]: event league_german_influence_events.29 option league_german_influence_events.29.b"
 		name = league_german_influence_events.29.b
 		add_political_power = -125
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				market_liberal > 0.30
+			}
+		}
 	}
 }
 
@@ -3462,6 +3448,7 @@ country_event = { # german exclusive economic zones
 			has_country_flag = LEP_dem_gov
 		}
 	}
+
 
 	option = { # oh no
 		log = "[GetLogInfo]: event league_german_influence_events.31 option league_german_influence_events.31.a"
@@ -3512,6 +3499,7 @@ country_event = { # gea relations improvement
 		}
 	}
 
+
 	option = { # yes
 		log = "[GetLogInfo]: event league_german_influence_events.50 option league_german_influence_events.50.a"
 		name = league_german_influence_events.50.a
@@ -3538,6 +3526,7 @@ country_event = { # support GEA in indo-china war
 			has_country_flag = LEP_dem_gov
 		}
 	}
+
 
 	option = { # volunteers idea
 		log = "[GetLogInfo]: event league_german_influence_events.51 option league_german_influence_events.51.a"
@@ -3612,6 +3601,7 @@ country_event = { # gea docking rights
 		}
 	}
 
+
 	option = { # yes
 		log = "[GetLogInfo]: event league_german_influence_events.54 option league_german_influence_events.54.a"
 		name = league_german_influence_events.54.a
@@ -3644,6 +3634,8 @@ country_event = { # gea military access
 			has_country_flag = LEP_dem_gov
 		}
 	}
+
+
 	option = { # yes
 		log = "[GetLogInfo]: event league_german_influence_events.55 option league_german_influence_events.55.a"
 		name = league_german_influence_events.55.a
@@ -3676,6 +3668,7 @@ country_event = { # gea military guarantees
 		}
 	}
 
+
 	option = { # yes
 		log = "[GetLogInfo]: event league_german_influence_events.56 option league_german_influence_events.56.a"
 		name = league_german_influence_events.56.a
@@ -3697,11 +3690,13 @@ country_event = { # transferring the concessions
 	is_triggered_only = yes
 
 	fire_only_once = yes
+
 	trigger = {
 		NOT = {
 			has_country_flag = LEP_dem_gov
 		}
 	}
+
 
 	option = { # yes
 		log = "[GetLogInfo]: event league_german_influence_events.57 option league_german_influence_events.57.a"
@@ -3972,6 +3967,13 @@ country_event = { #Betrayal by the Northern Zhili
 				factor = 0
 				has_game_rule = { rule = LEP_forpol option = LEP_FORPOL_LEP }
 			}
+			modifier = {
+				add = -24
+				strength_ratio = {
+					tag = QIE
+					ratio > 1
+				}
+			}
 		}
 		add_political_power = 50
 		add_war_support = 0.05
@@ -4077,4 +4079,3 @@ country_event = { #Qi speech flavour event
 		name = league_events.218.a
 	}
 }
-

@@ -13773,19 +13773,6 @@ focus_tree = {
 			army_experience = 50
 			navy_experience = 50
 			air_experience = 50
-			hidden_effect = {
-				if = {
-					limit= {
-						has_character = CHI_song_qingling			
-					}
-					LEP = {
-						country_event = {
-						    id = league_military.9
-						    days = 1
-					    }	
-					}								
-				}				
-			}
 		}
 	}
 
