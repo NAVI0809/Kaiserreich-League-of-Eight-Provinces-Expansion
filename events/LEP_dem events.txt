@@ -7629,7 +7629,7 @@ country_event = { #74军
 	id = league_military.9
 	title = league_military.9.t
 	desc = league_military.9.d
-	picture = GFX_report_event_generic_east_china_map
+	picture = GFX_report_event_CHI_song_qingling_speech_party_conference_2
 
 	is_triggered_only = yes
 
