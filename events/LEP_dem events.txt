@@ -7778,7 +7778,7 @@ unit_leader_event = { #日本共和国：派遣总督
 					}
 				}
 				set_country_flag = LEPEXP_oversee_JAP
-				set_country_flag = LEPEXP_JAP_2
+				set_country_flag = LEPEXP_JAP_1
 				mark_focus_tree_layout_dirty = yes
 				#country_event = { id = league_jap.2 days = 365 }
 			}
