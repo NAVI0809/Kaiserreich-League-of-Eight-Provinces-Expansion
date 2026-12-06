@@ -17371,7 +17371,7 @@ focus_tree = {
 							TYPE = "Jixiehua Bubing Shi"
 						}
 						create_unit = {
-							division = "name = \"新1军新编机械化步兵第38师\" division_template = \"Jixiehua Bubing Shi\" start_experience_factor = 0.8"
+							division = "name = \"新1军-新编第38步兵师\" division_template = \"Jixiehua Bubing Shi\" start_experience_factor = 0.8"
 							owner = ROOT
 						}
 					}
@@ -17387,7 +17387,7 @@ focus_tree = {
 							TYPE = "Jixiehua Bubing Shi"
 						}			
 						create_unit = {
-							division = "name = \"新1军新编机械化步兵第30师\" division_template = \"Jixiehua Bubing Shi\" start_experience_factor = 0.5"
+							division = "name = \"新1军-新编第30师\" division_template = \"Jixiehua Bubing Shi\" start_experience_factor = 0.5"
 							owner = ROOT
 						}
 					}
@@ -17403,7 +17403,7 @@ focus_tree = {
 							TYPE = "Jixiehua Bubing Shi"
 						}			
 						create_unit = {
-							division = "name = \"新1军机械化步兵第50师\" division_template = \"Jixiehua Bubing Shi\" start_experience_factor = 0.5"
+							division = "name = \"新1军-第50师\" division_template = \"Jixiehua Bubing Shi\" start_experience_factor = 0.5"
 							owner = ROOT
 						}
 					}
@@ -17431,7 +17431,7 @@ focus_tree = {
 								TYPE = "Jixiehua Bubing Shi"
 							}
 							create_unit = {
-								division = "name = \"新编机械化第38师\"division_template = \"Jixiehua Bubing Shi\" start_experience_factor = 0.5"
+								division = "name = \"新1军-新编第38步兵师\"division_template = \"Jixiehua Bubing Shi\" start_experience_factor = 0.5"
 								owner = ROOT
 							}
 							
@@ -17448,7 +17448,7 @@ focus_tree = {
 								TYPE = "Jixiehua Bubing Shi"
 							}
 							create_unit = {
-							    division = "name = \"新编机械化第22师\" division_template = \"Jixiehua Bubing Shi\" start_experience_factor = 0.5"
+							    division = "name = \"新1军-新编第30师\" division_template = \"Jixiehua Bubing Shi\" start_experience_factor = 0.5"
 							    owner = ROOT
 						    }
 						}

@@ -58,13 +58,16 @@ on_actions = {
 		effect = {
             if = { #ACE周训典killed 可能失效
                 limit = {
-                    FROM = { name = "Zhou" surname = "Xundian" }
+                    FROM = { 
+						name = "Zhou" 
+						surname = "Xundian" 
+					}
                 }
 				LEP = {
 					country_event = {
                         id = league_military.11
                     }
-				}                
+				}	
             }
         }
 	}
