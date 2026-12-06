@@ -244,15 +244,11 @@ LEP_MEC_02 = {
 	# Number reservation system will tie to another group.
 	link_numbering_with = { LEP_INF_01 }
 
-	fallback_name = "机械化步兵第%d师"
+	fallback_name = "第%d机械化步兵师"
 
 	# Names with numbers (only one number per entry).
 	# It's okay to have gaps in numbering.
 	ordered = {
-		1 = { "第78军机械化步兵第36师" }
-		2 = { "第71军机械化步兵第87师" }
-		3 = { "第72军机械化步兵第88师" }
-		4 = { "机械化步兵第%d师" }
-		5 = { "机械化步兵第%d师" }
+		1 = { "机械化步兵第%d师" }
 	}
 }
