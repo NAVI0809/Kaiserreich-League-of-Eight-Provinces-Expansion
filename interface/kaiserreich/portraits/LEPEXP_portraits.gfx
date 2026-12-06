@@ -145,6 +145,10 @@ spriteTypes = {
 		texturefile = "gfx/leaders/LEP/LEP_fang_xianjue_army_large.png"
 	}
 	spriteType = {
+		name = "GFX_portrait_LEP_fang_xianjue_army_small"
+		texturefile = "gfx/interface/advisors/LEP/LEP_fang_xianjue_army_small.png"
+	}
+	spriteType = {
 		name = "GFX_portrait_CHI_wang_yaowu_army_large_LEP"
 		texturefile = "gfx/leaders/LEP/CHI_wang_yaowu_army_large_LEP.png"
 	}

@@ -1600,7 +1600,6 @@ country_event = {
 					}
 				}
 			}
-			activate_mission = LEP_temp_suppress_kmt
 
 			set_variable = {
 				lep_suppress_rural_banditry_mission_timeout = {
@@ -1612,7 +1611,6 @@ country_event = {
 					}
 				}
 			}
-			activate_mission = LEP_temp_suppress_rural_banditry
 
 			LEC = { country_event = { id = legation_cities_events.92 days = 1 random_days = 3 } }
 			GER = { country_event = { id = germany_foreign_events_new.88 days = 1 } }

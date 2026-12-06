@@ -1105,7 +1105,7 @@
  LEP_seat_recount.t: "国会席位结算"
  LEP_seat_recount.d: ""
  LEP_seat_recount.a: ""
- LEP_seat_mark_ruling: " §Y 执政党 §!"
+ LEP_seat_mark_ruling: " §Y 执政 §!"
  LEP_seat_mark_coalition: " §G 执政联盟 §!"
  LEP_seat_mark_banned: " §R 已查禁 §!"
  LEP_seat_mark_none: " "
