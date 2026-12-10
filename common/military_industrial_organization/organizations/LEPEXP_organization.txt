@@ -1650,6 +1650,10 @@ LEP_jinling_organisation = { #金陵兵工厂（步兵装备与火炮工厂）
 		on_complete = {
 			add_mio_research_bonus = 0.10
 			add_political_power = -50
+			add_offsite_building = {
+                type = arms_factory
+                level = 1
+            }
 			custom_effect_tooltip = tooltip_white_line
 			GER = { 
 				add_political_power = 50 

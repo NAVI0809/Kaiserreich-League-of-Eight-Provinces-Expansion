@@ -13,6 +13,14 @@ spriteTypes = {
 		name = "GFX_idea_LEP_MIO_zeiss"
 		texturefile = "gfx/interface/companies/LEP_EXP/LEP_MIO_zeiss.png"
 	}
+	spriteType = {
+		name = "GFX_idea_LEP_MIO_JET"
+		texturefile = "gfx/interface/companies/LEP_EXP/LEP_MIO_JET.png"
+	}
+	spriteType = {
+		name = "GFX_idea_LEP_MIO_shenyang_arsenal"
+		texturefile = "gfx/interface/companies/LEP_EXP/LEP_MIO_shenyang_arsenal.png"
+	}
 
 	#companies
 	spriteType = {
@@ -57,6 +65,18 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_KR_LEP_mio_trait_APDS_art"
 		texturefile = "gfx/interface/military_industrial_organization/trait_icons/LEP/KR_LEP_mio_trait_APDS_art.png"
+	}
+	spriteType = {
+		name = "GFX_KR_LEP_mio_trait_JET_plus"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/LEP/KR_LEP_mio_trait_JET_plus.png"
+	}
+	spriteType = {
+		name = "GFX_KR_LEP_mio_trait_shenyang_plus"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/LEP/KR_LEP_mio_trait_shenyang_plus.png"
+	}
+	spriteType = {
+		name = "GFX_KR_LEP_mio_trait_star"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/LEP/KR_LEP_mio_trait_star.png"
 	}
 }
 
