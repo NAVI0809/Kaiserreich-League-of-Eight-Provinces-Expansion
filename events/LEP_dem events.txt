@@ -2015,6 +2015,7 @@ country_event = { #谈判成功
 	immediate = {
 		hidden_effect = {
 			LEP_lkmt_mili_immediate_effect = yes
+			set_country_flag = LEPEXP_LKMT_COOP
 		}
 	}
 
@@ -7256,6 +7257,7 @@ unit_leader_event = { #激活国防动员体系
 	desc = league_military.1.d
 	picture = GFX_report_event_generic_diplomacy1
 	is_triggered_only = yes
+	fire_only_once = yes
 
 	trigger = {
 		has_country_flag = LEP_dem_gov
@@ -7368,145 +7370,6 @@ country_event = { #宣传攻势
 			}
 			set_temp_variable = { FNG_JAP_days_temp_var = -80 }
 	        FNG_JAP_mech_add_time_effect = yes
-		}
-	}
-}
-
-country_event = { #周训典
-	id = league_military.10
-	picture = GFX_report_event_ace_zhou
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	title = league_military.10.t
-	desc = league_military.10.d	
-
-	option = {
-		log = "[GetLogInfo]: event league_military.10 option league_military.10.a"
-		name = league_military.10.a
-		air_experience = 25
-		add_war_support = 0.03
-		LEP_zhou_xundian = {
-			CHN_recruit_character_effect = yes
-		}
-		add_ace = {
-			name = "Zhou"
-			surname = "Xundian"
-			callsign = "Flying Tiger"
-			type = fighter_genius
-			is_female = no
-		}		
-		custom_effect_tooltip = available_military_high_command
-		show_ideas_tooltip = LEP_zhou_xundian_air_chief		
-	}
-}
-
-country_event = { #周训典
-	id = league_military.11
-	picture = GFX_report_event_ace_died
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	title = league_military.11.t
-	desc = league_military.11.d
-
-	option = {
-		log = "[GetLogInfo]: event league_military.11 option league_military.11.a"
-		name = league_military.11.a
-		LEP_zhou_xundian = {
-			kill_character = yes
-		}
-	}
-}
-
-unit_leader_event = { #李鼎新
-	id = league_military.12
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	title = league_military.12.t
-	desc = league_military.12.d
-
-	option = {
-		log = "[GetLogInfo]: event league_military.12 option league_military.12.a"
-		name = league_military.12.a
-		navy_experience = 10
-		hidden_effect = {
-			country_event = {
-				id = league_military.13
-				days = 15
-			}
-		}
-	}
-}
-
-country_event = { #驱逐舰到货
-	id = league_military.13
-	title = league_military.13.t
-	desc = league_military.13.d
-	picture = GFX_report_event_CHI_ROC_navy_officers
-
-	is_triggered_only = yes
-
-	option = {
-		log = "[GetLogInfo]: event league_military.13 option league_military.13.a"
-		name = league_military.13.a
-		LEPEXP_NAVY_germany_ships_effect = yes
-		LEPEXP_NAVY_germany_ships_effect_2 = yes
-	}
-}
-
-unit_leader_event = { #刘庆恩
-	id = league_military.14
-	title = league_military.14.t
-	desc = league_military.14.d
-	
-    fire_only_once = yes
-	is_triggered_only = yes
-
-	option = {
-		log = "[GetLogInfo]: event league_military.14 option league_military.14.a"
-		name = league_military.14.a
-		add_political_power = -30
-		add_war_support = 0.05
-        LEP_liu_qingeng = { custom_effect_tooltip = character_becomes_a_general }
-		613 = { #南京
-		    add_extra_state_shared_building_slots = 1
-			add_building_construction = {
-				type = arms_factory
-				level = 1
-				instant_build = yes
-			}
-		}
-		add_timed_idea = {
-			idea = LEP_Liu_rifle_idea
-			days = 1300
-		}
-	}
-}
-
-country_event = { #万里同心
-	id = league_military.15
-	title = league_military.15.t
-	desc = league_military.15.d
-	picture = GFX_report_event_LEPEXP_situmeitang
-
-	is_triggered_only = yes
-
-	option = {
-		log = "[GetLogInfo]: event league_military.15 option league_military.15.a"
-		name = league_military.15.a
-		add_political_power = 60
-		LEP_strengthen_JNSB_small = yes
-		add_equipment_to_stockpile = {
-			type = infantry_equipment_0
-			amount = 800
-			producer = USA
-		}
-		add_equipment_to_stockpile = {
-			type = infantry_equipment_0
-			amount = 200
-			producer = CAN
 		}
 	}
 }
@@ -7635,6 +7498,7 @@ country_event = { #74军
 
 	immediate = {
 		hidden_effect = {
+			set_country_flag = LEPEXP_71_74A_FLAG
 			every_possible_country = {
 				HNN_song_xilian = { CHN_recruit_character_effect = yes }
 				CHI_wang_yaowu = { CHN_recruit_character_effect = yes  }
@@ -7652,6 +7516,7 @@ country_event = { #74军
 		HNN_song_xilian = { custom_effect_tooltip = character_becomes_a_general }
 		CHI_wang_yaowu = { custom_effect_tooltip = character_becomes_a_general }
 		custom_effect_tooltip = LEPEXP_71_74A_TT
+		
 		manpower = -50000
 		custom_effect_tooltip = tooltip_white_line
 		custom_override_tooltip = {
@@ -7717,6 +7582,191 @@ country_event = { #74军
 		}
 		LEPEXP_new_lkmt_clothing_effect = yes
 		custom_effect_tooltip = tooltip_white_line
+	}
+}
+
+country_event = { #周训典
+	id = league_military.10
+	picture = GFX_report_event_ace_zhou
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	title = league_military.10.t
+	desc = league_military.10.d	
+
+	option = {
+		log = "[GetLogInfo]: event league_military.10 option league_military.10.a"
+		name = league_military.10.a
+		air_experience = 25
+		add_war_support = 0.03
+		LEP_zhou_xundian = {
+			CHN_recruit_character_effect = yes
+		}
+		add_ace = {
+			name = "Zhou"
+			surname = "Xundian"
+			callsign = "Flying Tiger"
+			type = fighter_genius
+			is_female = no
+		}		
+		set_country_flag = LEPEXP_ACE_zhou_xundian_live
+		custom_effect_tooltip = available_military_high_command
+		show_ideas_tooltip = LEP_zhou_xundian_air_chief		
+	}
+}
+
+country_event = { #周训典
+	id = league_military.11
+	picture = GFX_report_event_ace_died
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	title = league_military.11.t
+	desc = league_military.11.d
+
+	option = {
+		log = "[GetLogInfo]: event league_military.11 option league_military.11.a"
+		name = league_military.11.a
+		LEP_zhou_xundian = {
+			kill_character = yes
+		}
+		clr_country_flag = LEPEXP_ACE_zhou_xundian_live
+	}
+}
+
+unit_leader_event = { #李鼎新
+	id = league_military.12
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	title = league_military.12.t
+	desc = league_military.12.d
+
+	option = {
+		log = "[GetLogInfo]: event league_military.12 option league_military.12.a"
+		name = league_military.12.a
+		navy_experience = 10
+		hidden_effect = {
+			country_event = {
+				id = league_military.13
+				days = 15
+			}
+		}
+	}
+}
+
+country_event = { #驱逐舰到货
+	id = league_military.13
+	title = league_military.13.t
+	desc = league_military.13.d
+	picture = GFX_report_event_CHI_ROC_navy_officers
+
+	is_triggered_only = yes
+
+	option = {
+		log = "[GetLogInfo]: event league_military.13 option league_military.13.a"
+		name = league_military.13.a
+		LEPEXP_NAVY_germany_ships_effect = yes
+		LEPEXP_NAVY_germany_ships_effect_2 = yes
+	}
+}
+
+unit_leader_event = { #刘庆恩
+	id = league_military.14
+	title = league_military.14.t
+	desc = league_military.14.d
+	
+    fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		log = "[GetLogInfo]: event league_military.14 option league_military.14.a"
+		name = league_military.14.a
+		add_political_power = -30
+		add_war_support = 0.05
+        LEP_liu_qingeng = { custom_effect_tooltip = character_becomes_a_general }
+		613 = { #南京
+		    add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+		add_timed_idea = {
+			idea = LEP_Liu_rifle_idea
+			days = 1300
+		}
+	}
+}
+
+country_event = { #万里同心
+	id = league_military.15
+	title = league_military.15.t
+	desc = league_military.15.d
+	picture = GFX_report_event_LEPEXP_situmeitang
+
+	is_triggered_only = yes
+
+	option = {
+		log = "[GetLogInfo]: event league_military.15 option league_military.15.a"
+		name = league_military.15.a
+		add_political_power = 60
+		LEP_strengthen_JNSB_small = yes
+		add_equipment_to_stockpile = {
+			type = infantry_equipment_0
+			amount = 800
+			producer = USA
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_equipment_0
+			amount = 200
+			producer = CAN
+		}
+	}
+}
+
+unit_leader_event = { #余程万
+	id = league_military.16
+	title = league_military.16.t
+	desc = league_military.16.d
+	
+    fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		log = "[GetLogInfo]: event league_military.16 option league_military.16.a"
+		name = league_military.16.a
+		add_war_support = 0.03
+        LEP_yu_chengwan = { 
+			custom_effect_tooltip = character_becomes_a_general
+			add_unit_leader_trait = rising_star
+		}
+	}
+}
+
+unit_leader_event = { #头盔
+	id = league_military.17
+	title = league_military.17.t
+	desc = league_military.17.d
+	
+    fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		log = "[GetLogInfo]: event league_military.17 option league_military.17.a"
+		name = league_military.17.a
+		add_equipment_to_stockpile = {
+			type = support_equipment
+			amount = 300
+		}
+		add_tech_bonus = {
+			name = league_military.17.t
+			bonus = 0.75
+			uses = 2
+			category = industry
+			category = infantry_tech
+		}
 	}
 }
 

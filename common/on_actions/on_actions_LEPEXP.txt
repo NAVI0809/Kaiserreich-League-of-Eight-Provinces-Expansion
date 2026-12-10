@@ -2,15 +2,44 @@ on_actions = {
 
     on_daily = {
         effect = {
-            if = { #ACE周训典
+            if = { #余程万
                 limit = {
                     tag = LEP
                     has_war_with = JAP
+					has_country_flag = LEPEXP_71_74A_FLAG
                 }
 
                 LEP = {
 					random = {
-                        chance = 5
+                        chance = 2
+
+						hidden_effect = {
+							LEP_yu_chengwan = {
+								CHN_recruit_character_effect = yes
+							}
+						}
+
+						LEP_yu_chengwan = {
+							unit_leader_event = {
+                                id = league_military.16
+                            }
+						}                    
+                    }
+				}               
+            }
+
+			if = { #ACE周训典
+                limit = {
+                    tag = LEP
+                    has_war_with = JAP
+					LEP = {
+						has_country_flag = LEPEXP_71_74A_FLAG
+					}
+                }
+
+                LEP = {
+					random = {
+                        chance = 2
 
                         country_event = {
                             id = league_military.10
@@ -19,20 +48,30 @@ on_actions = {
 				}               
             }
 
-			if = { #王耀武/宋希濂
+            # 改进机床研究完成
+            if = {
                 limit = {
-                    tag = LEP
-                    has_war_with = JAP
-					has_character = CHI_song_qingling	
-                }	
-
-				LEP = {
-					country_event = {
-                        id = league_military.9
-						days = 7
+					tag = LEP
+				}
+                if = {
+					limit = {
+						has_tech = improved_machine_tools
+                        NOT = {
+                            has_country_flag = LEP_improved_machine_tools_event_fired
+                        }
                     }
-				}                
+					set_country_flag = LEP_improved_machine_tools_event_fired
+
+					LEP = {
+						LEP_liu_qingeng = {
+							unit_leader_event = {
+                                id = league_military.17
+                            }
+						}					
+					}               
+				}
             }
+
 
             # 联赛战争兜底：LEP 与中国阵营交战时，双方都必须持有 league_collapse_*。
             # china_update_morale 要求「敌方也带 china_morale_dm」才结算，缺一侧就会出现
@@ -98,6 +137,8 @@ on_actions = {
 		effect = {
             if = { #ACE周训典killed 可能失效
                 limit = {
+					tag = LEP
+					has_country_flag = LEPEXP_ACE_zhou_xundian_live
                     FROM = { 
 						name = "Zhou" 
 						surname = "Xundian" 
@@ -154,6 +195,27 @@ on_actions = {
 					country_event = { id = league_national.1 days = 3 } 
 				}
 			}
+
+			if = {
+				limit = { tag = LEP }
+				if = {
+					limit = {
+						FROM.FROM = { state = 608 } #Beijing
+						has_country_flag = LEP_dem_gov
+						FNG = {
+							exists = yes
+						}
+						NOT = {
+							has_war_with = FNG
+						}
+					}
+					LEP = {
+					    LEP_li_erkang = {
+						    unit_leader_event = { id = league_military.1 days = 30 }
+					    }
+				    }
+				}
+			}
 		}
 	}
 
@@ -207,6 +269,28 @@ on_actions = {
 					LEP_war_with_jap_effect = yes
 				}
 			}
+			if = { #王耀武/宋希濂
+                limit = {
+					OR = {
+						AND = {
+							tag = LEP
+                            FROM = { tag = JAP }
+						}
+						AND = {
+							tag = JAP
+                            FROM = { tag = LEP }
+						}
+					}
+                    LEP = {
+						has_country_flag = LEPEXP_LKMT_COOP
+					}
+                }	
+				LEP = {
+					country_event = {
+                        id = league_military.9
+                    }
+				}                
+            }
 		}
 	}
 	# ── 大选组阁：每届任期选举后重排席位，并检查是否取得过半席位 ──────
