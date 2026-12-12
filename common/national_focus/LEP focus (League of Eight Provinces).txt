@@ -5015,6 +5015,18 @@ focus_tree = {
 				add_idea = LEP_disappointment1
 			}
 			add_ideas = LEP_may_fourth_spirit
+			add_popularity = {
+				ideology = social_liberal
+				popularity = 0.05
+			}
+			add_popularity = {
+				ideology = social_democrat
+				popularity = 0.02
+			}
+			add_popularity = {
+				ideology = radical_socialist
+				popularity = 0.02
+			}
 		}
 
 	}
@@ -5050,7 +5062,11 @@ focus_tree = {
 				custom_effect_tooltip = LEP_when_act_pass
 				add_ideas = LEP_copyright_act_idea
 			}
-}
+			add_popularity = {
+				ideology = social_liberal
+				popularity = 0.02
+			}
+		}
 	}
 	focus = {
 		id = LEP_human_rights_protection_commission
@@ -5070,6 +5086,14 @@ focus_tree = {
 				remove_idea = LEP_disappointment1
 				add_idea = LEP_protect_human_rights
 			}
+			add_popularity = {
+				ideology = social_liberal
+				popularity = 0.03
+			}
+			add_popularity = {
+				ideology = social_democrat
+				popularity = 0.02
+			}
 		}
 
 	}
@@ -5088,6 +5112,10 @@ focus_tree = {
 		y = 1
 		completion_reward = {
 			add_ideas = LEP_political_rationality1
+			add_popularity = {
+				ideology = social_liberal
+				popularity = 0.03
+			}
 		}
 
 	}
@@ -5115,6 +5143,10 @@ focus_tree = {
 				limit = { check_variable = { LEP_coalition_seats > 137 } }
 				custom_effect_tooltip = LEP_when_act_pass
 				add_ideas = LEP_normal_school_act_idea
+			}
+			add_popularity = {
+				ideology = social_liberal
+				popularity = 0.02
 			}
 		}
 
@@ -5172,6 +5204,14 @@ focus_tree = {
 				limit = { check_variable = { LEP_coalition_seats > 137 } }
 				custom_effect_tooltip = LEP_when_act_pass
 				add_ideas = LEP_civil_pay_act_idea
+				add_popularity = {
+					ideology = social_liberal
+					popularity = 0.02
+				}
+				add_popularity = {
+					ideology = social_conservative
+					popularity = 0.02
+				}
 			}
 			
 		}
@@ -5225,6 +5265,14 @@ focus_tree = {
 					set_politics = { ruling_party = social_liberal }
 				}
 				custom_effect_tooltip = LEP_xu_deheng_technocrat_tt
+			}
+			add_popularity = {
+				ideology = social_liberal
+				popularity = 0.02
+			}
+			add_popularity = {
+				ideology = authoritarian_democrat
+				popularity = 0.02
 			}
 			hidden_effect = {
 				if = {
@@ -5468,6 +5516,10 @@ focus_tree = {
 				idea = YUN_handshakes_in_the_business_world
 				days = 320
 			}
+			add_popularity = {
+				ideology = market_liberal
+				popularity = 0.03
+			}
 		}
 
 	}
@@ -5502,8 +5554,12 @@ focus_tree = {
 				limit = { check_variable = { LEP_coalition_seats > 137 } }
 				custom_effect_tooltip = LEP_when_act_pass
 				add_ideas = LEP_provincial_government_act_idea
+				add_popularity = {
+					ideology = market_liberal
+					popularity = 0.03
+				}
 			}
-}
+		}
 
 	}
 	focus = {
@@ -5562,6 +5618,14 @@ focus_tree = {
 				limit = { check_variable = { LEP_coalition_seats > 137 } }
 				custom_effect_tooltip = LEP_when_act_pass
 				add_ideas = LEP_parliament_organization_act_idea
+				add_popularity = {
+					ideology = market_liberal
+					popularity = 0.03
+				}
+				add_popularity = {
+					ideology = social_conservative
+					popularity = 0.03
+				}
 			}
 }
 
@@ -5586,6 +5650,18 @@ focus_tree = {
 			swap_ideas = {
 				remove_idea = LEP_disappointment1
 				add_idea = LEP_complete_nation
+			}
+			add_popularity = {
+				ideology = market_liberal
+				popularity = 0.03
+			}
+			add_popularity = {
+				ideology = social_liberal
+				popularity = 0.03
+			}
+			add_popularity = {
+				ideology = social_democrat
+				popularity = 0.03
 			}
 		}
 
@@ -5643,6 +5719,10 @@ focus_tree = {
 		y = 1
 		completion_reward = {
 			YUN_a_mixed_economic_system_effect = yes
+			add_popularity = {
+				ideology = market_liberal
+				popularity = 0.05
+			}
 		}
 
 	}
@@ -5868,8 +5948,12 @@ focus_tree = {
 				limit = { check_variable = { LEP_coalition_seats > 137 } }
 				custom_effect_tooltip = LEP_when_act_pass
 				add_ideas = LEP_business_registration_act_idea
+				add_popularity = {
+					ideology = social_conservative
+					popularity = 0.05
+				}
 			}
-}
+		}
 
 	}
 	focus = {
@@ -6000,6 +6084,10 @@ focus_tree = {
 				remove_idea = LEP_disappointment
 				add_idea = LEP_disappointment1
 			}
+			add_popularity = {
+				ideology = social_conservative
+				popularity = 0.05
+			}
 		}
 
 	}
@@ -6025,6 +6113,10 @@ focus_tree = {
 			hidden_effect = {
 				FNG_wang_yitang = { CHN_recruit_character_effect = yes }
 			}
+			add_popularity = {
+				ideology = social_conservative
+				popularity = 0.05
+			}
 		}
 
 	}
@@ -6048,6 +6140,18 @@ focus_tree = {
 			swap_ideas = {
 				remove_idea = LEP_unstable_morale
 				add_idea = LEP_military_cost
+			}
+			add_popularity = {
+				ideology = social_conservative
+				popularity = 0.05
+			}
+			add_popularity = {
+				ideology = authoritarian_democrat
+				popularity = 0.03
+			}
+			add_popularity = {
+				ideology = paternal_autocrat
+				popularity = 0.03
 			}
 		}
 
@@ -6119,6 +6223,10 @@ focus_tree = {
 		completion_reward = {
 			LEP_tianyuan_effect = yes
 			add_research_slot_until_five = yes
+			add_popularity = {
+				ideology = social_conservative
+				popularity = 0.03
+			}
 		}
 
 	}
@@ -6536,6 +6644,18 @@ focus_tree = {
 		y = 1
 		completion_reward = {
 			add_ideas = LEP_demo_edu
+			add_popularity = {
+				ideology = social_democrat
+				popularity = 0.05
+			}
+			add_popularity = {
+				ideology = social_liberal
+				popularity = 0.03
+			}
+			add_popularity = {
+				ideology = market_liberal
+				popularity = 0.03
+			}
 		}
 
 	}
@@ -6575,6 +6695,18 @@ focus_tree = {
 		y = 1
 		completion_reward = {
 			add_ideas = LEP_social_reform
+			add_popularity = {
+				ideology = social_democrat
+				popularity = 0.03
+			}
+			add_popularity = {
+				ideology = radical_socialist
+				popularity = 0.03
+			}
+			add_popularity = {
+				ideology = syndicalist
+				popularity = 0.03
+			}
 		}
 
 	}
@@ -6662,6 +6794,10 @@ focus_tree = {
 		y = 1
 		completion_reward = {
 			add_ideas = LEP_strengthen_administrative
+			add_popularity = {
+				ideology = authoritarian_democrat
+				popularity = 0.05
+			}
 		}
 
 	}
@@ -6783,8 +6919,12 @@ focus_tree = {
 		completion_reward = {
 			set_temp_variable = { coalition_partner_var = token:radical_socialist }
 			add_to_coalition = yes
-			LEP_hold_election_seats = yes	# 执政联盟变动 → 重排席位
+			LEP_hold_election_seats = yes
 			add_ideas = LEP_social_revolution
+			add_popularity = {
+				ideology = radical_socialist
+				popularity = 0.08
+			}
 		}
 
 	}
@@ -6811,7 +6951,11 @@ focus_tree = {
 			add_ideas = LEP_demo_nego
 			set_temp_variable = { coalition_partner_var = token:social_liberal }
 			add_to_coalition = yes
-			LEP_hold_election_seats = yes	# 执政联盟变动 → 重排席位
+			LEP_hold_election_seats = yes
+			add_popularity = {
+				ideology = social_liberal
+				popularity = 0.08
+			}
 		}
 
 	}
@@ -6833,6 +6977,10 @@ focus_tree = {
 				remove_idea = LEP_demo_edu2
 				add_idea = LEP_demo_edu3
 			}
+			add_popularity = {
+				ideology = social_liberal
+				popularity = 0.03
+			}
 		}
 
 	}
@@ -6853,6 +7001,10 @@ focus_tree = {
 			swap_ideas = {
 				remove_idea = LEP_social_reform2
 				add_idea = LEP_social_reform3
+			}
+			add_popularity = {
+				ideology = radical_socialist
+				popularity = 0.03
 			}
 		}
 
@@ -6923,6 +7075,14 @@ focus_tree = {
 				limit = { check_variable = { LEP_coalition_seats > 137 } }
 				custom_effect_tooltip = LEP_when_act_pass
 				add_ideas = LEP_physical_education_act_idea
+				add_popularity = {
+					ideology = authoritarian_democrat
+					popularity = 0.03
+				}
+				add_popularity = {
+					ideology = paternal_autocrat
+					popularity = 0.03
+				}
 			}
 }
 
@@ -6966,6 +7126,10 @@ focus_tree = {
 				remove_idea = LEP_national_planning
 				add_idea = LEP_national_planning2
 			}
+			add_popularity = {
+				ideology = authoritarian_democrat
+				popularity = 0.03
+			}
 		}
 
 	}
@@ -6986,6 +7150,10 @@ focus_tree = {
 			add_timed_idea = {
 				idea = LEP_centralized_unification
 				days = 270
+			}
+			add_popularity = {
+				ideology = authoritarian_democrat
+				popularity = 0.03
 			}
 		}
 
