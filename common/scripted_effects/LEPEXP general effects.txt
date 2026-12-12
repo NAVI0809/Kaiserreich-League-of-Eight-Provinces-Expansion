@@ -1746,6 +1746,68 @@ LEP_worsen_military_reorganization_effect = {
 	}
 }
 
+#################################################
+####       ------------MIOS------------      ####
+LEPEXP_unlock_shenyang_arsenal_trait = {
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { research_bonus < 0.1 } }
+			set_temp_variable = { build_cost_ic_to_gain = 0 }
+			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_0 } }
+		}
+		else_if = {
+			limit = { check_variable = { research_bonus < 0.2 } }
+			set_temp_variable = { build_cost_ic_to_gain = -0.01 }
+			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_1 } }
+		}
+		else_if = {
+			limit = { check_variable = { research_bonus < 0.3 } }
+			set_temp_variable = { build_cost_ic_to_gain = -0.02 }
+			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_2 } }
+		}
+		else_if = {
+			limit = { check_variable = { research_bonus < 0.4 } }
+			set_temp_variable = { build_cost_ic_to_gain = -0.03 }
+			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_3 } }
+		}
+		else_if = {
+			limit = { check_variable = { research_bonus < 0.5 } }
+			set_temp_variable = { build_cost_ic_to_gain = -0.04 }
+			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_4 } }
+		}
+		else_if = {
+			limit = { check_variable = { research_bonus < 0.6 } }
+			set_temp_variable = { build_cost_ic_to_gain = -0.05 }
+			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_5 } }
+		}
+		else_if = {
+			limit = { check_variable = { research_bonus < 0.7 } }
+			set_temp_variable = { build_cost_ic_to_gain = -0.06 }
+			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_6 } }
+		}
+		else_if = {
+			limit = { check_variable = { research_bonus < 0.8 } }
+			set_temp_variable = { build_cost_ic_to_gain = -0.07 }
+			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_7 } }
+		}
+		else_if = {
+			limit = { check_variable = { research_bonus < 0.9 } }
+			set_temp_variable = { build_cost_ic_to_gain = -0.08 }
+			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_8 } }
+		}
+		else_if = {
+			limit = { check_variable = { research_bonus < 1 } }
+			set_temp_variable = { build_cost_ic_to_gain = -0.09 }
+			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_9 } }
+		}
+		else = {
+			set_temp_variable = { build_cost_ic_to_gain = -0.10 }
+			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_10 } }
+		}
+	}
+	custom_effect_tooltip = LEP_shenyang_arsenal_scaling_tt
+}
+
 LEP_Show_fujian_Notification_List = {
 	# RECURSIVE scripted effect. EDIT WITH CAUTION!
 	set_temp_variable = { current_factory = fujian_factory_list^LEP_fujian_array_index }
@@ -1872,6 +1934,10 @@ LEP_unlock_fujian_policies = {
 	unlock_mio_policy_tooltip = { policy = LEP_mio_policy_hire_state_construction_companies show_modifiers = no }
 	unlock_mio_policy_tooltip = { policy = LEP_mio_policy_buy_out_land_holdings show_modifiers = no }
 }
+
+
+####       ------------MIOS------------      ####
+#################################################
 
 LEP_NSU_left = {
 	custom_effect_tooltip = LEP_NSU_left_tt
@@ -3329,3 +3395,4 @@ LEP_liberation_war_PREV_effect = {
 		activate_targeted_decision = { target = PREV decision = LEP_liberation_war_decision }
 	}
 }
+

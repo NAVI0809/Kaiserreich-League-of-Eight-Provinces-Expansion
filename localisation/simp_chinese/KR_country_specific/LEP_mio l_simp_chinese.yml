@@ -158,6 +158,8 @@
  LEP_fujian_1: "§Y民用工厂§!"
  LEP_fujian_2: "§G军用工厂§!"
  LEP_fujian_3: "§C海军船坞§!"
+
+ LEP_shenyang_arsenal_scaling_tt: "§g§H[THIS.GetName]§!当前每有[?0.1|W%0]的£research_speed_icon §H研究加成§!，£GFX_build_cost_ic_texticon 生产花费将降低[?-0.01|-=%]。\n£GFX_build_cost_ic_texticon 生产花费加成上限为[?-0.10|-=%]。\n\n目前§H[THIS.GetName]§!拥有[?research_bonus|W%]的£research_speed_icon §H研究加成§!，这将使得£GFX_build_cost_ic_texticon 生产花费降低[?build_cost_ic_to_gain|-=%]。§!"
  ### 军事决议 ###
  #MIO投资决议
  LEP_MIO_jinling_investment: "投资金陵兵工厂"
