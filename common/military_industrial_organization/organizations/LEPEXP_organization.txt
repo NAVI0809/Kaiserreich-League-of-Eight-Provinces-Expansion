@@ -11,7 +11,62 @@
 ##################
 ### Naval MIOs ###
 ##################
+LEP_shenyang_arsenal_organisation = {
+	name = mio_shenyang_arsenal_organisation
+	icon = GFX_idea_LEP_MIO_shenyang_arsenal
+	allowed = {
+		OR = {
+			is_chinese_tag = yes
+			has_country_flag = MOD_LEPEXP_UPDATE
+		}
+	}
+	available = {
+		OR = {
+			FROM = { owns_state = 716 } 
+			716 = { owner = { is_subject_of = FROM } }
+		}
+	}
 
+	equipment_type = {
+		armor
+		motorized_equipment
+		mio_cat_eq_all_mechanised
+	}
+
+	research_categories = {
+		mio_cat_tech_all_armor_and_modules
+		mio_cat_tech_all_motorized_mechanized
+	}
+
+on_industrial_manufacturer_assigned = {
+	add_to_variable = { LEP_mio_assigned_manufacturer_num = 1 }
+
+	set_variable = {
+		daily_funds_requirement = {
+			value = 9
+			divide = 7
+		}
+	}
+	set_variable = {
+		daily_funds_gained = 456
+	}
+
+	custom_effect_tooltip = LEP_MIO_Research_Gain_tt
+}
+	on_tech_research_completed = {
+		if = {
+			limit = { NOT = { has_mio_flag = LEP_disable_research_speed_loss } }
+			LEP_reset_mio_research_speeds = yes
+		}
+	}
+	on_tech_research_cancelled = {
+		LEP_reset_mio_research_speeds = yes
+	}
+	ai_will_do = { base = 1000 }
+	initial_trait = {
+		name = LEP_shenyang_arsenal_mio_desc
+	}
+}
 #####################
 ### Airplane MIOs ###
 #####################

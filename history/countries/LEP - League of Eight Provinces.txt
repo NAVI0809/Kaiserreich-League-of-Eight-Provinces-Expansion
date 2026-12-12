@@ -512,6 +512,7 @@ mio:LEP_fujian_organisation = {
 	resize_array = { fujian_factory_list = LEP_notification_list_maximum }
 	resize_array = { fujian_state_list = LEP_notification_list_maximum }
 }
+LEP_setup_custom_MIOs = yes
 #tsingtau collab level
 set_variable = {
 	var = LEP_tsingtau_level

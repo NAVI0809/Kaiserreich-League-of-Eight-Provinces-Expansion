@@ -1748,6 +1748,138 @@ LEP_worsen_military_reorganization_effect = {
 
 #################################################
 ####       ------------MIOS------------      ####
+LEP_setup_custom_MIOs = {
+	if = {
+		limit = { has_dlc_aat = yes }
+		#Setup the R&D MIOs
+		every_military_industrial_organization = {
+			limit = {
+				OR = {
+					is_military_industrial_organization = LEP_shenyang_arsenal_organisation
+				}
+			}
+			set_variable = { max_research_speed = 0.5 }
+			set_variable = { weekly_research_speed_gain = 0.01 }
+			set_variable = { weekly_funds_requirement = 9 }
+		}
+	}
+}	
+
+LEP_Update_MIO_Research_Speeds = {
+	### Research MIOs ###
+	every_military_industrial_organization = {
+		limit = {
+			OR = {
+				is_military_industrial_organization = LEP_shenyang_arsenal_organisation
+			}
+		}
+		set_variable = { Previous_Week_Funds = Current_Week_Funds }
+		set_variable = { Current_Week_Funds = funds }
+		set_variable = { weekly_funds_gained = { value = Current_Week_Funds subtract = Previous_Week_Funds clamp = { min = 0 max = 10000 } } }
+
+		if = { #Weekly trigger for giving incremental research bonus to MIO
+			limit = {
+				check_variable = { LEP_mio_assigned_manufacturer_num > 0 } #So that the MIO can only gain research speed from manufacturing weapons
+				check_variable = { weekly_funds_gained > weekly_funds_requirement }
+			}
+			if = {
+				limit = { check_variable = { research_bonus < max_research_speed } }
+				add_mio_research_bonus = weekly_research_speed_gain
+				add_to_variable = { total_campaign_research_speed = weekly_research_speed_gain_loc }
+			}
+			### Max Research Speed Alerts ###
+			if = {
+				limit = {
+					OR = {
+						check_variable = { research_bonus > max_research_speed }
+						check_variable = { research_bonus = max_research_speed }
+					}
+				}
+				set_mio_research_bonus = max_research_speed
+				if = {
+					limit = { NOT = { has_mio_flag = LEP_research_bonus_max_notification } }
+					set_mio_flag = LEP_research_bonus_max_notification
+					# PREV = country global = global scope
+					add_to_array = { PREV.RUS_MIO_alert_names = THIS }
+					add_to_array = { PREV.RUS_MIO_research_speeds = research_bonus }
+					add_to_array = { PREV.RUS_MIO_alerts = PREV }
+					PREV = { scoped_sound_effect = diplomatic_notification }
+					set_variable_to_random = global.kaiserreich_alerts_dirty
+				}
+			}
+		}
+	}
+}
+
+LEP_Update_Decaying_Funds_Bonus = {
+	log = "[GetLogRoot]: Executed scripted effect LEP_Update_Decaying_Funds_Bonus"
+	every_military_industrial_organization = {
+		limit = { #Only update those that are currently being used by player and that have the bonus
+			is_in_array = { PREV.LEP_decaying_funds_bonus_mios = THIS }
+			is_mio_assigned_to_task = yes
+		}
+		set_temp_variable = { LEP_weekly_funds_decay_temp_2 = LEP_weekly_funds_decay_temp_1 }
+		if = { #If LEP_decaying_funds_bonus less than or equal to funds decay, clear the var
+			limit = { NOT = { check_variable = { LEP_decaying_funds_bonus > LEP_weekly_funds_decay_temp_2 } } }
+			set_temp_variable = { LEP_weekly_funds_decay_temp_2 = LEP_decaying_funds_bonus }
+			clear_variable = LEP_decaying_funds_bonus
+		}
+		else = {
+			subtract_from_variable = { LEP_decaying_funds_bonus = LEP_weekly_funds_decay_temp_2 }
+		}
+		multiply_temp_variable = { LEP_weekly_funds_decay_temp_2 = -1 }
+		add_mio_funds_gain_factor = LEP_weekly_funds_decay_temp_2
+	}
+	#Reset Notification Arrays
+	clear_array = ROOT.LEP_decaying_funds_bonus_mios
+	clear_array = ROOT.LEP_decaying_funds_bonuses
+	every_military_industrial_organization = {
+		limit = { has_variable = RUS_decaying_funds_bonus }
+		add_to_array = { PREV.LEP_decaying_funds_bonus_mios = THIS }
+		add_to_array = { PREV.LEP_decaying_funds_bonuses = RUS_decaying_funds_bonus }
+	}
+}
+
+LEP_show_decaying_funds_bonuses = {
+	# RECURSIVE scripted effect. EDIT WITH CAUTION!
+	set_temp_variable = { current_mio = FROM.LEP_decaying_funds_bonus_mios^current_mio_index }
+	set_temp_variable = { current_mio_decaying_funds_bonus = FROM.LEP_decaying_funds_bonuses^current_mio_index }
+	custom_effect_tooltip = RUS_av_decaying_funds_bonus_present
+	add_to_temp_variable = { current_mio_index = 1 }
+	if = {
+		limit = { check_variable = { var:current_mio_index < FROM.LEP_decaying_funds_bonus_mios^num } }
+		LEP_show_decaying_funds_bonuses = yes
+	}
+}
+
+LEP_improve_shenyang_effect = {
+	mio:LEP_shenyang_arsenal_organisation = {
+		set_mio_name_key = shenyang_arsenal_improved
+	}
+}
+
+LEP_reset_mio_research_speeds = {
+	hidden_effect = {
+		set_mio_research_bonus = 0
+		clr_mio_flag = LEP_research_bonus_max_notification
+	}
+	custom_effect_tooltip = RUS_manufacturer_research_reset_tt
+	custom_effect_tooltip = tooltip_white_line
+}
+LEP_calculate_daily_funds_gain_and_requirement = {
+	set_variable = {
+		daily_funds_gained = {
+			value = weekly_funds_gained
+			divide = 7
+		}
+	}
+	set_variable = {
+		daily_funds_requirement = {
+			value = weekly_funds_requirement
+			divide = 7
+		}
+	}
+}
 LEPEXP_unlock_shenyang_arsenal_trait = {
 	hidden_effect = {
 		if = {

@@ -316,4 +316,16 @@ on_actions = {
 			}
 		}
 	}
+	on_weekly = {
+		effect = {
+			if = { ### MIO weekly updates
+				limit = { 
+					has_dlc_aat = yes 
+					tag = LEP
+				}
+				LEP_Update_MIO_Research_Speeds = yes
+				LEP_Update_Decaying_Funds_Bonus = yes
+			}
+		}
+	}
 }

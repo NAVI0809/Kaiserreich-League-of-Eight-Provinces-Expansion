@@ -326,3 +326,31 @@ define_text = {
 		localization_key = LEP_Stuart_dem_desc
 	}
 }
+
+define_text = {
+	name = LEP_MIO_Funds_Requirement
+	text = {
+		trigger = {
+			check_variable = { weekly_funds_gained > weekly_funds_requirement }
+		}
+		localization_key = LEP_MIO_Research_Gain_positive_tt
+	}
+	text = {
+		localization_key = LEP_MIO_Research_Gain_negative_tt
+	}
+}
+
+
+
+define_text = {
+	name = LEP_callback_global_test
+	text = {
+		trigger = {
+			has_global_flag = LEP_callback_test_fired
+		}
+		localization_key = LEP_callback_test_yes
+	}
+	text = {
+		localization_key = LEP_callback_test_no
+	}
+}

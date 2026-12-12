@@ -159,7 +159,17 @@
  LEP_fujian_2: "§G军用工厂§!"
  LEP_fujian_3: "§C海军船坞§!"
 
+ mio_shenyang_arsenal_organisation: "沈阳兵工厂"
+ shenyang_arsenal_improved: "东三省兵工厂"
+ shenyang_arsenal_improved_desc: "$LEP_shenyang_arsenal_mio_desc$"
+ shenyang_arsenal_improved_LEP: "$shenyang_arsenal_LEP_MIO$"
+ LEP_shenyang_arsenal_mio_desc: "$shenyang_arsenal_LEP_MIO$\n§L$shenyang_arsenal_desc$§!"
+ shenyang_arsenal_LEP_MIO: "坦克与机动车辆生产设计商"
+ shenyang_arsenal_desc: "todo"
  LEP_shenyang_arsenal_scaling_tt: "§g§H[THIS.GetName]§!当前每有[?0.1|W%0]的£research_speed_icon §H研究加成§!，£GFX_build_cost_ic_texticon 生产花费将降低[?-0.01|-=%]。\n£GFX_build_cost_ic_texticon 生产花费加成上限为[?-0.10|-=%]。\n\n目前§H[THIS.GetName]§!拥有[?research_bonus|W%]的£research_speed_icon §H研究加成§!，这将使得£GFX_build_cost_ic_texticon 生产花费降低[?build_cost_ic_to_gain|-=%]。§!"
+ LEP_MIO_Research_Gain_tt: "§g当被分配为£industrial_manufacturer_icon §H制造商§!时，该§H军工机构§!将逐渐获得£research_speed_icon §H研究加成§!（分配到多条生产线时效果不会叠加）\n\n每周£research_speed_icon §H研究加成§!增长：[?weekly_research_speed_gain|2W%]\n£research_speed_icon §H研究加成§!软上限：[?max_research_speed|2W%]\n获取£research_speed_icon §H研究加成§!所需的最低每日§H经费§!：[?daily_funds_requirement|2W]\n\n[LEP_MIO_Funds_Requirement]£research_speed_icon §H研究加成§!（当前每日§H经费§!：[?daily_funds_gained|2W]）§! 最低每日经费：[?daily_funds_requirement|2W]当前每日经费：[?daily_funds_gained|2W]"
+ LEP_MIO_Research_Gain_positive_tt: "§G当前已获取§!"
+ LEP_MIO_Research_Gain_negative_tt: "§R当前未获取§!"
  ### 军事决议 ###
  #MIO投资决议
  LEP_MIO_jinling_investment: "投资金陵兵工厂"
