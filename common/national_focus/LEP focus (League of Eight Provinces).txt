@@ -3480,7 +3480,27 @@ focus_tree = {
 					ideology = social_conservative
 					popularity = 0.05
 				}
-					LEP_election_pending_JNSB = yes
+				LEP_election_pending_JNSB = yes
+			}
+			if = {
+				limit = {
+					has_government = social_democrat
+				}
+				add_ideas = LEP_civil_code_idea_1
+				add_popularity = {
+					ideology = social_democrat
+					popularity = 0.05
+				}
+			}
+			if = {
+				limit = {
+					has_government = authoritarian_democrat
+				}
+				add_ideas = LEP_civil_code_idea_3
+				add_popularity = {
+					ideology = authoritarian_democrat
+					popularity = 0.05
+				}
 			}
 			hidden_effect = {
 				activate_targeted_decision = { target = LEP decision = LEP_civil_code }	
