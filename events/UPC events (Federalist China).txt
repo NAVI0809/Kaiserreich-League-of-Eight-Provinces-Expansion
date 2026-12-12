@@ -69,7 +69,12 @@ country_event = {
 	option = {
 		log = "[GetLogInfo]: event UPC.chinademocraticleague.001 option UPC.chinademocraticleague.001.c"
 		name = UPC.chinademocraticleague.001.c #Proof bourgeois reformism goes nowhere.
-		trigger = { china_is_aligned_with_kmt = yes }
+		trigger = { 
+			china_is_aligned_with_kmt = yes 
+			NOT = {
+				tag = LEP
+			}
+		}
 	}
 	option = {
 		log = "[GetLogInfo]: event UPC.chinademocraticleague.001 option UPC.chinademocraticleague.001.e"
@@ -147,11 +152,24 @@ country_event = {
 			}
 			china_is_aligned_with_federalists = yes
 		}
+		if = {
+			limit = {
+				tag = LEP
+			}
+			hidden_effect = {
+				country_event = { id = league_mid.10 days = 5 }
+			}
+		}
 	}
 	option = {
 		log = "[GetLogInfo]: event UPC.chinademocraticleague.002 option UPC.chinademocraticleague.002.e"
 		name = UPC.chinademocraticleague.002.e #Revisionist, bourgeoisie, and counter-revolutionary!
-		trigger = { china_is_aligned_with_kmt = yes }
+		trigger = { 
+			china_is_aligned_with_kmt = yes 
+			NOT = {
+				tag = LEP
+			}
+		}
 	}
 	option = {
 		log = "[GetLogInfo]: event UPC.chinademocraticleague.002 option UPC.chinademocraticleague.002.f"
@@ -163,9 +181,6 @@ country_event = {
 				tag = GXC
 				tag = YUN
 			}
-		}
-		LEP = {
-			country_event = { id = league_mid.10 days = 5 }
 		}
 	}
 }
