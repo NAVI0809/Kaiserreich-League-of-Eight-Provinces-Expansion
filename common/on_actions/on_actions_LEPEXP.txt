@@ -83,6 +83,11 @@ on_actions = {
                     has_war = yes
                     OR = { tag = CHI tag = ANQ tag = SHD }
                     has_war_with = LEP
+                    # 只在崩溃已启动后才兜底：LEP 持有 league_collapse_LEP，说明 KR 的
+                    # league_collapse_events.104（或 mod 自家路线）已经把混战状态铺开了。
+                    # 缺这句时，1936.1.1 LEP 对闽赣根据地（CHI）的内战也会让条件当天成立，
+                    # 于是士气 40、保卫南京、华东混战决议全部提前一个多月上线。
+                    LEP = { has_idea = league_collapse_LEP }
                     OR = {
                         NOT = {
                             OR = {
