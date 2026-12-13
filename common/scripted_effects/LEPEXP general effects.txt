@@ -1773,9 +1773,32 @@ LEP_Update_MIO_Research_Speeds = {
 				is_military_industrial_organization = LEP_shenyang_arsenal_organisation
 			}
 		}
+
+		# DEBUG：读取当前 MIO 经费
+		set_variable = { LEP_weekly_debug = 789 }
+		set_variable = { LEP_debug_current_funds = funds }
+
 		set_variable = { Previous_Week_Funds = Current_Week_Funds }
 		set_variable = { Current_Week_Funds = funds }
-		set_variable = { weekly_funds_gained = { value = Current_Week_Funds subtract = Previous_Week_Funds clamp = { min = 0 max = 10000 } } }
+
+		set_variable = { LEP_debug_current_week_funds = Current_Week_Funds }
+		set_variable = { weekly_funds_gained = Current_Week_Funds }
+		subtract_from_variable = { weekly_funds_gained = Previous_Week_Funds }
+
+		if = {
+    		limit = {
+        		check_variable = { weekly_funds_gained < 0 }
+    		}
+   		    set_variable = { weekly_funds_gained = 0 }
+		}
+		
+		# DEBUG：记录每周资金计算结果
+		set_variable = { LEP_debug_previous_funds = Previous_Week_Funds }
+		set_variable = { LEP_debug_weekly_funds_gained = weekly_funds_gained }
+		set_variable = { LEP_debug_math_test = 10 }
+		subtract_from_variable = { LEP_debug_math_test = 3 }
+
+		LEP_calculate_daily_funds_gain_and_requirement = yes
 
 		if = { #Weekly trigger for giving incremental research bonus to MIO
 			limit = {
@@ -1867,17 +1890,20 @@ LEP_reset_mio_research_speeds = {
 	custom_effect_tooltip = tooltip_white_line
 }
 LEP_calculate_daily_funds_gain_and_requirement = {
+	# Daily Funds Gained
 	set_variable = {
-		daily_funds_gained = {
-			value = weekly_funds_gained
-			divide = 7
-		}
+		daily_funds_gained = weekly_funds_gained
 	}
+	divide_variable = {
+		daily_funds_gained = 7
+	}
+
+	# Daily Funds Required for Bonus
 	set_variable = {
-		daily_funds_requirement = {
-			value = weekly_funds_requirement
-			divide = 7
-		}
+		daily_funds_requirement = weekly_funds_requirement
+	}
+	divide_variable = {
+		daily_funds_requirement = 7
 	}
 }
 LEPEXP_unlock_shenyang_arsenal_trait = {

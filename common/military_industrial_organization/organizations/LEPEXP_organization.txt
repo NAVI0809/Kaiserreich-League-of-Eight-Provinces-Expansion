@@ -21,10 +21,11 @@ LEP_shenyang_arsenal_organisation = {
 		}
 	}
 	available = {
-		OR = {
-			FROM = { owns_state = 716 } 
-			716 = { owner = { is_subject_of = FROM } }
-		}
+		FROM = { owns_state = 613 } #debug
+		#OR = {
+		#	FROM = { owns_state = 716 } 
+		#	716 = { owner = { is_subject_of = FROM } }
+		#}
 	}
 
 	equipment_type = {
@@ -38,21 +39,12 @@ LEP_shenyang_arsenal_organisation = {
 		mio_cat_tech_all_motorized_mechanized
 	}
 
-on_industrial_manufacturer_assigned = {
-	add_to_variable = { LEP_mio_assigned_manufacturer_num = 1 }
-
-	set_variable = {
-		daily_funds_requirement = {
-			value = 9
-			divide = 7
-		}
+	on_industrial_manufacturer_assigned = {
+		add_to_variable = { LEP_mio_assigned_manufacturer_num = 1 }
+		LEP_calculate_daily_funds_gain_and_requirement = yes
+		custom_effect_tooltip = LEP_MIO_Research_Gain_tt
+		custom_effect_tooltip = tooltip_white_line
 	}
-	set_variable = {
-		daily_funds_gained = 456
-	}
-
-	custom_effect_tooltip = LEP_MIO_Research_Gain_tt
-}
 	on_tech_research_completed = {
 		if = {
 			limit = { NOT = { has_mio_flag = LEP_disable_research_speed_loss } }
