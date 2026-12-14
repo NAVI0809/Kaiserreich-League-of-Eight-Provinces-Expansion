@@ -681,6 +681,66 @@ LEPEXP_DEBUG_CAT = {
 		}
 	}
 
+	#WB debug: 沈阳厂调试决议。代码中的 setup 仅在开局执行，不会回溯旧存档，
+	#WB debug: 故用此决议在现档中套用测试参数（门槛 0.2、补资金、提规模至网关可用）
+	LEPEXP_MIO_debug_shenyang = {
+		icon = generic_industry
+		fire_only_once = no
+		cost = 0
+		visible = {
+			is_debug = yes
+		}
+		available = {
+			is_ai = no
+		}
+		allowed = {
+			tag = LEP
+		}
+		complete_effect = {
+			mio:LEP_shenyang_arsenal_organisation = {
+				add_mio_size = 10
+				add_mio_funds = 500
+				#WB fix: 门槛与 LEP_setup_custom_MIOs 同步，正式值 2.0
+				set_variable = { weekly_funds_requirement = 2.0 }
+			}
+		}
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	#WB debug: 通过把研究加成顶满来取得最高档生产成本减免，走的是真实机制而非直接塞 trait
+	#WB debug: 三步：抬高软上限至 100% → 将 research_bonus 顶到上限 → 调用阶梯结算选中 tankograd_10（-10%）
+	#WB debug: 副作用：max_research_speed 会被永久改为 1，该 MIO 此后可累积到 100% 研究加成
+	#WB debug: 注意：若此前已结算过低档，两档加成会叠加并超过名义上限 -10%，属调试预期
+	LEPEXP_MIO_debug_shenyang_costcap = {
+		icon = generic_industry
+		fire_only_once = no
+		cost = 0
+		visible = {
+			is_debug = yes
+		}
+		available = {
+			is_ai = no
+		}
+		allowed = {
+			tag = LEP
+		}
+		complete_effect = {
+			mio:LEP_shenyang_arsenal_organisation = {
+				#WB debug: 阶梯最高档要求 research_bonus >= 1，需先抬高软上限，否则顶不上去
+				set_variable = { max_research_speed = 1 }
+				#WB debug: 把研究加成拉满至 100%
+				set_mio_research_bonus = 1
+				#WB debug: 触发阶梯结算，按满值选中 LEP_shenyang_tankograd_10
+				LEPEXP_unlock_shenyang_arsenal_trait = yes
+			}
+		}
+		ai_will_do = {
+			base = 0
+		}
+	}
+
 	LEPEXP_MIO_debug_gamayun = {
 		icon = generic_industry
 		fire_only_once = no

@@ -324,7 +324,9 @@ on_actions = {
 					tag = LEP
 				}
 				LEP_Update_MIO_Research_Speeds = yes
-				LEP_Update_Decaying_Funds_Bonus = yes
+				#WB fix: LEP_Update_Decaying_Funds_Bonus 无驱动源（Weekly_funds_decay 在 LEP 全库无来源，AV 等价 MIO 未移植），每周空跑，暂时停用
+				#WB fix: 移植 AV 等价 MIO 并补齐 temp_1 初始化后，取消下面一行注释即可恢复
+				#LEP_Update_Decaying_Funds_Bonus = yes
 			}
 		}
 	}

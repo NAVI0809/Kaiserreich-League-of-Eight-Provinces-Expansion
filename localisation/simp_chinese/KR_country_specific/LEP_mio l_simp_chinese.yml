@@ -53,6 +53,10 @@
  LEPEXP_MIO_debug_jinling: "金陵兵工厂调试"
  LEPEXP_MIO_debug_jianqiao: "笕桥调试"
  LEPEXP_MIO_debug_fujian: "福建飞机调试"
+ #WB debug: 沈阳厂调试决议名称
+ LEPEXP_MIO_debug_shenyang: "沈阳兵工厂调试"
+ #WB debug: 沈阳厂成本减免满档调试决议名称
+ LEPEXP_MIO_debug_shenyang_costcap: "沈阳兵工厂成本减免满档"
 
 
  mio_jinling_organisation: "金陵兵工厂"
@@ -86,7 +90,7 @@
  lepexp_jinling_NAVY_1: "承包舰艇分段建造"
  lepexp_jinling_NAVY_2: "造船部门扩张"
  mio_jinling_navy_1_tt: "还有§Y1§!个造船部门§Y特性§!可以升级"
- lepexp_jinling_art_1: "身管自紧技术"
+ #lepexp_jinling_art_1: "身管自紧技术"
  lepexp_jinling_generic_1: "引进电解铝生产线"
  lepexp_jinling_generic_2: "投资金陵钢铁厂"
  lepexp_jinling_generic_3: "引进合成橡胶生产线"
@@ -146,6 +150,10 @@
 
  LEP_mio_policy_hire_state_construction_companies: "聘请商帮建筑公司"
  LEP_mio_policy_buy_out_land_holdings: "收购私人土地"
+ #WB fix: 以下三条原直接复用 KR 的 RUS_mio_policy_* 键，现改为 LEP 自有键，文案沿用原版
+ LEP_mio_policy_RD_Cap: "研发部门扩张"
+ LEP_mio_policy_RD_Growth: "修改研发规程"
+ LEP_mio_policy_improved_external_equipment: "改进外部设备"
 
  fujian_upgrade_1_3_tt: "§g初始建造进度将提高§G20%§!§!"
  fujian_upgrade_1_4_tt: "§g随机建设建筑的时间间隔减少§G50§!日§!"
@@ -160,15 +168,34 @@
  LEP_fujian_3: "§C海军船坞§!"
 
  mio_shenyang_arsenal_organisation: "沈阳兵工厂"
+ #WB debug: 三个占位 trait 共用的显示名
+ LEP_shenyang_debug_trait: "debug trait"
+ #WB port: tankograd 阶梯 12 个节点共用的显示名（网关 + 11 档展示）
+ 
  shenyang_arsenal_improved: "东三省兵工厂"
  shenyang_arsenal_improved_desc: "$LEP_shenyang_arsenal_mio_desc$"
  shenyang_arsenal_improved_LEP: "$shenyang_arsenal_LEP_MIO$"
- LEP_shenyang_arsenal_mio_desc: "$shenyang_arsenal_LEP_MIO$\n§L$shenyang_arsenal_desc$§!"
+ LEP_shenyang_arsenal_mio_desc: "$shenyang_arsenal_LEP_MIO$\n§L$shenyang_arsenal_desc$§!\n"
  shenyang_arsenal_LEP_MIO: "坦克与机动车辆生产设计商"
- shenyang_arsenal_desc: "todo"
+ shenyang_arsenal_desc: "东三省兵工厂的前身是奉天军械厂。1921年，张作霖在沈阳大东边门外择地兴建新厂，委韩麟春为督办、杨宇霆总理厂务，自丹麦、德国、日本大批购入机床，并延聘外籍技师驻厂指导。至1928年前后，全厂已有机器八千余台、职工逾两万人，下设枪厂、枪弹厂、炮弹厂、炮厂、火具厂、铁工厂与发电所，规模冠绝全国，时人称之为东方第一兵工厂。所出辽十三式步枪、仿日三八式野炮、各式迫击炮与无烟火药，除装备奉军外还行销关内各省。此后局势几经反复，厂区数度易手，设备与图纸颇有散佚，然而完整的重工业骨架与熟练的工匠群体仍在。谁能真正掌握这座工厂，谁就握住了关外兵工的命脉。"
  LEP_shenyang_arsenal_scaling_tt: "§g§H[THIS.GetName]§!当前每有[?0.1|W%0]的£research_speed_icon §H研究加成§!，£GFX_build_cost_ic_texticon 生产花费将降低[?-0.01|-=%]。\n£GFX_build_cost_ic_texticon 生产花费加成上限为[?-0.10|-=%]。\n\n目前§H[THIS.GetName]§!拥有[?research_bonus|W%]的£research_speed_icon §H研究加成§!，这将使得£GFX_build_cost_ic_texticon 生产花费降低[?build_cost_ic_to_gain|-=%]。§!"
- LEP_MIO_Research_Gain_tt: "§g当被分配为£industrial_manufacturer_icon §H制造商§!时，该§H军工机构§!将逐渐获得£research_speed_icon §H研究加成§!（分配到多条生产线时效果不会叠加）\n\n每周£research_speed_icon §H研究加成§!增长：[?weekly_research_speed_gain|2W%]\n£research_speed_icon §H研究加成§!软上限：[?max_research_speed|2W%]\n获取£research_speed_icon §H研究加成§!所需的最低每日§H经费§!：[?daily_funds_requirement|2W]\n\n[LEP_MIO_Funds_Requirement]£research_speed_icon §H研究加成§!（当前每日§H经费§!：[?daily_funds_gained|2W]）§!\n\n§Y调试数据§!\n每周更新测试：[?LEP_weekly_debug|0]\n当前资金：[?LEP_debug_current_funds|0]\n上周资金记录：[?LEP_debug_previous_funds|0]\n每周资金增量：[?LEP_debug_weekly_funds_gained|0]\n本周资金记录：[?LEP_debug_current_week_funds|0]\n减法指令测试：[?LEP_debug_math_test|0]"
+ #WB debug: 本行末尾追加三个核心变量显示（软上限/周增长/周门槛），用于判定 LEP_setup_custom_MIOs 是否写入成功
+ #WB debug: 本行末尾的调试段已移除（对应调试变量已停用），恢复为 KR 等价文案
+ LEP_MIO_Research_Gain_tt: "§g当被分配为£industrial_manufacturer_icon §H制造商§!时，该§H军工机构§!将逐渐获得£research_speed_icon §H研究加成§!（分配到多条生产线时效果不会叠加）\n\n每周£research_speed_icon §H研究加成§!增长：[?weekly_research_speed_gain|2W%]\n£research_speed_icon §H研究加成§!软上限：[?max_research_speed|2W%]\n获取£research_speed_icon §H研究加成§!所需的最低每日§H经费§!：[?daily_funds_requirement|2W]\n\n[LEP_MIO_Funds_Requirement]£research_speed_icon §H研究加成§!（当前每日§H经费§!：[?daily_funds_gained|2W]）§!"
+ #WB fix: 恢复被误删的键，common/scripted_localisation/LEP_dem scripted_loc.txt:336 仍在引用
+ LEP_MIO_Research_Gain_positive_tt: "§G当前已获取§!"
  LEP_MIO_Research_Gain_negative_tt: "§R当前未获取§!"
+
+ LEP_shenyang_tankograd: "东北的坦克城"
+ LEP_shenyang_design_investment: "设计部门投资"
+ LEP_shenyang_carburettor_invention: "新款化油器"
+ LEP_shenyang_production_investmen: "生产线投资"
+ LEP_shenyang_additional_armour: "附加装甲"
+ LEP_shenyang_technicians: "召回技工"
+ LEP_shenyang_antifragmentation_lining: "防破片内衬"
+ LEP_shenyang_surface_hardening: "装甲表面硬化处理"
+ LEP_shenyang_AA_HMG: "加装车顶高射机枪"
+
  ### 军事决议 ###
  #MIO投资决议
  LEP_MIO_jinling_investment: "投资金陵兵工厂"

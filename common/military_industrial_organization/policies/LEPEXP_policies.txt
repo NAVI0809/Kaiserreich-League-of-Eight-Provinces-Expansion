@@ -70,7 +70,8 @@ LEP_mio_policy_buy_out_land_holdings = {
 }
 
 LEP_mio_policy_RD_Cap = {
-	name = RUS_mio_policy_RD_Cap
+	#WB fix: 原为 RUS_mio_policy_RD_Cap，复用 KR 键存在跨 mod 依赖；改用 LEP 自有键，loc 文案沿用原版
+	name = LEP_mio_policy_RD_Cap
 	icon = GFX_idea_jap_supremacy_of_technology
 	allowed = {
 		OR = {
@@ -90,7 +91,8 @@ LEP_mio_policy_RD_Cap = {
 }
 
 LEP_mio_policy_RD_Growth = {
-	name = RUS_mio_policy_RD_Growth
+	#WB fix: 原为 RUS_mio_policy_RD_Growth，复用 KR 键存在跨 mod 依赖；改用 LEP 自有键，loc 文案沿用原版
+	name = LEP_mio_policy_RD_Growth
 	icon = GFX_idea_jap_supremacy_of_technology
 	allowed = {
 		OR = {
@@ -110,7 +112,8 @@ LEP_mio_policy_RD_Growth = {
 }
 
 LEP_mio_policy_improved_external_equipment = {
-	name = RUS_mio_policy_improved_external_equipment
+	#WB fix: 原为 RUS_mio_policy_improved_external_equipment，复用 KR 键存在跨 mod 依赖；改用 LEP 自有键，loc 文案沿用原版
+	name = LEP_mio_policy_improved_external_equipment
 	icon = GFX_generic_mio_department_icon_tank_general_engine
 	allowed = {
 		has_dlc_nsb = yes

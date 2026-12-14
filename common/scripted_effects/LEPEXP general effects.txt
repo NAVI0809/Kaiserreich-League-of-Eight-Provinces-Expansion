@@ -926,6 +926,10 @@ LEP_recruit_PAC_endgame_advisors_effect = {
 }
 
 LEP_dem_unification_effect = {
+	#WB fix: 与 LEP_qi_unification_effect 同理，补齐 tag alias CHN 所指向的全局变量。
+	#WB fix: 民主路线同样走自建统一路径，china_target_scorer 未必选中 LEP，
+	#WB fix: 不补写则 13 处依赖 china_is_the_unifier_of_china_trigger 的焦点与决议一并失效。
+	set_variable = { global.china_target_tag = ROOT }
 	activate_targeted_decision = { decision = china_move_capital target = ROOT }
 	country_event = { id = league_generic.500 days = 0 }
 	country_event = { id = league_generic.501 days = 2 }
@@ -1760,7 +1764,9 @@ LEP_setup_custom_MIOs = {
 			}
 			set_variable = { max_research_speed = 0.5 }
 			set_variable = { weekly_research_speed_gain = 0.01 }
-			set_variable = { weekly_funds_requirement = 9 }
+			#WB fix: 正式值定为 2.0。该变量为硬阈值（weekly_funds_gained > 门槛 才给研究加成），
+			#WB fix: 实测满规模资金流入约 1.114/周，故取 2.0 使机制在 MIO 扩张后才稳定触发
+			set_variable = { weekly_funds_requirement = 2.0 }
 		}
 	}
 }	
@@ -1774,14 +1780,24 @@ LEP_Update_MIO_Research_Speeds = {
 			}
 		}
 
-		# DEBUG：读取当前 MIO 经费
-		set_variable = { LEP_weekly_debug = 789 }
-		set_variable = { LEP_debug_current_funds = funds }
+		#WB port: 防御性惰性初始化，覆盖 MIO 晚于开局才出现（history 阶段未被 LEP_setup_custom_MIOs 枚举到）的情况
+		#WB port: 数值与 LEP_setup_custom_MIOs 保持一致，命中时行为与 KR 原版等价
+		if = {
+			limit = { NOT = { has_variable = max_research_speed } }
+			set_variable = { max_research_speed = 0.5 }
+			set_variable = { weekly_research_speed_gain = 0.01 }
+			#WB fix: 与 LEP_setup_custom_MIOs 保持一致，正式值 2.0
+			set_variable = { weekly_funds_requirement = 2.0 }
+		}
+
+		#WB debug: 以下调试变量已停用，恢复时取消注释即可
+		#set_variable = { LEP_weekly_debug = 789 }
+		#set_variable = { LEP_debug_current_funds = funds }
 
 		set_variable = { Previous_Week_Funds = Current_Week_Funds }
 		set_variable = { Current_Week_Funds = funds }
 
-		set_variable = { LEP_debug_current_week_funds = Current_Week_Funds }
+		#set_variable = { LEP_debug_current_week_funds = Current_Week_Funds }
 		set_variable = { weekly_funds_gained = Current_Week_Funds }
 		subtract_from_variable = { weekly_funds_gained = Previous_Week_Funds }
 
@@ -1791,12 +1807,22 @@ LEP_Update_MIO_Research_Speeds = {
     		}
    		    set_variable = { weekly_funds_gained = 0 }
 		}
+		#WB port: 补齐 KR 原版 clamp 的上限 10000，防止 funds 异常跳变污染研究判定
+		if = {
+			limit = { check_variable = { weekly_funds_gained > 10000 } }
+			set_variable = { weekly_funds_gained = 10000 }
+		}
 		
-		# DEBUG：记录每周资金计算结果
-		set_variable = { LEP_debug_previous_funds = Previous_Week_Funds }
-		set_variable = { LEP_debug_weekly_funds_gained = weekly_funds_gained }
-		set_variable = { LEP_debug_math_test = 10 }
-		subtract_from_variable = { LEP_debug_math_test = 3 }
+		#WB debug: 以下调试变量已停用，恢复时取消注释即可
+		#set_variable = { LEP_debug_previous_funds = Previous_Week_Funds }
+		#set_variable = { LEP_debug_weekly_funds_gained = weekly_funds_gained }
+		#set_variable = { LEP_debug_math_test = 10 }
+		#subtract_from_variable = { LEP_debug_math_test = 3 }
+		#set_variable = { LEP_debug_max_research = max_research_speed }
+		#set_variable = { LEP_debug_weekly_gain = weekly_research_speed_gain }
+		#set_variable = { LEP_debug_requirement = weekly_funds_requirement }
+		#set_variable = { LEP_debug_research_bonus = research_bonus }
+		#set_variable = { LEP_debug_assigned_num = LEP_mio_assigned_manufacturer_num }
 
 		LEP_calculate_daily_funds_gain_and_requirement = yes
 
@@ -1808,16 +1834,13 @@ LEP_Update_MIO_Research_Speeds = {
 			if = {
 				limit = { check_variable = { research_bonus < max_research_speed } }
 				add_mio_research_bonus = weekly_research_speed_gain
-				add_to_variable = { total_campaign_research_speed = weekly_research_speed_gain_loc }
+				#WB fix: 原为 weekly_research_speed_gain_loc，该变量全库无定义，导致 total_campaign_research_speed 恒加 0
+				add_to_variable = { total_campaign_research_speed = weekly_research_speed_gain }
 			}
 			### Max Research Speed Alerts ###
 			if = {
-				limit = {
-					OR = {
-						check_variable = { research_bonus > max_research_speed }
-						check_variable = { research_bonus = max_research_speed }
-					}
-				}
+				#WB port: 对齐 KR RUS_Update_MIO_Research_Speeds:6083 的单重否定写法，语义与原 OR 双条件等价但更简洁
+				limit = { NOT = { check_variable = { research_bonus < max_research_speed } } }
 				set_mio_research_bonus = max_research_speed
 				if = {
 					limit = { NOT = { has_mio_flag = LEP_research_bonus_max_notification } }
@@ -1834,6 +1857,9 @@ LEP_Update_MIO_Research_Speeds = {
 	}
 }
 
+#WB fix: 本 effect 当前无驱动源，已从 on_weekly 停用（见 on_actions_LEPEXP.txt 对应注释）
+#WB fix: 恢复前需在本 effect 开头补一行初始化，对齐 KR RUS effects (Russia).txt:6568
+#WB fix: 形如 mio:<AV等价MIO> = { set_temp_variable = { LEP_weekly_funds_decay_temp_1 = Weekly_funds_decay } }
 LEP_Update_Decaying_Funds_Bonus = {
 	log = "[GetLogRoot]: Executed scripted effect LEP_Update_Decaying_Funds_Bonus"
 	every_military_industrial_organization = {
@@ -1856,10 +1882,12 @@ LEP_Update_Decaying_Funds_Bonus = {
 	#Reset Notification Arrays
 	clear_array = ROOT.LEP_decaying_funds_bonus_mios
 	clear_array = ROOT.LEP_decaying_funds_bonuses
+	#WB fix: 原为 RUS_decaying_funds_bonus（KR 变量名残留），与上方衰减操作使用的 LEP_decaying_funds_bonus 不一致
+	#WB fix: 统一为 LEP_ 前缀，避免读取到 KR 俄国的同名变量
 	every_military_industrial_organization = {
-		limit = { has_variable = RUS_decaying_funds_bonus }
+		limit = { has_variable = LEP_decaying_funds_bonus }
 		add_to_array = { PREV.LEP_decaying_funds_bonus_mios = THIS }
-		add_to_array = { PREV.LEP_decaying_funds_bonuses = RUS_decaying_funds_bonus }
+		add_to_array = { PREV.LEP_decaying_funds_bonuses = LEP_decaying_funds_bonus }
 	}
 }
 
@@ -1907,60 +1935,64 @@ LEP_calculate_daily_funds_gain_and_requirement = {
 	}
 }
 LEPEXP_unlock_shenyang_arsenal_trait = {
+	#WB port: 移植 KR RUS_unlock_chtz_trait，token 前缀由 chtz_upgrade_4_1_tankograd_ 改为 LEP_shenyang_tankograd_
+	#WB port: 原代码引用的 chtz_upgrade_4_1_tankograd_* 在 LEP 侧从未定义，complete_mio_trait 会静默失败
+	#WB fix: KR 原版用 FROM = { mio:... } 包裹，但 FROM 仅在 MIO 的 on_complete 回调中由引擎赋值，决议中不可用
+	#WB fix: 本 effect 的调用方作用域恒为 MIO（trait on_complete 或决议内的 mio: 块），故改为直接 complete_mio_trait
 	hidden_effect = {
 		if = {
 			limit = { check_variable = { research_bonus < 0.1 } }
 			set_temp_variable = { build_cost_ic_to_gain = 0 }
-			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_0 } }
+			complete_mio_trait = LEP_shenyang_tankograd_0
 		}
 		else_if = {
 			limit = { check_variable = { research_bonus < 0.2 } }
 			set_temp_variable = { build_cost_ic_to_gain = -0.01 }
-			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_1 } }
+			complete_mio_trait = LEP_shenyang_tankograd_1
 		}
 		else_if = {
 			limit = { check_variable = { research_bonus < 0.3 } }
 			set_temp_variable = { build_cost_ic_to_gain = -0.02 }
-			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_2 } }
+			complete_mio_trait = LEP_shenyang_tankograd_2
 		}
 		else_if = {
 			limit = { check_variable = { research_bonus < 0.4 } }
 			set_temp_variable = { build_cost_ic_to_gain = -0.03 }
-			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_3 } }
+			complete_mio_trait = LEP_shenyang_tankograd_3
 		}
 		else_if = {
 			limit = { check_variable = { research_bonus < 0.5 } }
 			set_temp_variable = { build_cost_ic_to_gain = -0.04 }
-			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_4 } }
+			complete_mio_trait = LEP_shenyang_tankograd_4
 		}
 		else_if = {
 			limit = { check_variable = { research_bonus < 0.6 } }
 			set_temp_variable = { build_cost_ic_to_gain = -0.05 }
-			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_5 } }
+			complete_mio_trait = LEP_shenyang_tankograd_5
 		}
 		else_if = {
 			limit = { check_variable = { research_bonus < 0.7 } }
 			set_temp_variable = { build_cost_ic_to_gain = -0.06 }
-			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_6 } }
+			complete_mio_trait = LEP_shenyang_tankograd_6
 		}
 		else_if = {
 			limit = { check_variable = { research_bonus < 0.8 } }
 			set_temp_variable = { build_cost_ic_to_gain = -0.07 }
-			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_7 } }
+			complete_mio_trait = LEP_shenyang_tankograd_7
 		}
 		else_if = {
 			limit = { check_variable = { research_bonus < 0.9 } }
 			set_temp_variable = { build_cost_ic_to_gain = -0.08 }
-			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_8 } }
+			complete_mio_trait = LEP_shenyang_tankograd_8
 		}
 		else_if = {
 			limit = { check_variable = { research_bonus < 1 } }
 			set_temp_variable = { build_cost_ic_to_gain = -0.09 }
-			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_9 } }
+			complete_mio_trait = LEP_shenyang_tankograd_9
 		}
 		else = {
 			set_temp_variable = { build_cost_ic_to_gain = -0.10 }
-			FROM = { mio:LEP_shenyang_arsenal_organisation = { complete_mio_trait = chtz_upgrade_4_1_tankograd_10 } }
+			complete_mio_trait = LEP_shenyang_tankograd_10
 		}
 	}
 	custom_effect_tooltip = LEP_shenyang_arsenal_scaling_tt
@@ -3335,6 +3367,12 @@ LEP_qi_unification_effect = {
 	set_cosmetic_tag = united_china
 	set_global_flag = china_united
     set_country_flag = china_is_potential_government
+	#WB fix: tag alias CHN 解析为 global.china_target_tag（common/country_tag_aliases/tag_aliases.txt:77）。
+	#WB fix: KR 原版统一决议同样不写此变量，因其假定统一者早已由合法化决议或 china_target_scorer 选中。
+	#WB fix: LEP 走自建统一路径，若不补写则 china_is_the_unifier_of_china_trigger 的 tag = CHN 恒为假，
+	#WB fix: 导致 LEP_Return_to_the_World_Stage 等 7 处外交国策的 allow_branch / available 失效。
+	#WB fix: 必须在 mark_focus_tree_layout_dirty 之前写入，否则重绘时条件仍为假、分支被整支裁掉。
+	set_variable = { global.china_target_tag = ROOT }
 	custom_effect_tooltip = enables_new_focus_branches
 	activate_targeted_decision = { decision = china_move_capital target = ROOT }
 	country_event = { id = china_events.2145 days = 3 } #National Unification and New Troubles

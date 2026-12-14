@@ -78,5 +78,9 @@ spriteTypes = {
 		name = "GFX_KR_LEP_mio_trait_star"
 		texturefile = "gfx/interface/military_industrial_organization/trait_icons/LEP/KR_LEP_mio_trait_star.png"
 	}
+	spriteType = {
+		name = "GFX_KR_LEP_mio_trait_AA_HMG"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/LEP/KR_LEP_mio_trait_AA_HMG.png"
+	}
 }
 
