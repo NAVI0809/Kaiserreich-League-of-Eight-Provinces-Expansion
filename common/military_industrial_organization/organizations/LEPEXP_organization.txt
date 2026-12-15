@@ -17,11 +17,11 @@ LEP_shenyang_arsenal_organisation = {
 		}
 	}
 	available = {
-		FROM = { owns_state = 613 } #debug
-		#OR = {
-		#	FROM = { owns_state = 716 } 
-		#	716 = { owner = { is_subject_of = FROM } }
-		#}
+		#FROM = { owns_state = 613 } #debug
+		OR = {
+			FROM = { owns_state = 716 } 
+			716 = { owner = { is_subject_of = FROM } }
+		}
 	}
 
 	equipment_type = {
@@ -58,6 +58,9 @@ LEP_shenyang_arsenal_organisation = {
 	ai_will_do = { base = 1000 }
 	initial_trait = {
 		name = LEP_shenyang_arsenal_mio_desc
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
 	}
 
 	#WB debug: ===== 以下 3 个占位 trait 已停用，准备填充正式 trait 树 =====
@@ -106,7 +109,7 @@ LEP_shenyang_arsenal_organisation = {
 	#	}
 	#WB debug: ===== 停用段落结束 =====
 
-	add_trait = { #设计部门投资
+	trait = { #设计部门投资
 		token = LEP_shenyang_upgrade_1
 		name = LEP_shenyang_design_investment
 		icon = GFX_KR_generic_mio_trait_icon_research_speed
@@ -121,12 +124,10 @@ LEP_shenyang_arsenal_organisation = {
 			add_mio_research_bonus = 0.08
 			add_to_variable = { total_campaign_xp = 6 }
 			add_to_variable = { max_research_speed = 0.25 tooltip = KR_mio_manufacturer_trait_research_cap_tt }
-			custom_effect_tooltip = RUS_manufacturer_research_no_reset_tt #
-			set_mio_flag = LEP_disable_research_speed_loss #科研加成不重置
 		}
 	}
 
-	add_trait = { #新式化油器
+	trait = { #新式化油器
 		token = LEP_shenyang_upgrade_2
 		name = LEP_shenyang_carburettor_invention
 		icon = GFX_generic_mio_trait_icon_fuel_consumption
@@ -139,10 +140,11 @@ LEP_shenyang_arsenal_organisation = {
 			build_cost_ic = 0.03
 			reliability = 0.05
 			fuel_consumption = -0.15
+			maximum_speed = 0.1
 		}
 	}
 
-	add_trait = { #生产线投资
+	trait = { #生产线投资
 		token = LEP_shenyang_upgrade_3
 		name = LEP_shenyang_production_investmen
 		icon = GFX_KR_generic_mio_trait_icon_cic
@@ -153,7 +155,7 @@ LEP_shenyang_arsenal_organisation = {
 		position = { x = 2 y = 0 }
 
 		production_bonus = {
-			production_capacity_factor = 0.05
+			production_efficiency_cap_factor = 0.1
 			production_efficiency_gain_factor = 0.1
 		}
 
@@ -195,11 +197,11 @@ LEP_shenyang_arsenal_organisation = {
     		}
 			
 			custom_effect_tooltip = tooltip_white_line
-			add_to_variable = { weekly_research_speed_gain = 0.03 tooltip = KR_mio_manufacturer_trait_research_gain_tt } #needed on res2
+			
 		}
 	}
 
-	add_trait = { #附加装甲
+	trait = { #附加装甲
 		token = LEP_shenyang_upgrade_4
 		name = LEP_shenyang_additional_armour
 		icon = GFX_generic_mio_trait_icon_armor_value
@@ -214,10 +216,11 @@ LEP_shenyang_arsenal_organisation = {
 			armor_value = 0.03
 			hardness = 0.1
 			maximum_speed = -0.03
+			defense = 0.05
 		}
 	}
 
-	add_trait = { #召回技工
+	trait = { #召回技工
 		token = LEP_shenyang_upgrade_5
 		name = LEP_shenyang_technicians
 		icon = GFX_KR_generic_mio_trait_icon_manpower
@@ -280,7 +283,7 @@ LEP_shenyang_arsenal_organisation = {
 		}
 	}
 
-	add_trait = { #防破片内衬
+	trait = { #防破片内衬
 		token = LEP_shenyang_upgrade_6
 		name = LEP_shenyang_antifragmentation_lining
 		icon = GFX_generic_mio_trait_icon_defense
@@ -298,7 +301,7 @@ LEP_shenyang_arsenal_organisation = {
 		}
 	}
 
-	add_trait = { #装甲表面硬化处理
+	trait = { #装甲表面硬化处理
 		token = LEP_shenyang_upgrade_7
 		name = LEP_shenyang_surface_hardening
 		icon = GFX_generic_mio_trait_icon_hardness
@@ -316,7 +319,7 @@ LEP_shenyang_arsenal_organisation = {
 		}
 	}
 
-	add_trait = { #加装车顶高射机枪
+	trait = { #加装车顶高射机枪
 		token = LEP_shenyang_upgrade_8
 		name = LEP_shenyang_AA_HMG
 		icon = GFX_KR_LEP_mio_trait_AA_HMG
@@ -330,19 +333,650 @@ LEP_shenyang_arsenal_organisation = {
 		equipment_bonus = { 
 			soft_attack = 0.1
 			defense = 0.05
-			anti_air_attack = 0.05
+			air_attack = 0.1
+		}
+	}
+
+	trait = { #民生汽车生产经验
+		token = LEP_shenyang_upgrade_9
+		name = LEP_shenyang_mingsheng
+		icon = GFX_generic_mio_department_icon_motorized_mechanized_production
+
+		all_parents = { LEP_shenyang_upgrade_2 }
+		relative_position_id = LEP_shenyang_upgrade_2
+		position = { x = 1 y = 1 }
+
+		limit_to_equipment_type = { mio_cat_eq_all_mechanised motorized_equipment }
+		
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.03
+			military_industrial_organization_size_up_requirement = -0.05
+		}
+		equipment_bonus = { 
+			reliability = 0.05
+			maximum_speed = 0.05
+		}
+		on_complete = {
+			#WB fix: MIO 的 on_complete 中 THIS = MIO、FROM = 所属国家；ROOT 不指向国家，
+			#WB fix: 原 ROOT = { ... } 会在错误作用域求值，add_equipment_to_stockpile 静默失败且不生成 tooltip
+			#WB fix: 对齐 KR USA_organization.txt:45 与同文件金陵 trait:2210 的 FROM 写法
+			FROM = {
+				add_equipment_to_stockpile = {
+				    type = motorized_equipment_0
+				    amount = 300
+				    producer = FNG
+			    }
+				add_tech_bonus = {
+					name = mio_shenyang_arsenal_organisation
+					bonus = 2
+					uses = 1
+					category = motorized_equipment
+				}
+			}			
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = RUS_manufacturer_research_no_reset_tt #
+			set_mio_flag = LEP_disable_research_speed_loss #科研加成不重置			
+		}
+	}
+
+	trait = { #快速生产
+		token = LEP_shenyang_upgrade_10
+		name = LEP_shenyang_maxspeed_production
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+
+		mutually_exclusive = { LEP_shenyang_upgrade_11 } 
+
+		all_parents = { LEP_shenyang_upgrade_5 }
+		relative_position_id = LEP_shenyang_upgrade_5
+		position = { x = 0 y = 1 }
+		
+		equipment_bonus = { 
+			hardness = -0.1
+			reliability = -0.1
+			build_cost_ic = -0.05
+		}
+		production_bonus = {
+			production_capacity_factor = 0.05
+			production_resource_need_factor = -0.05
+		}
+	}
+
+	trait = { #高标准工艺
+		token = LEP_shenyang_upgrade_11
+		name = LEP_shenyang_better_tech 
+		icon = GFX_generic_mio_trait_icon_production_capacity
+
+		mutually_exclusive = { LEP_shenyang_upgrade_10 } 
+
+		all_parents = { LEP_shenyang_upgrade_5 }
+		relative_position_id = LEP_shenyang_upgrade_5
+		position = { x = 1 y = 1 }
+		
+		organization_modifier = {
+			military_industrial_organization_size_up_requirement = -0.05
+		}
+		equipment_bonus = { 
+			hardness = 0.1
+			reliability = 0.03
+			breakthrough = 0.08
+			build_cost_ic = 0.1
+		}
+		production_bonus = {
+			production_resource_penalty_factor = 0.3
+		}
+	}
+
+	trait = { #蔡司瞄具
+		token = LEP_shenyang_upgrade_12
+		name = LEP_shenyang_yijiaocaisi
+		icon = GFX_KR_LEP_mio_trait_icon_zeiss
+
+		any_parent = { LEP_shenyang_upgrade_6 LEP_shenyang_upgrade_7 }
+		relative_position_id = LEP_shenyang_upgrade_7
+		position = { x = 0 y = 1 }
+
+		limit_to_equipment_type = { mio_cat_eq_all_mechanised armor }
+		
+		equipment_bonus = { 
+			soft_attack = 0.1
+			hard_attack = 0.05
+			ap_attack = 0.15
+		}
+	}
+
+	trait = { #前线套件
+		token = LEP_shenyang_upgrade_13
+		name = LEP_shenyang_frontline_suit
+		icon = GFX_generic_mio_trait_icon_entrenchment
+
+		any_parent = { LEP_shenyang_upgrade_10 LEP_shenyang_upgrade_11 }
+		relative_position_id = LEP_shenyang_upgrade_10
+		position = { x = 0 y = 1 }
+
+		limit_to_equipment_type = { mio_cat_eq_all_mechanised armor }
+		
+		equipment_bonus = { 
+			entrenchment = 0.5
+			reliability = 0.05
+			build_cost_ic = -0.03
+		}
+	}
+
+	trait = { #东三省兵工厂
+		token = LEP_shenyang_upgrade_14
+		name = LEP_shenyang_NE_arms
+		icon = GFX_KR_LEP_mio_trait_shenyang
+		visible = { NOT = { is_mio_trait_completed = LEP_shenyang_upgrade_4_1 } }
+		special_trait_background = yes
+
+        all_parents = {
+			LEP_shenyang_upgrade_8
+			LEP_shenyang_upgrade_9
+		}
+
+		any_parent = {
+			LEP_shenyang_upgrade_12
+			LEP_shenyang_upgrade_13
+		}
+
+		special_trait_background = yes
+		position = { x = 3 y = 3 }
+		#WB port: KR 原版靠决策 + all_parents 双重门控，LEP 侧尚无 trait 树，暂以 MIO 规模作代理门槛
+		#WB port: 待正式 trait 树落位后，应改为 all_parents 指向真实前置节点并删除本段
+		available = { has_mio_size > 5 }
+		
+		production_bonus = {
+			production_efficiency_cap_factor = 0.1
+		}
+
+		equipment_bonus = {
+			maximum_speed = 0.05
+			reliability = 0.03
+			soft_attack = 0.05
+		}
+
+		on_complete = {
+			LEP_improve_shenyang_effect = yes
+			custom_effect_tooltip = tooltip_white_line
+			add_political_power = 50 
+			army_experience = 50
+			custom_effect_tooltip = tooltip_white_line
+			FROM = {
+				716 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					custom_effect_tooltip = tooltip_white_line
+					add_dynamic_modifier = { 
+						modifier = LEP_military_industrial_complex_modifier 
+						scope = THIS
+					}
+				    prioritize_state = yes
+				}
+			}	
+		}
+	}
+
+	trait = { #翻新东北军库存
+		token = LEP_shenyang_upgrade_0_1
+		name = LEP_shenyang_zhangs_stockpiles
+		icon = GFX_KR_generic_mio_trait_icon_stockpile
+
+		special_trait_background = yes
+
+		position = { x = 7 y = 0 }
+		
+		on_complete = {
+			custom_effect_tooltip = LEP_medium_tank_mio_equipment_tt
+			add_equipment_to_stockpile = {
+				type = mechanized_equipment
+				amount = 200
+				producer = FNG
+			}
+		}
+	}
+
+	trait = { #建立厂区防卫部队
+		token = LEP_shenyang_upgrade_0_2
+		name = LEP_shenyang_defence_armor
+		icon = GFX_KR_generic_mio_trait_icon_medium_tank_division
+
+		mutually_exclusive = { LEP_shenyang_upgrade_0_3 }
+
+		special_trait_background = yes
+
+		available = { 716 = { is_fully_controlled_by = FROM } }
+
+		position = { x = 0 y = 4 }
+		
+		on_complete = {
+			FROM = {
+				LEP_add_medium_armored_div = yes #Won't work inside this MIO scope/file as it causes the game to crash when starting up, so scripted effect fixes this
+				if = {
+					limit = { LEP_shenyang_stockpile_trait_unlocked = yes }
+					custom_override_tooltip = {
+						tooltip = {
+							localization_key = tooltip_advanced_spawn_unit
+							EXPERIENCE = UNIT_LEVEL_3
+							TYPE = USA_MIO_medium_armored_division
+							STRENGTH = "100%"
+							LOCATION = "[716.GetName]"
+						}
+					}
+				}
+				else = {
+					custom_override_tooltip = {
+						tooltip = {
+							localization_key = tooltip_advanced_spawn_unit
+							EXPERIENCE = UNIT_LEVEL_0
+							TYPE = USA_MIO_medium_armored_division
+							STRENGTH = "100%"
+							LOCATION = "[716.GetName]"
+						}
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = LEP_medium_tank_mio_spawn_tt
+				custom_effect_tooltip = tooltip_white_line
+				hidden_effect = {
+					if = {
+						limit = { LEP_shenyang_stockpile_trait_unlocked = yes }
+						716 = {
+							create_unit = {
+								division = "name = \"沈阳兵工厂守备师\" division_template = \"Medium Armored Division\" start_experience_factor = 0.75"
+								owner = FROM
+							}
+						}
+					}
+					else = {
+						716 = {
+							create_unit = {
+								division = "name = \"沈阳兵工厂守备师\" division_template = \"Medium Armored Division\" start_experience_factor = 0"
+								owner = FROM
+							}
+						}
+					}
+				}
+				custom_effect_tooltip = tooltip_white_line
+				if = {
+					limit = { LEP_shenyang_stockpile_trait_unlocked = yes }
+					add_equipment_to_stockpile = {
+						type = medium_tank_chassis
+						amount = 200
+						producer = FNG
+					}
+				}
+			}
+		}
+	}
+
+	trait = { #收缴日资
+		token = LEP_shenyang_upgrade_0_3
+		name = LEP_shenyang_took_jap_gear
+		icon = GFX_KR_LEP_mio_trait_shenyang_jap_gear
+
+		special_trait_background = yes
+
+		relative_position_id = LEP_shenyang_upgrade_0_2		
+		mutually_exclusive = { LEP_shenyang_upgrade_0_2 }
+		position = { x = 1 y = 0 }
+		
+		on_complete = {
+			add_to_variable = { max_research_speed = 0.20 tooltip = KR_mio_manufacturer_trait_research_cap_tt }
+			custom_effect_tooltip = tooltip_white_line
+			add_equipment_to_stockpile = {
+				type = medium_tank_chassis
+				amount = 200
+				producer = JAP
+			}
+			add_equipment_to_stockpile = {
+				type = mechanized_equipment
+				amount = 500
+				producer = JAP
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 500
+				producer = JAP
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 200
+				producer = JAP
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_0
+				amount = 2000
+				producer = JAP
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 1000
+				producer = JAP
+			}
+		}
+	}
+
+	trait = { #厂区配套水电建设
+		token = LEP_shenyang_upgrade_0_4
+		name = LEP_shenyang_dam_ne
+		icon = GFX_KR_LEP_mio_trait_shenyang_dam
+
+		available = { 716 = { is_fully_controlled_by = FROM } }
+
+		special_trait_background = yes
+
+		relative_position_id = LEP_shenyang_upgrade_0_1
+		position = { x = 1 y = 0 }
+
+		production_bonus = {
+			production_efficiency_cap_factor = 0.05
+		}
+		
+		on_complete = {
+			FROM = {
+				716 = {
+					add_building_construction = {
+						type = dam
+						level = 1
+						province = 836
+						instant_build = yes
+					}
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = {
+				localization_key = building_state_modifier|dam
+				INDENT = "    "
+			}
+		}
+	}
+
+	trait = { #炼钢业北迁
+		token = LEP_shenyang_upgrade_0_5
+		name = LEP_shenyang_steel_ne
+		icon = GFX_KR_generic_mio_trait_icon_steel
+
+		available = { 
+			716 = { is_fully_controlled_by = FROM } 
+			613 = {
+				industrial_complex > 1
+			} 
+		}	
+
+		mutually_exclusive = {
+			LEP_shenyang_upgrade_0_6
+		}
+
+		relative_position_id = LEP_shenyang_upgrade_0_1
+		position = { x = 0 y = 1 }
+		
+		production_bonus = {
+			production_resource_need_factor = -0.05
+			production_resource_penalty_factor = -0.05
+		}
+
+		on_complete = {
+			FROM = {
+				613 = {
+					if = {
+						limit = { industrial_complex > 1 }
+						remove_building = {
+							type = industrial_complex
+							level = 2
+						}
+					}
+				}
+				716 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			add_mio_funds = 700
+			FROM = {
+				hidden_effect = {
+					country_event = { id = league_military.18 }
+				}	
+				effect_tooltip = {
+					FROM = {
+						add_resource = {
+							type = steel
+							amount = 20
+							state = 716 #辽宁
+						}
+					}
+				}			
+			}			
+		}
+	}
+
+	trait = { #战车组装线北迁
+		token = LEP_shenyang_upgrade_0_6
+		name = LEP_shenyang_new_arms
+		icon = GFX_KR_generic_mio_trait_icon_military_factory
+
+		available = { 
+			716 = { is_fully_controlled_by = FROM }
+			613 = {
+				arms_factory > 0
+			} 
+		}
+
+		mutually_exclusive = {
+			LEP_shenyang_upgrade_0_5
+		}
+		
+		special_trait_background = yes
+
+		relative_position_id = LEP_shenyang_upgrade_0_1
+		position = { x = 1 y = 1 }
+
+		production_bonus = {
+			production_conversion_speed_factor = 0.15
+		}
+		
+		on_complete = {
+			FROM = {
+				613 = {
+					if = {
+						limit = { arms_factory > 0 }
+						remove_building = {
+							type = arms_factory
+							level = 1
+						}
+					}
+				}
+				716 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			add_mio_funds = 700
+
+			hidden_effect = {
+				country_event = { id = league_military.19 }
+			}	
+			effect_tooltip = {
+				FROM = {
+					add_resource = {
+						type = chromium
+						amount = 8
+						state = 716 #辽宁
+					}
+				} 
+			}			
+		}
+	}
+
+	trait = { #额外油箱
+		token = LEP_shenyang_upgrade_0_7
+		name = LEP_shenyang_fuel_tank
+		icon = GFX_generic_mio_trait_icon_fuel_consumption
+
+		mutually_exclusive = {
+			LEP_shenyang_upgrade_0_8
+		}
+	
+		relative_position_id = LEP_shenyang_upgrade_0_5
+		position = { x = 0 y = 1 }
+
+		equipment_bonus = {
+			fuel_capacity = 0.5
+		}
+		
+	}
+
+	trait = { #回收资源
+		token = LEP_shenyang_upgrade_0_8
+		name = LEP_shenyang_recycle
+		icon = GFX_generic_mio_trait_icon_resources
+
+		mutually_exclusive = {
+			LEP_shenyang_upgrade_0_7
+		}
+	
+		relative_position_id = LEP_shenyang_upgrade_0_5
+		position = { x = 1 y = 1 }
+
+		equipment_bonus = {
+			fuel_capacity = 0.5
+		}
+		
+	}
+
+	trait = { #搜罗遗失的枪械技术图纸
+		token = LEP_shenyang_upgrade_0_9
+		name = LEP_shenyang_inf_tech
+		icon = GFX_generic_mio_department_icon_infantry_quality
+
+		mutually_exclusive = {
+			LEP_shenyang_upgrade_0_10
+			LEP_shenyang_upgrade_0_11
+			LEP_shenyang_upgrade_0_12
+		}
+	
+		relative_position_id = LEP_shenyang_upgrade_13
+		position = { x = 0 y = 1 }
+
+		on_complete = {
+			add_to_variable = { weekly_research_speed_gain = 0.03 tooltip = KR_mio_manufacturer_trait_research_gain_tt } #needed on res2
+		    FROM = {
+				add_tech_bonus = {
+					name = mio_shenyang_arsenal_organisation
+					bonus = 1.0
+					uses = 3
+					category = infantry_tech
+				}
+			}
+		}
+	}
+
+	trait = { #搜罗遗失的机动车辆技术图纸
+		token = LEP_shenyang_upgrade_0_10
+		name = LEP_shenyang_mech_tech
+		icon = GFX_generic_mio_department_icon_motorized_mechanized_conversion
+
+		mutually_exclusive = {
+			LEP_shenyang_upgrade_0_9
+			LEP_shenyang_upgrade_0_11
+			LEP_shenyang_upgrade_0_12
+		}
+	
+		relative_position_id = LEP_shenyang_upgrade_0_9
+		position = { x = 1 y = 0 }
+		
+		on_complete = {
+			add_to_variable = { weekly_research_speed_gain = 0.03 tooltip = KR_mio_manufacturer_trait_research_gain_tt } #needed on res2
+		    FROM = {
+				add_tech_bonus = {
+					name = mio_shenyang_arsenal_organisation
+					bonus = 1.0
+					uses = 3
+					category = cat_mechanized_equipment
+				}
+			}
+		}
+	}
+
+	trait = { #搜罗遗失的装甲技术图纸
+		token = LEP_shenyang_upgrade_0_11
+		name = LEP_shenyang_tank_tech
+		icon = GFX_generic_mio_department_icon_tank_general_quality
+
+		mutually_exclusive = {
+			LEP_shenyang_upgrade_0_9
+			LEP_shenyang_upgrade_0_10
+			LEP_shenyang_upgrade_0_12
+		}
+	
+		relative_position_id = LEP_shenyang_upgrade_0_9
+		position = { x = 2 y = 0 }
+
+		on_complete = {
+			add_to_variable = { weekly_research_speed_gain = 0.03 tooltip = KR_mio_manufacturer_trait_research_gain_tt } #needed on res2
+		    FROM = {
+				add_tech_bonus = {
+					name = mio_shenyang_arsenal_organisation
+					bonus = 1.0
+					uses = 3
+					category = armor
+				}
+			}
+		}
+	}
+
+	trait = { #搜罗遗失的火炮技术图纸
+		token = LEP_shenyang_upgrade_0_12
+		name = LEP_shenyang_art_tech
+		icon = GFX_generic_mio_department_icon_artillery_conversion
+
+		mutually_exclusive = {
+			LEP_shenyang_upgrade_0_9
+			LEP_shenyang_upgrade_0_10
+			LEP_shenyang_upgrade_0_11
+		}
+	
+		relative_position_id = LEP_shenyang_upgrade_0_9
+		position = { x = 3 y = 0 }
+
+        on_complete = {
+			add_to_variable = { weekly_research_speed_gain = 0.03 tooltip = KR_mio_manufacturer_trait_research_gain_tt } #needed on res2
+		    FROM = {
+				add_tech_bonus = {
+					name = mio_shenyang_arsenal_organisation
+					bonus = 1.0
+					uses = 3
+					category = mio_cat_artillery
+				}
+			}
 		}
 	}
 
 	#WB port: 以下为 tankograd 阶梯移植，对齐 KR RUS_chtz_organisation 的 chtz_upgrade_4_1 / _tankograd_0..10
 	#WB port: 网关节点，完成后由 LEPEXP_unlock_shenyang_arsenal_trait 按当前 research_bonus 替换为对应档位
-	add_trait = { #东北坦克城
+	trait = { #东北坦克城
 		token = LEP_shenyang_upgrade_4_1
 		name = LEP_shenyang_tankograd
 		icon = GFX_KR_LEP_mio_trait_shenyang_plus
+
 		visible = { NOT = { is_mio_trait_completed = LEP_shenyang_upgrade_4_1 } }
+
 		special_trait_background = yes
-		position = { x = 4 y = 4 }
+
+		position = { x = 3 y = 4 }
 		#WB port: KR 原版靠决策 + all_parents 双重门控，LEP 侧尚无 trait 树，暂以 MIO 规模作代理门槛
 		#WB port: 待正式 trait 树落位后，应改为 all_parents 指向真实前置节点并删除本段
 		available = { has_mio_size > 5 }
@@ -353,7 +987,7 @@ LEP_shenyang_arsenal_organisation = {
 	}
 
 	#WB port: 11 个纯展示节点，每档对应固定 build_cost_ic，由 complete_mio_trait 写入，玩家不可直接点击
-	add_trait = {
+	trait = {
 		token = LEP_shenyang_tankograd_0
 		name = LEP_shenyang_tankograd
 		icon = GFX_KR_LEP_mio_trait_shenyang_plus
@@ -363,7 +997,7 @@ LEP_shenyang_arsenal_organisation = {
 		position = { x = 0 y = 0 }
 		equipment_bonus = { build_cost_ic = 0 }
 	}
-	add_trait = {
+	trait = {
 		token = LEP_shenyang_tankograd_1
 		name = LEP_shenyang_tankograd
 		icon = GFX_KR_LEP_mio_trait_shenyang_plus
@@ -373,7 +1007,7 @@ LEP_shenyang_arsenal_organisation = {
 		position = { x = 0 y = 0 }
 		equipment_bonus = { build_cost_ic = -0.01 }
 	}
-	add_trait = {
+	trait = {
 		token = LEP_shenyang_tankograd_2
 		name = LEP_shenyang_tankograd
 		icon = GFX_KR_LEP_mio_trait_shenyang_plus
@@ -383,7 +1017,7 @@ LEP_shenyang_arsenal_organisation = {
 		position = { x = 0 y = 0 }
 		equipment_bonus = { build_cost_ic = -0.02 }
 	}
-	add_trait = {
+	trait = {
 		token = LEP_shenyang_tankograd_3
 		name = LEP_shenyang_tankograd
 		icon = GFX_KR_LEP_mio_trait_shenyang_plus
@@ -393,7 +1027,7 @@ LEP_shenyang_arsenal_organisation = {
 		position = { x = 0 y = 0 }
 		equipment_bonus = { build_cost_ic = -0.03 }
 	}
-	add_trait = {
+	trait = {
 		token = LEP_shenyang_tankograd_4
 		name = LEP_shenyang_tankograd
 		icon = GFX_KR_LEP_mio_trait_shenyang_plus
@@ -403,7 +1037,7 @@ LEP_shenyang_arsenal_organisation = {
 		position = { x = 0 y = 0 }
 		equipment_bonus = { build_cost_ic = -0.04 }
 	}
-	add_trait = {
+	trait = {
 		token = LEP_shenyang_tankograd_5
 		name = LEP_shenyang_tankograd
 		icon = GFX_KR_LEP_mio_trait_shenyang_plus
@@ -412,7 +1046,7 @@ LEP_shenyang_arsenal_organisation = {
 		position = { x = 4 y = 0 }
 		equipment_bonus = { build_cost_ic = -0.05 }
 	}
-	add_trait = {
+	trait = {
 		token = LEP_shenyang_tankograd_6
 		name = LEP_shenyang_tankograd
 		icon = GFX_KR_LEP_mio_trait_shenyang_plus
@@ -422,7 +1056,7 @@ LEP_shenyang_arsenal_organisation = {
 		position = { x = 0 y = 0 }
 		equipment_bonus = { build_cost_ic = -0.06 }
 	}
-	add_trait = {
+	trait = {
 		token = LEP_shenyang_tankograd_7
 		name = LEP_shenyang_tankograd
 		icon = GFX_KR_LEP_mio_trait_shenyang_plus
@@ -432,7 +1066,7 @@ LEP_shenyang_arsenal_organisation = {
 		position = { x = 0 y = 0 }
 		equipment_bonus = { build_cost_ic = -0.07 }
 	}
-	add_trait = {
+	trait = {
 		token = LEP_shenyang_tankograd_8
 		name = LEP_shenyang_tankograd
 		icon = GFX_KR_LEP_mio_trait_shenyang_plus
@@ -442,7 +1076,7 @@ LEP_shenyang_arsenal_organisation = {
 		position = { x = 0 y = 0 }
 		equipment_bonus = { build_cost_ic = -0.08 }
 	}
-	add_trait = {
+	trait = {
 		token = LEP_shenyang_tankograd_9
 		name = LEP_shenyang_tankograd
 		icon = GFX_KR_LEP_mio_trait_shenyang_plus
@@ -452,7 +1086,7 @@ LEP_shenyang_arsenal_organisation = {
 		position = { x = 0 y = 0 }
 		equipment_bonus = { build_cost_ic = -0.09 }
 	}
-	add_trait = {
+	trait = {
 		token = LEP_shenyang_tankograd_10
 		name = LEP_shenyang_tankograd
 		icon = GFX_KR_LEP_mio_trait_shenyang_plus
@@ -2199,7 +2833,7 @@ LEP_jinling_organisation = { #金陵兵工厂（步兵装备与火炮工厂）
 	trait = {#简化生产工艺
 		token = lepexp_jinling_inf_4
 		name = lepexp_jinling_inf_4
-		icon = GFX_generic_mio_trait_icon_resources
+		icon = GFX_generic_mio_department_icon_infantry_materials
 
 		visible = { FROM = { has_country_flag = lepexp_jinling_infantry } }
 		available = { FROM = { has_country_flag =  lepexp_jinling_weapons_chosen } }
@@ -2440,7 +3074,7 @@ LEP_jinling_organisation = { #金陵兵工厂（步兵装备与火炮工厂）
 	trait = {#技术工人培训
 		token = lepexp_jinling_inf_11
 		name = lepexp_jinling_inf_11
-		icon = GFX_KR_generic_mio_trait_icon_research
+		icon = GFX_KR_LEP_mio_trait_researchs
 
 		visible = { FROM = { has_country_flag = lepexp_jinling_infantry } }
 		available = { FROM = { has_country_flag =  lepexp_jinling_weapons_chosen } }
@@ -2448,7 +3082,8 @@ LEP_jinling_organisation = { #金陵兵工厂（步兵装备与火炮工厂）
 		relative_position_id = lepexp_jinling_inf_8
 		position = { x = -1 y = 1 }
 		all_parents = { lepexp_jinling_inf_8 }
-		any_parent = { lepexp_jinling_inf_4 lepexp_jinling_inf_5 lepexp_jinling_inf_9 lepexp_jinling_inf_10 }
+		any_parent = { lepexp_jinling_inf_4 lepexp_jinling_inf_5 }
+		any_parent = { lepexp_jinling_inf_9 lepexp_jinling_inf_10 }
 
 		equipment_bonus = {
 			reliability = 0.05
@@ -2491,7 +3126,7 @@ LEP_jinling_organisation = { #金陵兵工厂（步兵装备与火炮工厂）
 	trait = {#新式发射药
 		token = lepexp_jinling_inf_12
 		name = lepexp_jinling_inf_12
-		icon = GFX_KR_generic_mio_trait_icon_technology
+		icon = GFX_generic_mio_department_icon_infantry_technology
 
 		visible = { FROM = { has_country_flag = lepexp_jinling_infantry } }
 		available = { FROM = { has_country_flag =  lepexp_jinling_weapons_chosen } }
@@ -2499,7 +3134,8 @@ LEP_jinling_organisation = { #金陵兵工厂（步兵装备与火炮工厂）
 		relative_position_id = lepexp_jinling_inf_8
 		position = { x = 1 y = 1 }
 		all_parents = { lepexp_jinling_inf_8 }
-		any_parent = { lepexp_jinling_inf_4 lepexp_jinling_inf_5 lepexp_jinling_inf_9 lepexp_jinling_inf_10 }
+		any_parent = { lepexp_jinling_inf_4 lepexp_jinling_inf_5 }
+		any_parent = { lepexp_jinling_inf_9 lepexp_jinling_inf_10 }
 
 		limit_to_equipment_type = { 
 			infantry_equipment
@@ -2558,7 +3194,10 @@ LEP_jinling_organisation = { #金陵兵工厂（步兵装备与火炮工厂）
 				army_experience = -10
 			}
 			613 = {
-				add_dynamic_modifier = { modifier = LEP_military_industrial_complex_modifier }
+				add_dynamic_modifier = { 
+					modifier = LEP_military_industrial_complex_modifier 
+					scope = THIS
+				}
 				prioritize_state = yes
 			}
 		}
@@ -2965,7 +3604,10 @@ LEP_jinling_organisation = { #金陵兵工厂（步兵装备与火炮工厂）
 						level = 2
 						instant_build = yes
 					}
-					add_dynamic_modifier = { modifier = LEP_military_industrial_complex_modifier }
+					add_dynamic_modifier = { 
+						modifier = LEP_military_industrial_complex_modifier 
+						scope = THIS
+					}
 				    prioritize_state = yes
 				}
 			}

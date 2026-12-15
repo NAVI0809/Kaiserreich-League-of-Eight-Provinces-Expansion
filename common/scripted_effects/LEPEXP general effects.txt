@@ -1998,6 +1998,26 @@ LEPEXP_unlock_shenyang_arsenal_trait = {
 	custom_effect_tooltip = LEP_shenyang_arsenal_scaling_tt
 }
 
+LEP_add_medium_armored_div = {
+	if = {
+		limit = { NOT = { has_template = "Medium Armored Division" } }
+		division_template = {
+			name = "Medium Armored Division"
+			division_names_group = LEP_ARM_02
+			is_locked = no
+			regiments = {
+				medium_armor = { x = 0 y = 0 }
+				medium_armor = { x = 0 y = 1 }
+				medium_armor = { x = 0 y = 2 }
+				mechanized = { x = 1 y = 0 }
+				mechanized = { x = 1 y = 1 }
+				mechanized = { x = 1 y = 2 }
+			}
+			priority = 2
+		}
+	}
+}
+
 LEP_Show_fujian_Notification_List = {
 	# RECURSIVE scripted effect. EDIT WITH CAUTION!
 	set_temp_variable = { current_factory = fujian_factory_list^LEP_fujian_array_index }

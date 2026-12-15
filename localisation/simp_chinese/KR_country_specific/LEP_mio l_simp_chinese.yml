@@ -185,6 +185,8 @@
  #WB fix: 恢复被误删的键，common/scripted_localisation/LEP_dem scripted_loc.txt:336 仍在引用
  LEP_MIO_Research_Gain_positive_tt: "§G当前已获取§!"
  LEP_MIO_Research_Gain_negative_tt: "§R当前未获取§!"
+ #WB port: LEP_shenyang_upgrade_0_5 完成时 716 州钢铁 +20 的效果提示
+ LEP_shenyang_upgrade_0_5_steel_tt: "§Y辽宁§!的§Y钢铁产量§!上升了§G20§!。"
 
  LEP_shenyang_tankograd: "东北的坦克城"
  LEP_shenyang_design_investment: "设计部门投资"
@@ -195,7 +197,26 @@
  LEP_shenyang_antifragmentation_lining: "防破片内衬"
  LEP_shenyang_surface_hardening: "装甲表面硬化处理"
  LEP_shenyang_AA_HMG: "加装车顶高射机枪"
-
+ LEP_shenyang_mingsheng: "民生汽车生产经验"
+ LEP_shenyang_maxspeed_production: "快速生产"
+ LEP_shenyang_better_tech: "提高工艺标准"
+ LEP_shenyang_yijiaocaisi: "采用蔡司瞄具"
+ LEP_shenyang_frontline_suit: "前线套件"
+ LEP_shenyang_NE_arms: "改进沈阳兵工厂"
+ LEP_shenyang_zhangs_stockpiles: "翻新东北军库存"
+ LEP_medium_tank_mio_equipment_tt: "§Y$KR_MIO_Trait_reactivate_tank_park_reserves$§!特质现在还将给予200单位§Y中型坦克§!并产生1支§L经验丰富§!的陆军师"
+ LEP_medium_tank_mio_spawn_tt: "该师拥有以下组成的编制：\n-£GFX_unit_medium_armor_icon_small §Y3§!$medium_armor$\n-£GFX_unit_mechanized_icon_small §Y3§!$mechanized$"
+ LEP_shenyang_defence_armor: "建立厂区防卫部队"
+ LEP_shenyang_took_jap_gear: "收缴日械"
+ LEP_shenyang_dam_ne: "厂区配套水电建设"
+ LEP_shenyang_steel_ne: "炼钢业北迁"
+ LEP_shenyang_new_arms: "战车组装线北迁"
+ LEP_shenyang_fuel_tank: "额外油箱"
+ LEP_shenyang_recycle: "资源回收"
+ LEP_shenyang_mech_tech: "搜罗遗失的机动车辆技术图纸"
+ LEP_shenyang_tank_tech: "搜罗遗失的装甲技术图纸"
+ LEP_shenyang_art_tech: "搜罗遗失的火炮技术图纸"
+ LEP_shenyang_inf_tech: "搜罗遗失的枪械技术图纸"
  ### 军事决议 ###
  #MIO投资决议
  LEP_MIO_jinling_investment: "投资金陵兵工厂"

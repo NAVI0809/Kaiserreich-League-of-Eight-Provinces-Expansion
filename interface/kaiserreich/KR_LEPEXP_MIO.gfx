@@ -82,5 +82,21 @@ spriteTypes = {
 		name = "GFX_KR_LEP_mio_trait_AA_HMG"
 		texturefile = "gfx/interface/military_industrial_organization/trait_icons/LEP/KR_LEP_mio_trait_AA_HMG.png"
 	}
+	spriteType = {
+		name = "GFX_KR_LEP_mio_trait_shenyang"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/LEP/KR_LEP_mio_trait_shenyang.png"
+	}
+	spriteType = {
+		name = "GFX_KR_LEP_mio_trait_shenyang_dam"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/LEP/KR_LEP_mio_trait_shenyang_dam.png"
+	}
+	spriteType = {
+		name = "GFX_KR_LEP_mio_trait_shenyang_jap_gear"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/LEP/KR_LEP_mio_trait_shenyang_jap_gear.png"
+	}
+	spriteType = {
+		name = "GFX_KR_LEP_mio_trait_researchs"
+		texturefile = "gfx/interface/military_industrial_organization/trait_icons/LEP/KR_LEP_mio_trait_researchs.png"
+	}
 }
 
