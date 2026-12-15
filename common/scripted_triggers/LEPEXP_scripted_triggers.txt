@@ -330,3 +330,7 @@ LEP_cons_cap_max_eff_4 = {
 		compare = less_than_or_equals
 	}
 }
+
+LEP_shenyang_stockpile_trait_unlocked = {
+	PREV = { is_mio_trait_completed = LEP_shenyang_upgrade_0_1 }
+}

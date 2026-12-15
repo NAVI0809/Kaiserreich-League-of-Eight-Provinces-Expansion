@@ -7770,6 +7770,40 @@ unit_leader_event = { #头盔
 	}
 }
 
+country_event = { #mio沈阳钢铁
+	id = league_military.18
+	picture = GFX_report_event_generic_diplomacy1
+	is_triggered_only = yes
+	hidden = yes
+
+	option = {
+		name = league_military.18.a
+		716 = {
+			add_resource = {
+				type = steel
+				amount = 20
+			}
+		}
+	}
+}
+
+country_event = { #mio沈阳铬矿
+	id = league_military.19
+	picture = GFX_report_event_generic_diplomacy1
+	is_triggered_only = yes
+	hidden = yes
+
+	option = {
+		name = league_military.19.a
+		716 = {
+			add_resource = {
+				type = chromium
+				amount = 8
+			}
+		}
+	}
+}
+
 country_event = { #工厂
 	id = league_military.1001
 	picture = GFX_report_event_generic_diplomacy1
