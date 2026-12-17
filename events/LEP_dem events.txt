@@ -2329,7 +2329,9 @@ country_event = { #特别国防预算听证会
 		custom_effect_tooltip = available_industrial_concern
 		show_ideas_tooltip = LEPEXP_CNCS_company
 		custom_effect_tooltip = tooltip_white_line
-		activate_mission = LEPEXP_east_coast_defence_readyness
+		#WB fix: 原 activate_mission 写在此处（四个 incomplete 标志之前），激活瞬间 available 为真，
+		#WB fix: 该 mission 无 selectable_mission，available 为真即结算 complete_effect 并消耗 fire_only_once，
+		#WB fix: 导致 720 天超时与四线完工两条路径都不再触发 league_military.6 / .7。改为四个标志之后激活。
 		effect_tooltip = {
 			activate_targeted_decision = { target = FROM decision = LEPEXP_huhang_line_defence }
 			activate_targeted_decision = { target = FROM decision = LEPEXP_xicheng_line_defence }
@@ -2340,6 +2342,7 @@ country_event = { #特别国防预算听证会
 		set_country_flag = LEP_east_coast_defence_readyness2_incomplete
 		set_country_flag = LEP_east_coast_defence_readyness3_incomplete
 		set_country_flag = LEP_east_coast_defence_readyness4_incomplete
+		activate_mission = LEPEXP_east_coast_defence_readyness
 		hidden_effect = {
 			activate_targeted_decision = { target = FROM decision = LEPEXP_huhang_line_defence }
 			activate_targeted_decision = { target = FROM decision = LEPEXP_xicheng_line_defence }
@@ -2371,6 +2374,8 @@ country_event = { #特别国防预算听证会
 		set_country_flag = LEP_east_coast_defence_readyness2_incomplete
 		set_country_flag = LEP_east_coast_defence_readyness3_incomplete
 		set_country_flag = LEP_east_coast_defence_readyness4_incomplete
+		#WB fix: 选项 B 原先漏掉 activate_mission，mission 从未激活，league_military.6 / .7 永不触发
+		activate_mission = LEPEXP_east_coast_defence_readyness
 		hidden_effect = {
 			activate_targeted_decision = { target = FROM decision = LEPEXP_huhang_line_defence }
 			activate_targeted_decision = { target = FROM decision = LEPEXP_xicheng_line_defence }
