@@ -2570,7 +2570,8 @@
 
  LEP_seat_caption: "国会席位"
  LEP_seat_majority: "过半线 138"
- LEP_seat_button_text: "议会席位"
+ LEP_seat_button_text: "§a议会席位\n当前有§G[?LEP.LEP_coalition_party_count|0]§!个党派处于我们的执政联盟内，将会获得如下效果：\n\n£LEP_coalition_stability_popularity_texticon 党派支持度对稳定度修正: [?LEP.LEP_coalition_pps_bonus|+=%0]\n£war_support_texticon 战争支持度: [?LEP.LEP_coalition_ws_penalty|+=%0]\n£LEP_coalition_trade_law_texticon 贸易法案修改花费: [?LEP.LEP_coalition_law_cost|-=%0]\n£LEP_coalition_conscription_law_texticon 征兵法案修改花费: [?LEP.LEP_coalition_law_cost|-=%0]\n£LEP_coalition_economy_law_texticon 经济法案修改花费: [?LEP.LEP_coalition_law_cost|-=%0]§!"
+ LEP_coalition_size_modifier: "执政联盟影响"
  LEP_seat_s0: "GFX_LEP_seat_p0"
  LEP_seat_s1: "GFX_LEP_seat_p1"
  LEP_seat_s2: "GFX_LEP_seat_p2"

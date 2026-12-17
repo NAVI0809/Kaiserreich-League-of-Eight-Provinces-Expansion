@@ -269,6 +269,7 @@ guiTypes = {
 			quadTextureSprite = "GFX_NV_btn_close"
 			clicksound = click_close
 			pdx_tooltip = "CLOSE"
+			shortcut = "ESCAPE"
 		}
 
 		iconType = {

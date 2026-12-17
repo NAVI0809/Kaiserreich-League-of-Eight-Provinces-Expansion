@@ -418,6 +418,7 @@ LEP_do_count_seats = {
 
 	# ⑨ 执政联盟总席位：执政党 + 联盟伙伴。同一党只计一次（用 OR 合并两种身份）
 	set_variable = { LEP_coalition_seats = 0 }
+	set_variable = { LEP_coalition_party_count = 0 }
 	if = {
 		limit = {
 			OR = {
@@ -426,6 +427,7 @@ LEP_do_count_seats = {
 			}
 		}
 		add_to_variable = { LEP_coalition_seats = LEP_seat_n0 }
+		add_to_variable = { LEP_coalition_party_count = 1 }
 	}
 	if = {
 		limit = {
@@ -435,6 +437,7 @@ LEP_do_count_seats = {
 			}
 		}
 		add_to_variable = { LEP_coalition_seats = LEP_seat_n1 }
+		add_to_variable = { LEP_coalition_party_count = 1 }
 	}
 	if = {
 		limit = {
@@ -444,6 +447,7 @@ LEP_do_count_seats = {
 			}
 		}
 		add_to_variable = { LEP_coalition_seats = LEP_seat_n2 }
+		add_to_variable = { LEP_coalition_party_count = 1 }
 	}
 	if = {
 		limit = {
@@ -453,6 +457,7 @@ LEP_do_count_seats = {
 			}
 		}
 		add_to_variable = { LEP_coalition_seats = LEP_seat_n3 }
+		add_to_variable = { LEP_coalition_party_count = 1 }
 	}
 	if = {
 		limit = {
@@ -462,6 +467,7 @@ LEP_do_count_seats = {
 			}
 		}
 		add_to_variable = { LEP_coalition_seats = LEP_seat_n4 }
+		add_to_variable = { LEP_coalition_party_count = 1 }
 	}
 	if = {
 		limit = {
@@ -471,6 +477,7 @@ LEP_do_count_seats = {
 			}
 		}
 		add_to_variable = { LEP_coalition_seats = LEP_seat_n5 }
+		add_to_variable = { LEP_coalition_party_count = 1 }
 	}
 	if = {
 		limit = {
@@ -480,6 +487,7 @@ LEP_do_count_seats = {
 			}
 		}
 		add_to_variable = { LEP_coalition_seats = LEP_seat_n6 }
+		add_to_variable = { LEP_coalition_party_count = 1 }
 	}
 	if = {
 		limit = {
@@ -489,6 +497,7 @@ LEP_do_count_seats = {
 			}
 		}
 		add_to_variable = { LEP_coalition_seats = LEP_seat_n7 }
+		add_to_variable = { LEP_coalition_party_count = 1 }
 	}
 	if = {
 		limit = {
@@ -498,6 +507,7 @@ LEP_do_count_seats = {
 			}
 		}
 		add_to_variable = { LEP_coalition_seats = LEP_seat_n8 }
+		add_to_variable = { LEP_coalition_party_count = 1 }
 	}
 	if = {
 		limit = {
@@ -508,6 +518,30 @@ LEP_do_count_seats = {
 			}
 		}
 		add_to_variable = { LEP_coalition_seats = LEP_seat_n9 }
+		add_to_variable = { LEP_coalition_party_count = 1 }
+	}
+
+	# ⑨.5 执政联盟规模加成（k = 联盟伙伴数 = 联盟党数 - 1，无上限，最多 9）
+	#     每多 1 个伙伴：war_support_factor -3%（k=4 → -12%）
+	#                    party_popularity_stability_factor +4%（k=4 → +16%）
+	#                    贸易/征兵/经济法修改花费 +5%（k=4 → +20%）
+	#     每次席位重算整体重写（非累加）；大选 end_coalition 后重算时 k=0，加成自动归零
+	set_variable = { LEP_coalition_partners = LEP_coalition_party_count }
+	subtract_from_variable = { LEP_coalition_partners = 1 }
+	if = { limit = { check_variable = { LEP_coalition_partners < 0 } } set_variable = { LEP_coalition_partners = 0 } }
+	set_variable = { LEP_coalition_ws_penalty = LEP_coalition_partners }
+	multiply_variable = { LEP_coalition_ws_penalty = -0.03 }
+	set_variable = { LEP_coalition_pps_bonus = LEP_coalition_partners }
+	multiply_variable = { LEP_coalition_pps_bonus = 0.04 }
+	set_variable = { LEP_coalition_law_cost = LEP_coalition_partners }
+	multiply_variable = { LEP_coalition_law_cost = 0.05 }
+	if = {
+		limit = { has_dynamic_modifier = { modifier = LEP_coalition_size_modifier } }
+		remove_dynamic_modifier = { modifier = LEP_coalition_size_modifier }
+	}
+	if = {
+		limit = { check_variable = { LEP_coalition_partners > 0 } }
+		add_dynamic_modifier = { modifier = LEP_coalition_size_modifier }
 	}
 
 	### ── 席位条：把执政联盟席次折算成 0~28 档（每档约 10 席）供 GUI 取帧 ──

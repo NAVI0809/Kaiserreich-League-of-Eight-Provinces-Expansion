@@ -129,3 +129,11 @@ JAP_land_reform_modifier = {
     state_resources_factor = 0.05
     local_building_slots = 3
 }
+
+LEP_coalition_size_modifier = {
+    war_support_factor = LEP_coalition_ws_penalty
+    party_popularity_stability_factor = LEP_coalition_pps_bonus
+    trade_laws_cost_factor = LEP_coalition_law_cost
+    mobilization_laws_cost_factor = LEP_coalition_law_cost
+    economy_cost_factor = LEP_coalition_law_cost
+}

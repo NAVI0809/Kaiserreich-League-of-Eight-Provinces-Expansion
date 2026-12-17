@@ -1,0 +1,24 @@
+spriteTypes = {
+
+	# 执政联盟规模 tooltip 用的 16px 图标（取自 Modifier Icons CN ver. 2671396187 的同款贴图，改名避免冲突）
+	spriteType = {
+		name = "GFX_LEP_coalition_stability_popularity_texticon"
+		texturefile = "gfx/texticons/LEP_coalition_stability_popularity_texticon.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_LEP_coalition_trade_law_texticon"
+		texturefile = "gfx/texticons/LEP_coalition_trade_law_texticon.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_LEP_coalition_conscription_law_texticon"
+		texturefile = "gfx/texticons/LEP_coalition_conscription_law_texticon.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_LEP_coalition_economy_law_texticon"
+		texturefile = "gfx/texticons/LEP_coalition_economy_law_texticon.dds"
+		legacy_lazy_load = no
+	}
+}

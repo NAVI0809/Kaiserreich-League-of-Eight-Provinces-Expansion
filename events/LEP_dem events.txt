@@ -1026,6 +1026,9 @@ country_event = { #陈炯明加入我方
 			add_ideas = LEP_provincial_authority_act_idea
 		}
 		hidden_effect = {
+			UPC = {
+				add_ideas = LEP_provincial_authority_act_idea
+			}
 			activate_targeted_decision = { target = LEP decision = LEP_provincial_authority_act }
 		}
 	}
