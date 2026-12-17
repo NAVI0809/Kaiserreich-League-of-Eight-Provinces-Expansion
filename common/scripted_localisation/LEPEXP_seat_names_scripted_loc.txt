@@ -12,7 +12,7 @@ defined_text = {
 defined_text = {
 	name = LEP_seat_name_1
 	text = {
-		localization_key = LEP_yi_you_club_party
+		localization_key = LEP_yi_you_club_short
 	}
 }
 
