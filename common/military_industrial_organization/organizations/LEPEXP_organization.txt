@@ -112,7 +112,7 @@ LEP_shenyang_arsenal_organisation = {
 	trait = { #设计部门投资
 		token = LEP_shenyang_upgrade_1
 		name = LEP_shenyang_design_investment
-		icon = GFX_KR_generic_mio_trait_icon_research_speed
+		icon = GFX_KR_LEP_mio_trait_researchs
 
 		mutually_exclusive = { LEP_shenyang_upgrade_3 } 
 		
