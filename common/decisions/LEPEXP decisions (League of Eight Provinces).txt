@@ -1315,7 +1315,8 @@ LEP_foreign_policy_decisions = {
 
 		complete_effect = {
 			log = "[GetLogRoot]: Decision complete LEP_found_our_faction"
-			create_faction_from_template = { template = faction_template_generic name = asian_union }
+			#WB fix: 亚洲国家联盟使用 submod 专属阵营图标（gfx/interface/factions/faction_logos/faction_icon_asian_union.png，sprite 见 interface/LEPEXP_factions.gfx）
+			create_faction_from_template = { template = faction_template_generic name = asian_union icon = GFX_faction_icon_asian_union }
 			activate_targeted_decision = { target = KOR decision = china_invite_countries_to_faction }
 			activate_targeted_decision = { target = BRM decision = china_invite_countries_to_faction }
 			activate_targeted_decision = { target = VIN decision = china_invite_countries_to_faction }

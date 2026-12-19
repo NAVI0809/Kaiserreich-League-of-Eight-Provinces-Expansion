@@ -15746,7 +15746,7 @@ focus_tree = {
 
 	focus = {
 		id = LEP_naval_guns_targeting
-		icon = GFX_focus_generic_trade_interdiction
+		icon = GFX_goal_LEP_naval_guns_targeting
 		cost = 5
 		x = -2
 		y = 2
@@ -15755,7 +15755,7 @@ focus_tree = {
 			focus = LEP_navy_communication_branch	
 		}
 		prerequisite = { 
-			focus = LEP_coast_radar			
+			focus = LEP_coast_radar
 		}
 		prerequisite = { 
 		    focus = LEP_naval_air_aa
@@ -16190,7 +16190,7 @@ focus_tree = {
 
 	focus = {
 		id = LEP_beiyang_big_guns
-		icon = GFX_focus_generic_battleship_guns
+		icon = GFX_goal_LEP_beiyang_big_guns
 		cost = 5
 		x = 1
 		y = 1
@@ -16355,7 +16355,7 @@ focus_tree = {
 
 	focus = {
 		id = LEP_new_and_young_thought_navy
-		icon = GFX_focus_generic_air_carrier
+		icon = GFX_goal_LEP_new_and_young_thought_navy
 		cost = 5
 		x = -1
 		y = 1

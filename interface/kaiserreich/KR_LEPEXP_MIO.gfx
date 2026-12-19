@@ -98,5 +98,9 @@ spriteTypes = {
 		name = "GFX_KR_LEP_mio_trait_researchs"
 		texturefile = "gfx/interface/military_industrial_organization/trait_icons/LEP/KR_LEP_mio_trait_researchs.png"
 	}
+	spriteType = {
+		name = "GFX_military_industrial_organization_cat_heavy_fighter"
+		texturefile = "gfx/interface/military_industrial_organization/department_icons/generic_mio_department_icon_plane_heavy_fighter.dds"
+	}
 }
 
