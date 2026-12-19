@@ -42,6 +42,41 @@ LEPEXP_DEBUG_CAT = {
 		}
 	}
 
+	LEP_add_new_economic_focus = {
+		fire_only_once = no
+		cost = 0
+		visible = {
+			is_debug = yes
+		}
+		allowed = {
+			tag = LEP
+		}
+
+		complete_effect = {
+			set_country_flag = LEP_new_economic_focus
+		set_country_flag = { flag = LEP_dem_gov_yr days = 366 value = 1 }	# 忠实的反对派：满一年后自动过期
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+	LEP_remove_new_economic_focus = {
+		fire_only_once = no
+		cost = 0
+		visible = {
+			AND = {
+				is_debug = yes
+				has_country_flag = LEP_new_economic_focus
+			}
+		}
+		allowed = {
+			tag = LEP
+		}
+
+		complete_effect = {
+			clr_country_flag = LEP_new_economic_focus
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
 	# 调试：一键达成「旧邦新命」成就
 	# （完成国策「中华雄立宇宙间」，并把东亚+东南亚的地块全部移转给我方）
 	LEPEXP_debug_old_state_renewed = {

@@ -715,7 +715,7 @@ focus_tree = {
 	
 	focus = {
 		id = LEP_provisional_senate
-		icon = GFX_goal_COS_Ferrer_Coup
+		icon = GFX_goal_LEPEXP_provisional_senate
 		cost = 3.00
 		x = 15
 		y = 0
@@ -730,8 +730,6 @@ focus_tree = {
 
 		}
 		completion_reward = {
-			
-			
 			hidden_effect = {
 				# 议会席位与席位条都不在这里开：等 league_mid.8（三党结盟入阁）后一并结算
 				activate_targeted_decision = { target = LEP decision = LEP_organization_act }
@@ -2775,6 +2773,7 @@ focus_tree = {
 	}
 	focus = {
 		id = LEP_legacy_of_southeast_mutual_protection
+		icon = GFX_goal_LEPEXP_legacy_of_southeast_mutual_protection
 		x = 9
 		y = 1
 		cost = 3
@@ -2797,8 +2796,7 @@ focus_tree = {
 				factor = 10
 				has_game_rule = { rule = LEP_path option = LEP_PATH_JXH }
 			}
-}
-		icon = GFX_focus_generic_industrialists
+		}
 		mutually_exclusive = {
 			focus = LEP_strive_towards_democratic_future
 		}
@@ -7811,6 +7809,603 @@ focus_tree = {
 			}
 		}
 
+	}
+
+	focus = {
+		id = LEP_alleviate_funding_shortage
+		icon = GFX_goal_generic_cash_stimulus_plan
+		cost = 3.00
+		ai_will_do = {
+			factor = 50
+		}
+		
+		x = 38
+		y = 7
+
+		allow_branch = {
+			has_country_flag = LEP_new_economic_focus
+		}
+
+
+		available = {
+			has_idea = LEP_funding_shortage1
+		}
+		completion_reward = {
+			add_political_power = 20
+			unlock_decision_tooltip = LEP_decision_reduce_expenditure
+			unlock_decision_tooltip = LEP_decision_issue_bonds
+			unlock_decision_tooltip = LEP_decision_xihu_expo
+			unlock_decision_tooltip = LEP_decision_seek_overseas_chinese_capital
+			unlock_decision_tooltip = LEP_decision_bank_consortium
+			hidden_effect = {
+				country_event = { id = league_mid.74 days = 50 }
+			}
+
+		}
+
+	}
+	focus = {
+		id = LEP_fiat_currency_reform
+		icon = GFX_goal_German_Investements
+		cost = 3.00
+		ai_will_do = {
+			factor = 50
+		}
+		prerequisite = {
+			focus = LEP_alleviate_funding_shortage
+		}
+		
+		relative_position_id = LEP_alleviate_funding_shortage
+		x = -1
+		y = 1
+		available = {
+			LEC = {
+				exists = yes
+			}
+		}
+		completion_reward = {
+			LEC = {
+			    country_event = { id = league_mid.41 days = 0 }
+			}
+		}
+		
+
+	}
+	focus = {
+		id = LEP_confiscate_german_assets
+		icon = GFX_goal_RUS_exploit_german
+		cost = 3.00
+		ai_will_do = {
+			factor = 50
+		}
+		prerequisite = {
+			focus = LEP_alleviate_funding_shortage
+		}
+		
+		relative_position_id = LEP_alleviate_funding_shortage
+		x = 1
+		y = 1
+		completion_reward = {
+			
+			add_one_random_military_factory = yes
+			country_event = { id = league_mid.66 days = 1 } #蔡司
+		}
+	}
+	focus = {
+		id = LEP_ministry_of_industry
+		icon = GFX_goal_ENG_federative_economic_commission
+		cost = 3.00
+		ai_will_do = {
+			factor = 50
+		}
+		prerequisite = {
+			focus = LEP_alleviate_funding_shortage
+		}
+		relative_position_id = LEP_alleviate_funding_shortage
+		x = 0
+		y = 2
+		completion_reward = {
+			add_ideas = LEP_Expand_the_merchant_leet
+			
+			add_one_random_civilian_factory = yes
+		}
+
+	}
+	focus = {
+		id = LEP_bureau_of_agricultural_affairs
+		icon = GFX_goal_generic_agriculture2
+		cost = 3.00
+		ai_will_do = {
+			factor = 50
+		}
+		prerequisite = {
+			focus = LEP_ministry_of_industry
+		}
+		relative_position_id = LEP_ministry_of_industry
+		x = -5
+		y = 1
+		completion_reward = {
+			add_ideas = LEP_rural_development
+			add_one_random_infrastructure = yes
+			add_one_random_infrastructure = yes
+			add_one_random_infrastructure = yes
+			hidden_effect = {
+				country_event = { id = league_mid.39 days = 5 }
+			}
+		}
+		
+
+	}
+	focus = {
+		id = LEP_emphasis_on_inland_development
+		icon = GFX_goal_ANQ_rural_outreach
+		x = -1
+		y = 1
+		relative_position_id = LEP_ministry_of_industry
+		cost = 12
+		prerequisite = {
+			focus = LEP_ministry_of_industry
+		}
+		mutually_exclusive = {
+			focus = LEP_expand_foreign_trade
+		}
+		completion_reward = {
+			add_stability = 0.02
+		}
+	}
+	focus = {
+		id = LEP_expand_foreign_trade
+		icon = GFX_goal_generic_shipyard
+		x = 6
+		y = 1
+		relative_position_id = LEP_ministry_of_industry
+		cost = 12
+		prerequisite = {
+			focus = LEP_ministry_of_industry
+		}
+		mutually_exclusive = {
+			focus = LEP_emphasis_on_inland_development
+		}
+		completion_reward = {
+			add_political_power = 30
+		}
+	}
+	focus = {
+		id = LEP_education_four_pillars
+		icon = GFX_goal_generic_farmer
+		cost = 3.00
+		ai_will_do = {
+			factor = 50
+		}
+		prerequisite = {
+			focus = LEP_bureau_of_agricultural_affairs
+		}
+		relative_position_id = LEP_bureau_of_agricultural_affairs
+		x = -1
+		y = 1
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 1067 } #Jinhua
+				add_extra_state_shared_building_slots = 1
+			}
+			swap_ideas = {
+				remove_idea = LEP_rural_development
+				add_idea = LEP_rural_development1
+			}
+			if = {
+				limit = { owns_state = 1069 }
+				1069 = { increase_state_category_by_one_level = yes }
+			}
+			if = {
+				limit = { owns_state = 1067 }
+				1067 = { increase_state_category_by_one_level = yes }
+			}
+		}
+		
+
+	}
+	focus = {
+		id = LEP_streamline_taxation
+		icon = GFX_goal_generic_landowner_tax_cuts
+		cost = 3.00
+		ai_will_do = {
+			factor = 50
+		}
+		prerequisite = {
+			focus = LEP_bureau_of_agricultural_affairs
+		}
+		relative_position_id = LEP_bureau_of_agricultural_affairs
+		x = 1
+		y = 1
+		completion_reward = {
+			add_stability = 0.15
+			add_political_power = 100
+		}
+
+	}
+	focus = {
+		id = LEP_promote_domestic_goods
+		icon = GFX_goal_ANQ_patriotic_contributions
+		x = -1
+		y = 1
+		relative_position_id = LEP_emphasis_on_inland_development
+		cost = 10
+		prerequisite = {
+			focus = LEP_emphasis_on_inland_development
+		}
+		completion_reward = {
+			add_stability = 0.03
+			add_one_random_civilian_factory = yes
+		}
+	}
+	focus = {
+		id = LEP_inland_power_plants
+		icon = GFX_focus_generic_electricity
+		x = 1
+		y = 1
+		relative_position_id = LEP_emphasis_on_inland_development
+		cost = 10
+		prerequisite = {
+			focus = LEP_emphasis_on_inland_development
+		}
+		completion_reward = {
+			add_one_random_infrastructure = yes
+			add_one_random_infrastructure = yes
+			add_one_random_civilian_factory = yes
+		}
+	}
+	focus = {
+		id = LEP_gung_ho_movement
+		icon = GFX_focus_CHI_initiate_gung_ho_movement
+		x = 2
+		y = 0
+		relative_position_id = LEP_inland_power_plants
+		cost = 10
+		prerequisite = {
+			focus = LEP_emphasis_on_inland_development
+		}
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = LEP_agreement_with_shanghai
+		icon = GFX_goal_LEP_lec_investments
+		x = -1
+		y = 1
+		relative_position_id = LEP_expand_foreign_trade
+		cost = 10
+		prerequisite = {
+			focus = LEP_expand_foreign_trade
+		}
+		completion_reward = {
+			add_political_power = 40
+			add_one_random_civilian_factory = yes
+		}
+	}
+	focus = {
+		id = LEP_west_lake_international_expo
+		icon = YUN_GFX_Goal_FuDian_Bank_Reorganisation
+		x = 1
+		y = 1
+		relative_position_id = LEP_expand_foreign_trade
+		cost = 10
+		prerequisite = {
+			focus = LEP_expand_foreign_trade
+		}
+		completion_reward = {
+			add_political_power = 30
+			add_stability = 0.02
+		}
+	}
+	focus = {
+		id = LEP_nantong_port_expansion
+		icon = GFX_goal_generic_naval_industry
+		x = 0
+		y = 2
+		relative_position_id = LEP_expand_foreign_trade
+		cost = 10
+		prerequisite = {
+			focus = LEP_expand_foreign_trade
+		}
+		completion_reward = {
+			
+			
+		}
+	}
+	focus = {
+		id = LEP_cooperatives_network
+		icon = GFX_goal_agricultural_aid
+		cost = 3.00
+		ai_will_do = {
+			factor = 50
+		}
+		prerequisite = {
+			focus = LEP_education_four_pillars
+		}
+		relative_position_id = LEP_education_four_pillars
+		x = -1
+		y = 1
+		completion_reward = {
+			add_ideas = LEP_rural_cooperation
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+			if = {
+				limit = { owns_state = 1047 }
+				1047 = { increase_state_category_by_one_level = yes }
+			}
+			if = {
+				limit = { owns_state = 1067 }
+				1014 = { increase_state_category_by_one_level = yes }
+			}
+			hidden_effect = {
+				country_event = { id = league_mid.40 days = 15 }
+			}
+		}
+
+	}
+	focus = {
+		id = LEP_minor_waterworks
+		icon = GFX_focus_PRC_construct_the_banqiao_dam
+		cost = 3.00
+		ai_will_do = {
+			factor = 50
+		}
+		prerequisite = {
+			focus = LEP_education_four_pillars
+		}
+		relative_position_id = LEP_education_four_pillars
+		x = 1
+		y = 1
+		completion_reward = {
+			unlock_decision_tooltip = LEP_decision_shangli_reservoir
+			unlock_decision_tooltip = LEP_decision_baimao_gate
+			unlock_decision_tooltip = LEP_decision_jiangzhe_seawall
+			unlock_decision_tooltip = LEP_decision_westlake_dredging
+			unlock_decision_tooltip = LEP_decision_tuoshanyan_dam
+		}
+
+	}
+	focus = {
+		id = LEP_construction_bonds
+		icon = GFX_goal_bag_of_money
+		x = -1
+		y = 1
+		relative_position_id = LEP_promote_domestic_goods
+		cost = 10
+		prerequisite = {
+			focus = LEP_promote_domestic_goods
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_one_random_civilian_factory = yes
+		}
+	}
+	focus = {
+		id = LEP_expand_east_china_road_network
+		icon = GFX_focus_generic_road_investment
+		x = 0
+		y = 2
+		relative_position_id = LEP_emphasis_on_inland_development
+		cost = 10
+		prerequisite = {
+			focus = LEP_emphasis_on_inland_development
+		}
+		prerequisite = {
+			focus = LEP_inland_power_plants
+		}
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = LEP_invest_CCIS
+		icon = GFX_goal_chemical_industry
+		x = 1
+		y = 1
+		relative_position_id = LEP_inland_power_plants
+		cost = 10
+		prerequisite = {
+			focus = LEP_gung_ho_movement
+		}
+		prerequisite = {
+			focus = LEP_inland_power_plants
+		}
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = LEP_undertake_industrial_transfer
+		icon = GFX_generic_medium_industry
+		x = -1
+		y = 1
+		relative_position_id = LEP_agreement_with_shanghai
+		cost = 10
+		prerequisite = {
+			focus = LEP_agreement_with_shanghai
+		}
+		completion_reward = {
+			add_one_random_civilian_factory = yes
+			add_one_random_military_factory = yes
+		}
+	}
+	focus = {
+		id = LEP_silk_tea_and_tung_oil_export
+		icon = GFX_focus_RAJ_tea_exports
+		x = 1
+		y = 1
+		relative_position_id = LEP_west_lake_international_expo
+		cost = 10
+		prerequisite = {
+			focus = LEP_west_lake_international_expo
+		}
+		completion_reward = {
+			add_political_power = 25
+			add_one_random_civilian_factory = yes
+		}
+	}
+	focus = {
+		id = LEP_far_east_trading_port
+		icon = GFX_focus_generic_merchant_fleet
+		x = 0
+		y = 2
+		relative_position_id = LEP_agreement_with_shanghai
+		cost = 12
+		prerequisite = {
+			focus = LEP_nantong_port_expansion
+			
+		}
+		prerequisite = {
+			focus = LEP_agreement_with_shanghai
+		}
+		completion_reward = {
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+		}
+	}
+	focus = {
+		id = LEP_agricultural_tech_exchange
+		icon = GFX_goal_SZC_improvised_farming_machinery
+		cost = 3.00
+		ai_will_do = {
+			factor = 50
+		}
+		prerequisite = {
+			focus = LEP_cooperatives_network
+		}
+		relative_position_id = LEP_cooperatives_network
+		x = 0
+		y = 1
+		completion_reward = {
+			add_tech_bonus = {
+				name = LEP_westernized_school_curriculum
+				bonus = 1
+				uses = 1
+				category = industry
+				category = synth_resources
+				category = excavation_tech
+			}
+			random_owned_state = {
+				prioritize = { 595 } 
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+	}
+	focus = {
+		id = LEP_salt_administration_overhaul
+		icon = GFX_goal_SZC_salt
+		cost = 3.00
+		ai_will_do = {
+			factor = 50
+		}
+		prerequisite = {
+			focus = LEP_streamline_taxation
+		}
+		prerequisite = {
+			focus = LEP_minor_waterworks
+		}
+		relative_position_id = LEP_streamline_taxation
+		x = 0
+		y = 2
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = LEP_rural_development1
+				add_idea = LEP_rural_development2
+			}
+			598 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+				    type =  industrial_complex
+				    level = 1
+				    instant_build = yes
+			    }
+			}
+			if = {
+				limit = { owns_state = 598 }
+				598 = { increase_state_category_by_one_level = yes }
+			}		
+		}
+
+	}
+	focus = {
+		id = LEP_yangtze_river_economic_belt
+		icon = GFX_goal_USA_liberty_ships
+		x = 0
+		y = 1
+		relative_position_id = LEP_expand_east_china_road_network
+		cost = 12
+		prerequisite = {
+			focus = LEP_construction_bonds
+		}
+		prerequisite = {
+			focus = LEP_expand_east_china_road_network
+		}
+		prerequisite = {
+			focus = LEP_invest_CCIS
+		}
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = LEP_attract_overseas_chinese_capital
+		icon = GFX_focus_GRE_reevaluating_the_drachma
+		x = -1
+		y = 1
+		relative_position_id = LEP_silk_tea_and_tung_oil_export
+		cost = 10
+		prerequisite = {
+			focus = LEP_silk_tea_and_tung_oil_export
+		}
+		completion_reward = {
+			add_political_power = 30
+			add_one_random_civilian_factory = yes
+		}
+	}
+	focus = {
+		id = LEP_prosperity_of_qiantang
+		icon = GFX_goal_model_cities
+		cost = 3.00
+		ai_will_do = {
+			factor = 50
+		}
+		prerequisite = {
+			focus = LEP_agricultural_tech_exchange
+			focus = LEP_salt_administration_overhaul
+			focus = LEP_yangtze_river_economic_belt
+		}
+		prerequisite = {
+			focus = LEP_agricultural_tech_exchange
+			focus = LEP_salt_administration_overhaul
+			focus = LEP_far_east_trading_port
+			focus = LEP_attract_overseas_chinese_capital
+		}
+		relative_position_id = LEP_yangtze_river_economic_belt
+		x = 2
+		y = 1
+		completion_reward = {
+			add_timed_idea = {
+				days = 180
+				idea = LEP_southeast_prosperity
+			}
+		}
 	}
 
 

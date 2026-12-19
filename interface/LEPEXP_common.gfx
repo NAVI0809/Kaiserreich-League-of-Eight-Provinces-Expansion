@@ -77,7 +77,7 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_goal_LEPEXP_CN_JAP_chinese_stander_focus"
-		texturefile = "gfx/interface/goals/LEPEXP_CN_JAP_chinese_stander_focus.png"
+		texturefile = "gfx/interface/goals/LEPEXP_cn_jap_chinese_stander_focus.png"
 	}
 	spriteType = {
 		name = "GFX_goal_LEPEXP_JAPS_must_pay_focus"
@@ -102,5 +102,13 @@ spriteTypes = {
 	SpriteType = {
 		name = "GFX_goal_LEPEXP_songjiaoren_focus"
 		texturefile = "gfx/interface/goals/LEPEXP_songjiaoren_focus.png"
+	}
+	SpriteType = {
+		name = "GFX_goal_LEPEXP_provisional_senate"
+		texturefile = "gfx/interface/goals/LEPEXP_provisional_senate.png"
+	}
+	SpriteType = {
+		name = "GFX_goal_LEPEXP_legacy_of_southeast_mutual_protection"
+		texturefile = "gfx/interface/goals/LEPEXP_legacy_of_southeast_mutual_protection.png"
 	}
 }

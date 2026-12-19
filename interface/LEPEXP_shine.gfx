@@ -194,10 +194,10 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_goal_LEPEXP_CN_JAP_chinese_stander_focus_shine"
-		texturefile = "gfx/interface/goals/LEPEXP_CN_JAP_chinese_stander_focus.png"
+		texturefile = "gfx/interface/goals/LEPEXP_cn_jap_chinese_stander_focus.png"
 		effectFile = "gfx/FX/buttonstate.lua"
 		animation = {
-			animationmaskfile = "gfx/interface/goals/LEPEXP_CN_JAP_chinese_stander_focus.png"
+			animationmaskfile = "gfx/interface/goals/LEPEXP_cn_jap_chinese_stander_focus.png"
 			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
 			animationrotation = -90.0
 			animationlooping = no
@@ -210,7 +210,7 @@ spriteTypes = {
 		}
 
 		animation = {
-			animationmaskfile = "gfx/interface/goals/LEPEXP_CN_JAP_chinese_stander_focus.png"
+			animationmaskfile = "gfx/interface/goals/LEPEXP_cn_jap_chinese_stander_focus.png"
 			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
 			animationrotation = 90.0
 			animationlooping = no
@@ -377,4 +377,64 @@ spriteTypes = {
 		}
 		legacy_lazy_load = no
 	}
-}	
+	SpriteType = {
+		name = "GFX_goal_LEPEXP_provisional_senate_shine"
+		texturefile = "gfx/interface/goals/LEPEXP_provisional_senate.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LEPEXP_provisional_senate.png"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LEPEXP_provisional_senate.png"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_goal_LEPEXP_legacy_of_southeast_mutual_protection_shine"
+		texturefile = "gfx/interface/goals/LEPEXP_legacy_of_southeast_mutual_protection.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LEPEXP_legacy_of_southeast_mutual_protection.png"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/LEPEXP_legacy_of_southeast_mutual_protection.png"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+}
