@@ -2113,6 +2113,9 @@ country_event = { #dem puppet GetYear general elections
 	trigger = {
 		has_democratic_government = yes
 		is_subject = yes
+		NOT  = {
+			is_subject_of = LEP
+		}
 	}
 
 	option = { #Minshuto - soccon
