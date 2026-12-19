@@ -7872,7 +7872,6 @@ unit_leader_event = { #日本共和国：派遣总督
 				set_country_flag = LEPEXP_oversee_JAP
 				set_country_flag = LEPEXP_JAP_1
 				mark_focus_tree_layout_dirty = yes
-				#country_event = { id = league_jap.2 days = 365 }
 			}
 			KOR = {
                mark_focus_tree_layout_dirty = yes
@@ -7964,25 +7963,6 @@ country_event = { #日本共和国：第一次大选
 	immediate = {
 		hidden_effect = {
 			JAP = {
-				# 「替换战时内阁」国策在民主树里会把石桥湛山退场（连领袖 role 一并移除），
-				# 于是社会自由这一路没人顶替裕仁。选举前把他召回来并扶上领袖位。
-				recruit_character = JAP_ishibashi_tanzan
-				if = {
-					limit = { JAP_ishibashi_tanzan = { has_ideology = social_liberal_subtype } }
-					JAP_ishibashi_tanzan = { promote_character = social_liberal_subtype }
-				}
-				else = {
-					# 照 JAP_regent_effect 的范式：没有对应 role 时补一个再扶上位
-					JAP_ishibashi_tanzan = {
-						add_country_leader_role = {
-							country_leader = {
-								desc = JAP_ishibashi_tanzan_leader_desc
-								ideology = social_liberal_subtype
-							}
-							promote_leader = yes
-						}
-					}
-				}
 				country_event = { id = league_generic.17 days = 1460 }
 			}
 			LEP = {
@@ -8280,25 +8260,6 @@ country_event = { #日本国：第一次大选
 	immediate = {
 		hidden_effect = {
 			JAP = {
-				# 「替换战时内阁」国策在民主树里会把石桥湛山退场（连领袖 role 一并移除），
-				# 于是社会自由这一路没人顶替裕仁。选举前把他召回来并扶上领袖位。
-				recruit_character = JAP_ishibashi_tanzan
-				if = {
-					limit = { JAP_ishibashi_tanzan = { has_ideology = social_liberal_subtype } }
-					JAP_ishibashi_tanzan = { promote_character = social_liberal_subtype }
-				}
-				else = {
-					# 照 JAP_regent_effect 的范式：没有对应 role 时补一个再扶上位
-					JAP_ishibashi_tanzan = {
-						add_country_leader_role = {
-							country_leader = {
-								desc = JAP_ishibashi_tanzan_leader_desc
-								ideology = social_liberal_subtype
-							}
-							promote_leader = yes
-						}
-					}
-				}
 				country_event = { id = league_generic.17 days = 1460 }
 			}
 			LEP = {
@@ -8320,7 +8281,6 @@ country_event = { #日本国：第一次大选
 				name = JAP_nihon_shakaito
 				long_name = JAP_nihon_shakaito_long
 			}
-		LEP_hold_election_seats = yes	# 选举结算：重排国会席位
 			add_popularity = {
 				ideology = social_democrat
 				popularity = 0.2
@@ -8352,7 +8312,6 @@ country_event = { #日本国：第一次大选
 				name = JAP_social_liberal_party
 				long_name = JAP_social_liberal_party_long
 			}
-		LEP_hold_election_seats = yes	# 选举结算：重排国会席位
 			add_popularity = {
 				ideology = social_liberal
 				popularity = 0.1
@@ -8384,7 +8343,6 @@ country_event = { #日本国：第一次大选
 				name = JAP_nihon_jiyuto
 				long_name = JAP_nihon_jiyuto_long
 			}
-		LEP_hold_election_seats = yes	# 选举结算：重排国会席位
 			add_popularity = {
 				ideology = market_liberal
 				popularity = 0.1
@@ -8416,7 +8374,6 @@ country_event = { #日本国：第一次大选
 				name = JAP_nihon_minshuto
 				long_name = JAP_nihon_minshuto_long
 			}
-		LEP_hold_election_seats = yes	# 选举结算：重排国会席位
 			add_popularity = {
 				ideology = social_conservative
 				popularity = 0.1
