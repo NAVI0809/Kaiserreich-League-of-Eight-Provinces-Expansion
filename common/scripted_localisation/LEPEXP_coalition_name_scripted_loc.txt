@@ -1,0 +1,781 @@
+### LEP 执政联盟动态名称（按 LEP_do_count_seats 填的 LEP_coalition_slot^1..10 拼接）
+### 槽位值 = 意识形态序号 0~9（0 totalist … 9 national_populist），空槽 -1
+### 名称文本沿用席位图同名分支；非首槽用 LEP_cnd_* 前缀短横线版本
+
+defined_text = {
+	name = LEP_coalition_name_special
+	# 特殊组合：LEP_do_count_seats 里把 LEP_coalition_special 设为 1、2…，在下面按编号加分支
+	# 1 = 共和大同盟（共和 · 大 · 同盟）
+	text = {
+		trigger = { check_variable = { LEP_coalition_special = 1 } }
+		localization_key = LEP_coalition_name_sp_1
+	}
+	text = {
+		localization_key = ""
+	}
+}
+
+defined_text = {
+	name = LEP_coalition_name_slot1
+	text = {
+		trigger = { check_variable = { LEP_coalition_special > 0 } }
+		localization_key = ""
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^1 = 0 } }
+		localization_key = LEP_cf_new_social_democratic_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^1 = 1 } }
+		localization_key = LEP_cf_yi_you_club_short
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^1 = 2 } has_country_flag = LEP_lkmt_legalized }
+		localization_key = LEP_cf_radical_socialist_party_legalized
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^1 = 2 } }
+		localization_key = LEP_cf_radical_socialist_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^1 = 3 } has_country_flag = LEP_people_salvation }
+		localization_key = LEP_cf_people_salvation_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^1 = 3 } }
+		localization_key = LEP_cf_social_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^1 = 4 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cf_ZZH_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^1 = 4 } }
+		localization_key = LEP_cf_social_liberal_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^1 = 5 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cf_ZXX_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^1 = 5 } }
+		localization_key = LEP_cf_Old_PSC_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^1 = 6 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cf_JNSB_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^1 = 6 } }
+		localization_key = LEP_cf_social_conservative_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^1 = 7 } }
+		localization_key = LEP_cf_authoritarian_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^1 = 8 } has_country_flag = LEP_seat_enabled }
+		localization_key = LEP_cf_veterans_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^1 = 8 } }
+		localization_key = LEP_cf_paternal_autocrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^1 = 9 } }
+		localization_key = LEP_cf_national_populist_party
+	}
+	text = {
+		localization_key = ""
+	}
+}
+
+defined_text = {
+	name = LEP_coalition_name_slot2
+	text = {
+		trigger = { check_variable = { LEP_coalition_special > 0 } }
+		localization_key = ""
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^2 = 0 } }
+		localization_key = LEP_cnd_new_social_democratic_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^2 = 1 } }
+		localization_key = LEP_cnd_yi_you_club_short
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^2 = 2 } has_country_flag = LEP_lkmt_legalized }
+		localization_key = LEP_cnd_radical_socialist_party_legalized
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^2 = 2 } }
+		localization_key = LEP_cnd_radical_socialist_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^2 = 3 } has_country_flag = LEP_people_salvation }
+		localization_key = LEP_cnd_people_salvation_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^2 = 3 } }
+		localization_key = LEP_cnd_social_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^2 = 4 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZZH_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^2 = 4 } }
+		localization_key = LEP_cnd_social_liberal_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^2 = 5 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZXX_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^2 = 5 } }
+		localization_key = LEP_cnd_Old_PSC_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^2 = 6 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_JNSB_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^2 = 6 } }
+		localization_key = LEP_cnd_social_conservative_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^2 = 7 } }
+		localization_key = LEP_cnd_authoritarian_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^2 = 8 } has_country_flag = LEP_seat_enabled }
+		localization_key = LEP_cnd_veterans_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^2 = 8 } }
+		localization_key = LEP_cnd_paternal_autocrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^2 = 9 } }
+		localization_key = LEP_cnd_national_populist_party
+	}
+	text = {
+		localization_key = ""
+	}
+}
+
+defined_text = {
+	name = LEP_coalition_name_slot3
+	text = {
+		trigger = { check_variable = { LEP_coalition_special > 0 } }
+		localization_key = ""
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^3 = 0 } }
+		localization_key = LEP_cnd_new_social_democratic_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^3 = 1 } }
+		localization_key = LEP_cnd_yi_you_club_short
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^3 = 2 } has_country_flag = LEP_lkmt_legalized }
+		localization_key = LEP_cnd_radical_socialist_party_legalized
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^3 = 2 } }
+		localization_key = LEP_cnd_radical_socialist_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^3 = 3 } has_country_flag = LEP_people_salvation }
+		localization_key = LEP_cnd_people_salvation_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^3 = 3 } }
+		localization_key = LEP_cnd_social_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^3 = 4 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZZH_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^3 = 4 } }
+		localization_key = LEP_cnd_social_liberal_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^3 = 5 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZXX_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^3 = 5 } }
+		localization_key = LEP_cnd_Old_PSC_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^3 = 6 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_JNSB_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^3 = 6 } }
+		localization_key = LEP_cnd_social_conservative_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^3 = 7 } }
+		localization_key = LEP_cnd_authoritarian_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^3 = 8 } has_country_flag = LEP_seat_enabled }
+		localization_key = LEP_cnd_veterans_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^3 = 8 } }
+		localization_key = LEP_cnd_paternal_autocrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^3 = 9 } }
+		localization_key = LEP_cnd_national_populist_party
+	}
+	text = {
+		localization_key = ""
+	}
+}
+
+defined_text = {
+	name = LEP_coalition_name_slot4
+	text = {
+		trigger = { check_variable = { LEP_coalition_special > 0 } }
+		localization_key = ""
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^4 = 0 } }
+		localization_key = LEP_cnd_new_social_democratic_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^4 = 1 } }
+		localization_key = LEP_cnd_yi_you_club_short
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^4 = 2 } has_country_flag = LEP_lkmt_legalized }
+		localization_key = LEP_cnd_radical_socialist_party_legalized
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^4 = 2 } }
+		localization_key = LEP_cnd_radical_socialist_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^4 = 3 } has_country_flag = LEP_people_salvation }
+		localization_key = LEP_cnd_people_salvation_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^4 = 3 } }
+		localization_key = LEP_cnd_social_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^4 = 4 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZZH_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^4 = 4 } }
+		localization_key = LEP_cnd_social_liberal_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^4 = 5 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZXX_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^4 = 5 } }
+		localization_key = LEP_cnd_Old_PSC_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^4 = 6 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_JNSB_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^4 = 6 } }
+		localization_key = LEP_cnd_social_conservative_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^4 = 7 } }
+		localization_key = LEP_cnd_authoritarian_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^4 = 8 } has_country_flag = LEP_seat_enabled }
+		localization_key = LEP_cnd_veterans_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^4 = 8 } }
+		localization_key = LEP_cnd_paternal_autocrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^4 = 9 } }
+		localization_key = LEP_cnd_national_populist_party
+	}
+	text = {
+		localization_key = ""
+	}
+}
+
+defined_text = {
+	name = LEP_coalition_name_slot5
+	text = {
+		trigger = { check_variable = { LEP_coalition_special > 0 } }
+		localization_key = ""
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^5 = 0 } }
+		localization_key = LEP_cnd_new_social_democratic_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^5 = 1 } }
+		localization_key = LEP_cnd_yi_you_club_short
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^5 = 2 } has_country_flag = LEP_lkmt_legalized }
+		localization_key = LEP_cnd_radical_socialist_party_legalized
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^5 = 2 } }
+		localization_key = LEP_cnd_radical_socialist_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^5 = 3 } has_country_flag = LEP_people_salvation }
+		localization_key = LEP_cnd_people_salvation_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^5 = 3 } }
+		localization_key = LEP_cnd_social_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^5 = 4 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZZH_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^5 = 4 } }
+		localization_key = LEP_cnd_social_liberal_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^5 = 5 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZXX_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^5 = 5 } }
+		localization_key = LEP_cnd_Old_PSC_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^5 = 6 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_JNSB_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^5 = 6 } }
+		localization_key = LEP_cnd_social_conservative_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^5 = 7 } }
+		localization_key = LEP_cnd_authoritarian_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^5 = 8 } has_country_flag = LEP_seat_enabled }
+		localization_key = LEP_cnd_veterans_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^5 = 8 } }
+		localization_key = LEP_cnd_paternal_autocrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^5 = 9 } }
+		localization_key = LEP_cnd_national_populist_party
+	}
+	text = {
+		localization_key = ""
+	}
+}
+
+defined_text = {
+	name = LEP_coalition_name_slot6
+	text = {
+		trigger = { check_variable = { LEP_coalition_special > 0 } }
+		localization_key = ""
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^6 = 0 } }
+		localization_key = LEP_cnd_new_social_democratic_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^6 = 1 } }
+		localization_key = LEP_cnd_yi_you_club_short
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^6 = 2 } has_country_flag = LEP_lkmt_legalized }
+		localization_key = LEP_cnd_radical_socialist_party_legalized
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^6 = 2 } }
+		localization_key = LEP_cnd_radical_socialist_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^6 = 3 } has_country_flag = LEP_people_salvation }
+		localization_key = LEP_cnd_people_salvation_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^6 = 3 } }
+		localization_key = LEP_cnd_social_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^6 = 4 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZZH_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^6 = 4 } }
+		localization_key = LEP_cnd_social_liberal_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^6 = 5 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZXX_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^6 = 5 } }
+		localization_key = LEP_cnd_Old_PSC_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^6 = 6 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_JNSB_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^6 = 6 } }
+		localization_key = LEP_cnd_social_conservative_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^6 = 7 } }
+		localization_key = LEP_cnd_authoritarian_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^6 = 8 } has_country_flag = LEP_seat_enabled }
+		localization_key = LEP_cnd_veterans_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^6 = 8 } }
+		localization_key = LEP_cnd_paternal_autocrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^6 = 9 } }
+		localization_key = LEP_cnd_national_populist_party
+	}
+	text = {
+		localization_key = ""
+	}
+}
+
+defined_text = {
+	name = LEP_coalition_name_slot7
+	text = {
+		trigger = { check_variable = { LEP_coalition_special > 0 } }
+		localization_key = ""
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^7 = 0 } }
+		localization_key = LEP_cnd_new_social_democratic_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^7 = 1 } }
+		localization_key = LEP_cnd_yi_you_club_short
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^7 = 2 } has_country_flag = LEP_lkmt_legalized }
+		localization_key = LEP_cnd_radical_socialist_party_legalized
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^7 = 2 } }
+		localization_key = LEP_cnd_radical_socialist_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^7 = 3 } has_country_flag = LEP_people_salvation }
+		localization_key = LEP_cnd_people_salvation_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^7 = 3 } }
+		localization_key = LEP_cnd_social_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^7 = 4 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZZH_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^7 = 4 } }
+		localization_key = LEP_cnd_social_liberal_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^7 = 5 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZXX_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^7 = 5 } }
+		localization_key = LEP_cnd_Old_PSC_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^7 = 6 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_JNSB_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^7 = 6 } }
+		localization_key = LEP_cnd_social_conservative_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^7 = 7 } }
+		localization_key = LEP_cnd_authoritarian_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^7 = 8 } has_country_flag = LEP_seat_enabled }
+		localization_key = LEP_cnd_veterans_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^7 = 8 } }
+		localization_key = LEP_cnd_paternal_autocrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^7 = 9 } }
+		localization_key = LEP_cnd_national_populist_party
+	}
+	text = {
+		localization_key = ""
+	}
+}
+
+defined_text = {
+	name = LEP_coalition_name_slot8
+	text = {
+		trigger = { check_variable = { LEP_coalition_special > 0 } }
+		localization_key = ""
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^8 = 0 } }
+		localization_key = LEP_cnd_new_social_democratic_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^8 = 1 } }
+		localization_key = LEP_cnd_yi_you_club_short
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^8 = 2 } has_country_flag = LEP_lkmt_legalized }
+		localization_key = LEP_cnd_radical_socialist_party_legalized
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^8 = 2 } }
+		localization_key = LEP_cnd_radical_socialist_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^8 = 3 } has_country_flag = LEP_people_salvation }
+		localization_key = LEP_cnd_people_salvation_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^8 = 3 } }
+		localization_key = LEP_cnd_social_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^8 = 4 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZZH_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^8 = 4 } }
+		localization_key = LEP_cnd_social_liberal_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^8 = 5 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZXX_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^8 = 5 } }
+		localization_key = LEP_cnd_Old_PSC_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^8 = 6 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_JNSB_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^8 = 6 } }
+		localization_key = LEP_cnd_social_conservative_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^8 = 7 } }
+		localization_key = LEP_cnd_authoritarian_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^8 = 8 } has_country_flag = LEP_seat_enabled }
+		localization_key = LEP_cnd_veterans_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^8 = 8 } }
+		localization_key = LEP_cnd_paternal_autocrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^8 = 9 } }
+		localization_key = LEP_cnd_national_populist_party
+	}
+	text = {
+		localization_key = ""
+	}
+}
+
+defined_text = {
+	name = LEP_coalition_name_slot9
+	text = {
+		trigger = { check_variable = { LEP_coalition_special > 0 } }
+		localization_key = ""
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^9 = 0 } }
+		localization_key = LEP_cnd_new_social_democratic_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^9 = 1 } }
+		localization_key = LEP_cnd_yi_you_club_short
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^9 = 2 } has_country_flag = LEP_lkmt_legalized }
+		localization_key = LEP_cnd_radical_socialist_party_legalized
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^9 = 2 } }
+		localization_key = LEP_cnd_radical_socialist_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^9 = 3 } has_country_flag = LEP_people_salvation }
+		localization_key = LEP_cnd_people_salvation_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^9 = 3 } }
+		localization_key = LEP_cnd_social_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^9 = 4 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZZH_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^9 = 4 } }
+		localization_key = LEP_cnd_social_liberal_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^9 = 5 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZXX_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^9 = 5 } }
+		localization_key = LEP_cnd_Old_PSC_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^9 = 6 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_JNSB_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^9 = 6 } }
+		localization_key = LEP_cnd_social_conservative_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^9 = 7 } }
+		localization_key = LEP_cnd_authoritarian_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^9 = 8 } has_country_flag = LEP_seat_enabled }
+		localization_key = LEP_cnd_veterans_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^9 = 8 } }
+		localization_key = LEP_cnd_paternal_autocrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^9 = 9 } }
+		localization_key = LEP_cnd_national_populist_party
+	}
+	text = {
+		localization_key = ""
+	}
+}
+
+defined_text = {
+	name = LEP_coalition_name_slot10
+	text = {
+		trigger = { check_variable = { LEP_coalition_special > 0 } }
+		localization_key = ""
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^10 = 0 } }
+		localization_key = LEP_cnd_new_social_democratic_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^10 = 1 } }
+		localization_key = LEP_cnd_yi_you_club_short
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^10 = 2 } has_country_flag = LEP_lkmt_legalized }
+		localization_key = LEP_cnd_radical_socialist_party_legalized
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^10 = 2 } }
+		localization_key = LEP_cnd_radical_socialist_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^10 = 3 } has_country_flag = LEP_people_salvation }
+		localization_key = LEP_cnd_people_salvation_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^10 = 3 } }
+		localization_key = LEP_cnd_social_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^10 = 4 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZZH_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^10 = 4 } }
+		localization_key = LEP_cnd_social_liberal_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^10 = 5 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_ZXX_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^10 = 5 } }
+		localization_key = LEP_cnd_Old_PSC_party_new
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^10 = 6 } has_country_flag = LEP_phase_late }
+		localization_key = LEP_cnd_JNSB_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^10 = 6 } }
+		localization_key = LEP_cnd_social_conservative_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^10 = 7 } }
+		localization_key = LEP_cnd_authoritarian_democrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^10 = 8 } has_country_flag = LEP_seat_enabled }
+		localization_key = LEP_cnd_veterans_association
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^10 = 8 } }
+		localization_key = LEP_cnd_paternal_autocrat_party
+	}
+	text = {
+		trigger = { check_variable = { LEP_coalition_slot^10 = 9 } }
+		localization_key = LEP_cnd_national_populist_party
+	}
+	text = {
+		localization_key = ""
+	}
+}
+
+defined_text = {
+	name = LEP_coalition_name_suffix
+	text = {
+		trigger = { check_variable = { LEP_coalition_special > 0 } }
+		localization_key = ""
+	}
+	text = {
+		trigger = { NOT = { check_variable = { LEP_coalition_party_count > 1 } } }
+		localization_key = ""
+	}
+	text = {
+		localization_key = LEP_coalition_suffix_key
+	}
+}

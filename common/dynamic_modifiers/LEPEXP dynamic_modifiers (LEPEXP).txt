@@ -137,3 +137,7 @@ LEP_coalition_size_modifier = {
     mobilization_laws_cost_factor = LEP_coalition_law_cost
     economy_cost_factor = LEP_coalition_law_cost
 }
+
+LEP_coalition_name_modifier = {
+    icon = GFX_idea_war_of_words
+}

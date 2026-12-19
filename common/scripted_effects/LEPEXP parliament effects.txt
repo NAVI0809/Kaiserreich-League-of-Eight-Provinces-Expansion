@@ -521,19 +521,342 @@ LEP_do_count_seats = {
 		add_to_variable = { LEP_coalition_party_count = 1 }
 	}
 
-	# ⑨.5 执政联盟规模加成（k = 联盟伙伴数 = 联盟党数 - 1，无上限，最多 9）
-	#     每多 1 个伙伴：war_support_factor -3%（k=4 → -12%）
-	#                    party_popularity_stability_factor +4%（k=4 → +16%）
-	#                    贸易/征兵/经济法修改花费 +5%（k=4 → +20%）
+	# ⑨.4 执政联盟名称槽位：按固定意识形态序把联盟成员依次填入 LEP_coalition_slot^1..10
+	#     槽位值 = 意识形态序号 0~9；空槽 = 10（正数哨兵）
+	#     显式逐槽赋值（不用 arr^var 动态下标，避免赋值失效导致空槽读成 0 号党）
+	#     特殊组合钩子：LEP_coalition_special 恒 0 = 普通拼接；特殊名单定下后在此赋 1..N
+	set_variable = { LEP_coalition_special = 0 }
+	set_variable = { LEP_coalition_slot^1 = 10 }
+	set_variable = { LEP_coalition_slot^2 = 10 }
+	set_variable = { LEP_coalition_slot^3 = 10 }
+	set_variable = { LEP_coalition_slot^4 = 10 }
+	set_variable = { LEP_coalition_slot^5 = 10 }
+	set_variable = { LEP_coalition_slot^6 = 10 }
+	set_variable = { LEP_coalition_slot^7 = 10 }
+	set_variable = { LEP_coalition_slot^8 = 10 }
+	set_variable = { LEP_coalition_slot^9 = 10 }
+	set_variable = { LEP_coalition_slot^10 = 10 }
+	set_variable = { LEP_coalition_slot_idx = 0 }
+	if = {
+		limit = { OR = { has_government = totalist is_in_coalition_with_totalist = yes } }
+		add_to_variable = { LEP_coalition_slot_idx = 1 }
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 1 } }
+			set_variable = { LEP_coalition_slot^1 = 0 }
+		}
+	}
+	if = {
+		limit = { OR = { has_government = syndicalist is_in_coalition_with_syndicalist = yes } }
+		add_to_variable = { LEP_coalition_slot_idx = 1 }
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 1 } }
+			set_variable = { LEP_coalition_slot^1 = 1 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 2 } }
+			set_variable = { LEP_coalition_slot^2 = 1 }
+		}
+	}
+	if = {
+		limit = { OR = { has_government = radical_socialist is_in_coalition_with_radical_socialist = yes } }
+		add_to_variable = { LEP_coalition_slot_idx = 1 }
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 1 } }
+			set_variable = { LEP_coalition_slot^1 = 2 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 2 } }
+			set_variable = { LEP_coalition_slot^2 = 2 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 3 } }
+			set_variable = { LEP_coalition_slot^3 = 2 }
+		}
+	}
+	if = {
+		limit = { OR = { has_government = social_democrat is_in_coalition_with_social_democrat = yes } }
+		add_to_variable = { LEP_coalition_slot_idx = 1 }
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 1 } }
+			set_variable = { LEP_coalition_slot^1 = 3 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 2 } }
+			set_variable = { LEP_coalition_slot^2 = 3 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 3 } }
+			set_variable = { LEP_coalition_slot^3 = 3 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 4 } }
+			set_variable = { LEP_coalition_slot^4 = 3 }
+		}
+	}
+	if = {
+		limit = { OR = { has_government = social_liberal is_in_coalition_with_social_liberal = yes } }
+		add_to_variable = { LEP_coalition_slot_idx = 1 }
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 1 } }
+			set_variable = { LEP_coalition_slot^1 = 4 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 2 } }
+			set_variable = { LEP_coalition_slot^2 = 4 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 3 } }
+			set_variable = { LEP_coalition_slot^3 = 4 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 4 } }
+			set_variable = { LEP_coalition_slot^4 = 4 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 5 } }
+			set_variable = { LEP_coalition_slot^5 = 4 }
+		}
+	}
+	if = {
+		limit = { OR = { has_government = market_liberal is_in_coalition_with_market_liberal = yes } }
+		add_to_variable = { LEP_coalition_slot_idx = 1 }
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 1 } }
+			set_variable = { LEP_coalition_slot^1 = 5 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 2 } }
+			set_variable = { LEP_coalition_slot^2 = 5 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 3 } }
+			set_variable = { LEP_coalition_slot^3 = 5 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 4 } }
+			set_variable = { LEP_coalition_slot^4 = 5 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 5 } }
+			set_variable = { LEP_coalition_slot^5 = 5 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 6 } }
+			set_variable = { LEP_coalition_slot^6 = 5 }
+		}
+	}
+	if = {
+		limit = { OR = { has_government = social_conservative is_in_coalition_with_social_conservative = yes } }
+		add_to_variable = { LEP_coalition_slot_idx = 1 }
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 1 } }
+			set_variable = { LEP_coalition_slot^1 = 6 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 2 } }
+			set_variable = { LEP_coalition_slot^2 = 6 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 3 } }
+			set_variable = { LEP_coalition_slot^3 = 6 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 4 } }
+			set_variable = { LEP_coalition_slot^4 = 6 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 5 } }
+			set_variable = { LEP_coalition_slot^5 = 6 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 6 } }
+			set_variable = { LEP_coalition_slot^6 = 6 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 7 } }
+			set_variable = { LEP_coalition_slot^7 = 6 }
+		}
+	}
+	if = {
+		limit = { OR = { has_government = authoritarian_democrat is_in_coalition_with_authoritarian_democrat = yes } }
+		add_to_variable = { LEP_coalition_slot_idx = 1 }
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 1 } }
+			set_variable = { LEP_coalition_slot^1 = 7 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 2 } }
+			set_variable = { LEP_coalition_slot^2 = 7 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 3 } }
+			set_variable = { LEP_coalition_slot^3 = 7 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 4 } }
+			set_variable = { LEP_coalition_slot^4 = 7 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 5 } }
+			set_variable = { LEP_coalition_slot^5 = 7 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 6 } }
+			set_variable = { LEP_coalition_slot^6 = 7 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 7 } }
+			set_variable = { LEP_coalition_slot^7 = 7 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 8 } }
+			set_variable = { LEP_coalition_slot^8 = 7 }
+		}
+	}
+	if = {
+		limit = { OR = { has_government = paternal_autocrat is_in_coalition_with_paternal_autocrat = yes } }
+		add_to_variable = { LEP_coalition_slot_idx = 1 }
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 1 } }
+			set_variable = { LEP_coalition_slot^1 = 8 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 2 } }
+			set_variable = { LEP_coalition_slot^2 = 8 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 3 } }
+			set_variable = { LEP_coalition_slot^3 = 8 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 4 } }
+			set_variable = { LEP_coalition_slot^4 = 8 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 5 } }
+			set_variable = { LEP_coalition_slot^5 = 8 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 6 } }
+			set_variable = { LEP_coalition_slot^6 = 8 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 7 } }
+			set_variable = { LEP_coalition_slot^7 = 8 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 8 } }
+			set_variable = { LEP_coalition_slot^8 = 8 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 9 } }
+			set_variable = { LEP_coalition_slot^9 = 8 }
+		}
+	}
+	if = {
+		limit = { OR = { has_government = national_populist is_in_coalition_with_national_populist = yes has_country_flag = LEP_YCP_in_coalition } }
+		add_to_variable = { LEP_coalition_slot_idx = 1 }
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 1 } }
+			set_variable = { LEP_coalition_slot^1 = 9 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 2 } }
+			set_variable = { LEP_coalition_slot^2 = 9 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 3 } }
+			set_variable = { LEP_coalition_slot^3 = 9 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 4 } }
+			set_variable = { LEP_coalition_slot^4 = 9 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 5 } }
+			set_variable = { LEP_coalition_slot^5 = 9 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 6 } }
+			set_variable = { LEP_coalition_slot^6 = 9 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 7 } }
+			set_variable = { LEP_coalition_slot^7 = 9 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 8 } }
+			set_variable = { LEP_coalition_slot^8 = 9 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 9 } }
+			set_variable = { LEP_coalition_slot^9 = 9 }
+		}
+		if = {
+			limit = { check_variable = { LEP_coalition_slot_idx = 10 } }
+			set_variable = { LEP_coalition_slot^10 = 9 }
+		}
+	}
+
+	# ⑨.4.1 特殊组合 1：非 LEP_phase_late 阶段 + 自治同志会(社会自由) + 政学系(市场自由) + 江南商帮(社会保守) 同在执政联盟
+	#         → 名称改用「共和大同盟」（LEP_coalition_special = 1）
+	if = {
+		limit = {
+			NOT = { has_country_flag = LEP_phase_late }
+			OR = { has_government = social_liberal is_in_coalition_with_social_liberal = yes }
+			OR = { has_government = market_liberal is_in_coalition_with_market_liberal = yes }
+			OR = { has_government = social_conservative is_in_coalition_with_social_conservative = yes }
+		}
+		set_variable = { LEP_coalition_special = 1 }
+	}
+
+	# ⑨.5 执政联盟规模加成（按盟友席位占比折算等价档位，连续小数）
+	#     盟友席位 = LEP_coalition_seats − 执政党自身席位（LEP_coalition_own_seats）
+	#     等价档位 k = 9 × 盟友席位 ÷ (274 − 执政党席位)，封顶 9
+	#     保底：有盟友（LEP_coalition_partners > 0）时 k 至少 1；无盟友时 k=0、修正器卸载
+	#     每档：war_support_factor -3%  party_popularity_stability_factor +4%  三项法案花费 +5%
 	#     每次席位重算整体重写（非累加）；大选 end_coalition 后重算时 k=0，加成自动归零
 	set_variable = { LEP_coalition_partners = LEP_coalition_party_count }
 	subtract_from_variable = { LEP_coalition_partners = 1 }
 	if = { limit = { check_variable = { LEP_coalition_partners < 0 } } set_variable = { LEP_coalition_partners = 0 } }
-	set_variable = { LEP_coalition_ws_penalty = LEP_coalition_partners }
+	# 执政党自身席位
+	set_variable = { LEP_coalition_own_seats = 0 }
+	if = { limit = { has_government = totalist } set_variable = { LEP_coalition_own_seats = LEP_seat_n0 } }
+	if = { limit = { has_government = syndicalist } set_variable = { LEP_coalition_own_seats = LEP_seat_n1 } }
+	if = { limit = { has_government = radical_socialist } set_variable = { LEP_coalition_own_seats = LEP_seat_n2 } }
+	if = { limit = { has_government = social_democrat } set_variable = { LEP_coalition_own_seats = LEP_seat_n3 } }
+	if = { limit = { has_government = social_liberal } set_variable = { LEP_coalition_own_seats = LEP_seat_n4 } }
+	if = { limit = { has_government = market_liberal } set_variable = { LEP_coalition_own_seats = LEP_seat_n5 } }
+	if = { limit = { has_government = social_conservative } set_variable = { LEP_coalition_own_seats = LEP_seat_n6 } }
+	if = { limit = { has_government = authoritarian_democrat } set_variable = { LEP_coalition_own_seats = LEP_seat_n7 } }
+	if = { limit = { has_government = paternal_autocrat } set_variable = { LEP_coalition_own_seats = LEP_seat_n8 } }
+	if = { limit = { has_government = national_populist } set_variable = { LEP_coalition_own_seats = LEP_seat_n9 } }
+	# 盟友总席位 = 联盟总席位 − 执政党席位
+	set_variable = { LEP_coalition_ally_seats = LEP_coalition_seats }
+	subtract_from_variable = { LEP_coalition_ally_seats = LEP_coalition_own_seats }
+	if = { limit = { check_variable = { LEP_coalition_ally_seats < 0 } } set_variable = { LEP_coalition_ally_seats = 0 } }
+	# 等价档位 k = 9 × 盟友席位 ÷ (274 − 执政党席位)
+	set_variable = { LEP_coalition_tier = 0 }
+	set_variable = { LEP_coalition_tier_denom = 274 }
+	subtract_from_variable = { LEP_coalition_tier_denom = LEP_coalition_own_seats }
+	if = {
+		limit = {
+			check_variable = { LEP_coalition_tier_denom > 0 }
+			check_variable = { LEP_coalition_partners > 0 }
+		}
+		set_variable = { LEP_coalition_tier = LEP_coalition_ally_seats }
+		multiply_variable = { LEP_coalition_tier = 9 }
+		divide_variable = { LEP_coalition_tier = LEP_coalition_tier_denom }
+		# 保底 1 档、封顶 9 档
+		if = { limit = { check_variable = { LEP_coalition_tier < 1 } } set_variable = { LEP_coalition_tier = 1 } }
+		if = { limit = { check_variable = { LEP_coalition_tier > 9 } } set_variable = { LEP_coalition_tier = 9 } }
+	}
+
+	set_variable = { LEP_coalition_ws_penalty = LEP_coalition_tier }
 	multiply_variable = { LEP_coalition_ws_penalty = -0.03 }
-	set_variable = { LEP_coalition_pps_bonus = LEP_coalition_partners }
+	set_variable = { LEP_coalition_pps_bonus = LEP_coalition_tier }
 	multiply_variable = { LEP_coalition_pps_bonus = 0.04 }
-	set_variable = { LEP_coalition_law_cost = LEP_coalition_partners }
+	set_variable = { LEP_coalition_law_cost = LEP_coalition_tier }
 	multiply_variable = { LEP_coalition_law_cost = 0.05 }
 	if = {
 		limit = { has_dynamic_modifier = { modifier = LEP_coalition_size_modifier } }
@@ -543,6 +866,11 @@ LEP_do_count_seats = {
 		limit = { check_variable = { LEP_coalition_partners > 0 } }
 		add_dynamic_modifier = { modifier = LEP_coalition_size_modifier }
 	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = LEP_coalition_name_modifier } }
+		remove_dynamic_modifier = { modifier = LEP_coalition_name_modifier }
+	}
+	add_dynamic_modifier = { modifier = LEP_coalition_name_modifier }
 
 	### ── 席位条：把执政联盟席次折算成 0~28 档（每档约 10 席）供 GUI 取帧 ──
 	set_variable = { LEP_seat_bar_frame = LEP_coalition_seats }
