@@ -146,7 +146,7 @@ spriteTypes = {
 	}
 	
 
-
+    #news event
 	spriteType = {
 		name = "GFX_news_event_LEP_dem_victory"
 		texturefile = "gfx/event_news_pictures/Asia/news_event_LEP_dem_victory.png"

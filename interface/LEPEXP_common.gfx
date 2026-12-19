@@ -43,12 +43,6 @@ spriteTypes = {
 		texturefile = "gfx/texticons/LEP_shanghai_texticon.png"
 		legacy_lazy_load = no
 	}
-
-	#MIO
-	spriteType = {
-		name = "GFX_military_industrial_organization_cat_heavy_fighter"
-		texturefile = "gfx/interface/military_industrial_organization/department_icons/generic_mio_department_icon_plane_heavy_fighter.dds"
-	}
 	
 	#focus
 	spriteType = {
@@ -102,5 +96,17 @@ spriteTypes = {
 	SpriteType = {
 		name = "GFX_goal_LEPEXP_songjiaoren_focus"
 		texturefile = "gfx/interface/goals/LEPEXP_songjiaoren_focus.png"
+	}
+	SpriteType = {
+		name = "GFX_goal_LEP_new_and_young_thought_navy"
+		texturefile = "gfx/interface/goals/LEP_new_and_young_thought_navy.png"
+	}
+	SpriteType = {
+		name = "GFX_goal_LEP_beiyang_big_guns"
+		texturefile = "gfx/interface/goals/LEP_beiyang_big_guns.png"
+	}
+	SpriteType = {
+		name = "GFX_goal_LEP_naval_guns_targeting"
+		texturefile = "gfx/interface/goals/LEP_naval_guns_targeting.png"
 	}
 }

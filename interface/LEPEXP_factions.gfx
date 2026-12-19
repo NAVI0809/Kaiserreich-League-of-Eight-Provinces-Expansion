@@ -1,0 +1,13 @@
+spriteTypes = {
+
+	#WB add: 亚洲国家联盟（asian_union）专属阵营图标：200x100 双帧（左常态 / 右高亮）
+	spriteType = {
+		name = "GFX_faction_icon_asian_union"
+		texturefile = "gfx/interface/factions/faction_logos/faction_icon_asian_union.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_faction_icon_asian_union_miniature"
+		texturefile = "gfx/interface/factions/faction_logos/faction_icon_asian_union_miniature.png"
+	}
+}
