@@ -1358,7 +1358,7 @@ focus_tree = {
 	}
 	focus = {
 		id = LEP_decentralization_support
-		icon = GFX_goal_Fight_for_Freedom
+		icon = GFX_goal_LEP_decentralization_support
 		cost = 2.00
 		ai_will_do = {
 			factor = 50

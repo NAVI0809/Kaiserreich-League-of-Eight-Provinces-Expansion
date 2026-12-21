@@ -111,4 +111,8 @@ spriteTypes = {
 		name = "GFX_goal_LEPEXP_legacy_of_southeast_mutual_protection"
 		texturefile = "gfx/interface/goals/LEPEXP_legacy_of_southeast_mutual_protection.png"
 	}
+	SpriteType = {
+		name = "GFX_goal_LEP_decentralization_support"
+		texturefile = "gfx/interface/goals/LEP_decentralization_support.png"
+	}
 }
