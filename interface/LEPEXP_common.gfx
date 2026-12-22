@@ -115,4 +115,8 @@ spriteTypes = {
 		name = "GFX_goal_LEP_decentralization_support"
 		texturefile = "gfx/interface/goals/LEP_decentralization_support.png"
 	}
+	SpriteType = {
+		name = "GFX_goal_LEP_salt_administration_overhaul"
+		texturefile = "gfx/interface/goals/LEP_salt_administration_overhaul.png"
+	}
 }

@@ -8310,7 +8310,7 @@ focus_tree = {
 	}
 	focus = {
 		id = LEP_salt_administration_overhaul
-		icon = GFX_goal_SZC_salt
+		icon = GFX_goal_LEP_salt_administration_overhaul
 		cost = 3.00
 		ai_will_do = {
 			factor = 50
