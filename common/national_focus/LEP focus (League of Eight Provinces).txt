@@ -3913,6 +3913,7 @@ focus_tree = {
 					}
 				}
 				614 = {
+					
 					set_state_flag = QIE_steel_mines_developed
 					add_resource = {
 						type = steel
@@ -3950,9 +3951,6 @@ focus_tree = {
 						instant_build = yes
 					}
 				}
-				hidden_effect = {
-					
-				}
 			}
 			custom_effect_tooltip = tooltip_white_line
 			unlock_decision_tooltip = LEP_qixin_cement
@@ -3965,8 +3963,10 @@ focus_tree = {
 			unlock_decision_tooltip = LEPEXP_hainan_rub
 			unlock_decision_tooltip = LEPEXP_qilianshan_chromium
 			unlock_decision_tooltip = LEPEXP_chuanbian_chromium
+			unlock_decision_tooltip = LEPEXP_panzhihua_steel
 			custom_effect_tooltip = tooltip_white_line
 			custom_effect_tooltip = QIE_kaiping_mines_upgrade_tt
+			
 			show_ideas_tooltip = kaiping_mines_2
 			hidden_effect = {
 				if = {
@@ -4046,7 +4046,13 @@ focus_tree = {
 		}
 		relative_position_id = LEP_economics_democratization
 		completion_reward = {
-			add_one_random_infrastructure = yes
+			unlock_decision_tooltip = LEP_decision_fix_guanzhong_bahui
+			unlock_decision_tooltip = LEP_decision_fix_suiyuan_minsheng
+			unlock_decision_tooltip = LEP_decision_ningxia_yunting_drain_fix
+			unlock_decision_tooltip = LEP_decision_sik_aks_drain_fix 
+			unlock_decision_tooltip = LEP_decision_lanzhou_dam_fix
+			
+			custom_effect_tooltip = tooltip_white_line
 			add_one_random_infrastructure = yes
 			add_one_random_infrastructure = yes
 			add_days_mission_timeout = {
@@ -4866,11 +4872,17 @@ focus_tree = {
 		}
 		relative_position_id = LEP_long_trains_and_steel_horses
 		completion_reward = {
+			unlock_decision_tooltip = LEP_decision_huaiyang_dam
+			unlock_decision_tooltip = LEP_decision_north_east_dam
+            unlock_decision_tooltip = LEP_decision_chongqing_dam
+			unlock_decision_tooltip = LEP_decision_xikang_dam_fix
+			unlock_decision_tooltip = LEP_decision_wengjiang_dam_fix
+			custom_effect_tooltip = tooltip_white_line
+			add_manpower = -4000
 			add_days_mission_timeout = {
 				mission = LEP_economic_recovery_ongoing
 				days = -50
-			}
-			add_manpower = -4000
+			}			
 			custom_effect_tooltip = tooltip_white_line
 			CHN_add_civilian_industry_effect = yes
 			set_temp_variable = { LEP_cons_var_change = 1 }
@@ -7321,7 +7333,7 @@ focus_tree = {
 	}
 	focus = {
 		id = LEP_small_scale_waterworks
-		icon = GFX_focus_PRC_construct_the_banqiao_dam
+		icon = GFX_goal_LEP_minor_waterworks
 		cost = 3.00
 		ai_will_do = {
 			factor = 50
@@ -7362,7 +7374,7 @@ focus_tree = {
 	}
 	focus = {
 		id = LEP_salt_administration_reform
-		icon = GFX_goal_SZC_salt
+		icon = GFX_goal_LEP_salt_administration_overhaul
 		cost = 3.00
 		ai_will_do = {
 			factor = 50
@@ -7444,7 +7456,7 @@ focus_tree = {
 	}
 	focus = {
 		id = LEP_expand_nantong_port
-		icon = GFX_goal_generic_shipyard
+		icon = GFX_goal_LEP_nantong_port_expansion
 		cost = 3.00
 		ai_will_do = {
 			factor = 50
@@ -7905,9 +7917,19 @@ focus_tree = {
 		x = 0
 		y = 2
 		completion_reward = {
+			unlock_decision_category_tooltip = LEP_national_reconstruction_bureau
+			add_dynamic_modifier = { modifier = LEP_national_reconstruction_bureau_modifier }
+			set_temp_variable = { LEP_cons_var_change = 10 }
+		    LEP_cons_var = yes	
+			custom_effect_tooltip = tooltip_white_line		
 			add_ideas = LEP_Expand_the_merchant_leet
-			
+			custom_effect_tooltip = tooltip_white_line
 			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+			custom_effect_tooltip = tooltip_white_line					
+			hidden_effect = {
+			    country_event = { id = league_mid.38 days = 0 }
+			}
 		}
 
 	}
@@ -7968,6 +7990,27 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_political_power = 30
+			#厦门
+			802 = {
+				add_dynamic_modifier = {
+				    modifier = KMT_state_capitalism_plan
+					scope = THIS
+				}
+			}
+			#温州
+			803 = {
+				add_dynamic_modifier = {
+				    modifier = KMT_state_capitalism_plan
+					scope = THIS
+				}
+			}
+			#南通
+			1075 = {
+				add_dynamic_modifier = {
+				    modifier = KMT_state_capitalism_plan
+					scope = THIS
+				}
+			}
 		}
 	}
 	focus = {
@@ -8100,7 +8143,7 @@ focus_tree = {
 	}
 	focus = {
 		id = LEP_nantong_port_expansion
-		icon = GFX_goal_generic_naval_industry
+		icon = GFX_goal_LEP_nantong_port_expansion
 		x = 0
 		y = 2
 		relative_position_id = LEP_expand_foreign_trade
@@ -8146,7 +8189,7 @@ focus_tree = {
 	}
 	focus = {
 		id = LEP_minor_waterworks
-		icon = GFX_focus_PRC_construct_the_banqiao_dam
+		icon = GFX_goal_LEP_minor_waterworks
 		cost = 3.00
 		ai_will_do = {
 			factor = 50
@@ -8232,7 +8275,7 @@ focus_tree = {
 	}
 	focus = {
 		id = LEP_silk_tea_and_tung_oil_export
-		icon = GFX_focus_RAJ_tea_exports
+		icon = GFX_goal_LEP_silk_tea_and_tung_oil_export
 		x = 1
 		y = 1
 		relative_position_id = LEP_west_lake_international_expo
@@ -9003,6 +9046,19 @@ focus_tree = {
 
 		completion_reward = {
 		    log = "[GetLogRoot]: Focus Completed KMT_secure_the_northern_frontier"
+		    #WB add: 对外东北与唐努乌梁海添加领土宣称
+		    add_state_claim = 408 #Vladivostok
+		    add_state_claim = 409 #Khabarovsk
+		    add_state_claim = 577 #North Sakhalin
+		    add_state_claim = 537 #South Sakhalin
+		    add_state_claim = 516 #Taymyr
+		    add_state_claim = 560 #Nikolayevsk
+		    add_state_claim = 657 #Blagoveshchensk
+		    add_state_claim = 329 #Tuva
+			add_state_claim = 1042
+			add_state_claim = 589
+			add_state_claim = 586
+			custom_effect_tooltip = tooltip_white_line
 		    activate_targeted_decision = { target = var:408.owner decision = LEP_liberation_war_decision } #Vladivostok
 		    if = {
 			    limit = {
@@ -9228,6 +9284,8 @@ focus_tree = {
 		y = 1
 		completion_reward = {
 		    log = "[GetLogRoot]: Focus Completed KMT_liberate_southeast_asia"
+			add_state_claim = 1111
+			custom_effect_tooltip = tooltip_white_line
 		    activate_targeted_decision = { target = GEA decision = LEP_liberation_war_decision }
 		    activate_targeted_decision = { target = VIN decision = LEP_liberation_war_decision }
 		    activate_targeted_decision = { target = VIN decision = LEP_liberation_war_decision }

@@ -30,6 +30,9 @@ foreign_politics = {
 				if = {
 					limit = { tag = LEP }
 					create_faction_from_template = { template = faction_template_china_generic name = faction_QIE_league_of_free_asian_states icon = GFX_faction_icon_asian_union }
+					#WB add: LEP 的阿富汗/越南使用专属邀请决议
+					activate_targeted_decision = { target = AFG decision = LEP_invite_afghanistan_to_faction }
+					activate_targeted_decision = { target = VIN decision = LEP_invite_vietnam_to_faction }
 				}
 				else = {
 					create_faction_from_template = { template = faction_template_china_generic name = faction_QIE_league_of_free_asian_states }
@@ -68,7 +71,11 @@ foreign_politics = {
 			#Continental SEA (West to East)
 			activate_targeted_decision = { target = BRM decision = china_invite_countries_to_faction }
 			activate_targeted_decision = { target = SIA decision = china_invite_countries_to_faction }
-			activate_targeted_decision = { target = VIN decision = china_invite_countries_to_faction }
+			#WB fix: LEP 的越南邀请改由专属决议处理，其余 tag 保持 KR 原版
+			if = {
+				limit = { NOT = { tag = LEP } }
+				activate_targeted_decision = { target = VIN decision = china_invite_countries_to_faction }
+			}
 			activate_targeted_decision = { target = LAO decision = china_invite_countries_to_faction }
 			activate_targeted_decision = { target = CAM decision = china_invite_countries_to_faction }
 

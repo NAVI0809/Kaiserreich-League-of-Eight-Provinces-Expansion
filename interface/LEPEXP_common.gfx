@@ -77,11 +77,7 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_goal_LEPEXP_CN_JAP_chinese_stander_focus"
-		texturefile = "gfx/interface/goals/LEPEXP_cn_jap_chinese_stander_focus.png"
-	}
-	spriteType = {
-		name = "GFX_goal_LEPEXP_JAPS_must_pay_focus"
-		texturefile = "gfx/interface/goals/LEPEXP_JAPS_must_pay_focus.png"
+		texturefile = "gfx/interface/goals/LEPEXP_CN_JAP_chinese_stander_focus.png"
 	}
 	spriteType = {
 		name = "GFX_goal_LEPEXP_LEP_KOR_Joint_JAP_focus"
@@ -118,5 +114,30 @@ spriteTypes = {
 	SpriteType = {
 		name = "GFX_goal_LEP_salt_administration_overhaul"
 		texturefile = "gfx/interface/goals/LEP_salt_administration_overhaul.png"
+	}
+	SpriteType = {
+		name = "GFX_goal_LEP_minor_waterworks"
+		texturefile = "gfx/interface/goals/LEP_minor_waterworks.png"
+	}
+	SpriteType = {
+		name = "GFX_goal_LEP_nantong_port_expansion"
+		texturefile = "gfx/interface/goals/LEP_nantong_port_expansion.png"
+	}
+	SpriteType = {
+		name = "GFX_goal_LEP_silk_tea_and_tung_oil_export"
+		texturefile = "gfx/interface/goals/LEP_silk_tea_and_tung_oil_export.png"
+	}
+	#WB fix: 三个海军国策图标（原先缺 GFX 定义，导致显示默认图标）
+	SpriteType = {
+		name = "GFX_goal_LEP_naval_guns_targeting"
+		texturefile = "gfx/interface/goals/LEP_naval_guns_targeting.png"
+	}
+	SpriteType = {
+		name = "GFX_goal_LEP_beiyang_big_guns"
+		texturefile = "gfx/interface/goals/LEP_beiyang_big_guns.png"
+	}
+	SpriteType = {
+		name = "GFX_goal_LEP_new_and_young_thought_navy"
+		texturefile = "gfx/interface/goals/LEP_new_and_young_thought_navy.png"
 	}
 }

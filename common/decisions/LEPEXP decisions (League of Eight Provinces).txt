@@ -1317,10 +1317,11 @@ LEP_foreign_policy_decisions = {
 			log = "[GetLogRoot]: Decision complete LEP_found_our_faction"
 			#WB fix: 亚洲国家联盟使用 submod 专属阵营图标（gfx/interface/factions/faction_logos/faction_icon_asian_union.png，sprite 见 interface/LEPEXP_factions.gfx）
 			create_faction_from_template = { template = faction_template_generic name = asian_union icon = GFX_faction_icon_asian_union }
+			#WB add: 阿富汗与越南改用专属邀请决议（阿富汗须为民主共和国、越南须由国民党/VNQDD 执政）
+			activate_targeted_decision = { target = AFG decision = LEP_invite_afghanistan_to_faction }
+			activate_targeted_decision = { target = VIN decision = LEP_invite_vietnam_to_faction }
 			activate_targeted_decision = { target = KOR decision = china_invite_countries_to_faction }
 			activate_targeted_decision = { target = BRM decision = china_invite_countries_to_faction }
-			activate_targeted_decision = { target = VIN decision = china_invite_countries_to_faction }
-			activate_targeted_decision = { target = VIN decision = china_invite_countries_to_faction }
 			activate_targeted_decision = { target = LAO decision = china_invite_countries_to_faction }
 			activate_targeted_decision = { target = CAM decision = china_invite_countries_to_faction }
 			activate_targeted_decision = { target = SIA decision = china_invite_countries_to_faction }
@@ -1332,7 +1333,6 @@ LEP_foreign_policy_decisions = {
 			activate_targeted_decision = { target = BHU decision = china_invite_countries_to_faction }
 			activate_targeted_decision = { target = PRF decision = china_invite_countries_to_faction }
 			activate_targeted_decision = { target = CEY decision = china_invite_countries_to_faction }
-			activate_targeted_decision = { target = AFG decision = china_invite_countries_to_faction }
 			activate_targeted_decision = { target = PER decision = china_invite_countries_to_faction }
 			activate_targeted_decision = { target = KAZ decision = china_invite_countries_to_faction }
 			activate_targeted_decision = { target = BUK decision = china_invite_countries_to_faction }
@@ -1346,6 +1346,89 @@ LEP_foreign_policy_decisions = {
 	}
 
 	
+
+	#WB add: 邀请民主共和国体制的阿富汗加入阵营
+	LEP_invite_afghanistan_to_faction = {
+		icon = generic_agreement
+		allowed = { always = no } # 由建立阵营决议激活（LEP_found_our_faction / CHN_found_our_faction_decision）
+
+		available = {
+			AND = {
+				at_peace_or_same_enemies_as_FROM = yes
+				FROM = { at_peace_or_same_enemies_as_ROOT = yes }
+			}
+		}
+
+		target_non_existing = yes
+		visible = {
+			is_faction_leader = yes
+			FROM = {
+				exists = yes
+				is_subject = no
+				has_capitulated = no
+				is_in_faction = no
+				has_country_flag = AFG_republic_declared_flag
+				has_democratic_government = yes
+			}
+		}
+		cost = 10
+		days_remove = 7
+		fire_only_once = yes
+		ai_will_do = { base = 10000 }
+
+		complete_effect = {
+			log = "[GetLogRoot][GetLogFrom]: Decision complete LEP_invite_afghanistan_to_faction"
+		}
+
+		remove_effect = {
+			log = "[GetLogRoot][GetLogFrom]: Decision remove LEP_invite_afghanistan_to_faction"
+			#WB fix: 走正常邀请询问流程（china_events.425），由对方按游戏内情况（关系、规则等）决定是否接受
+			custom_effect_tooltip = china_invite_countries_to_faction_tt
+			FROM = { country_event = { id = china_events.425 days = 1 random_days = 3 } }
+		}
+		fixed_random_seed = no
+	}
+
+	#WB add: 邀请国民党（VNQDD）统治的越南加入阵营
+	LEP_invite_vietnam_to_faction = {
+		icon = generic_agreement
+		allowed = { always = no } # 由建立阵营决议激活（LEP_found_our_faction / CHN_found_our_faction_decision）
+
+		available = {
+			AND = {
+				at_peace_or_same_enemies_as_FROM = yes
+				FROM = { at_peace_or_same_enemies_as_ROOT = yes }
+			}
+		}
+
+		target_non_existing = yes
+		visible = {
+			is_faction_leader = yes
+			FROM = {
+				exists = yes
+				is_subject = no
+				has_capitulated = no
+				is_in_faction = no
+				VIN_has_VNQDD_government_trigger = yes
+			}
+		}
+		cost = 10
+		days_remove = 7
+		fire_only_once = yes
+		ai_will_do = { base = 10000 }
+
+		complete_effect = {
+			log = "[GetLogRoot][GetLogFrom]: Decision complete LEP_invite_vietnam_to_faction"
+		}
+
+		remove_effect = {
+			log = "[GetLogRoot][GetLogFrom]: Decision remove LEP_invite_vietnam_to_faction"
+			#WB fix: 走正常邀请询问流程（china_events.425），由对方按游戏内情况（关系、规则等）决定是否接受
+			custom_effect_tooltip = china_invite_countries_to_faction_tt
+			FROM = { country_event = { id = china_events.425 days = 1 random_days = 3 } }
+		}
+		fixed_random_seed = no
+	}
 
 }
 
@@ -5180,10 +5263,16 @@ LEP_national_reconstruction_bureau = {
 		available = {
 			num_of_civilian_factories_available_for_projects > 1
 			has_completed_focus = LEP_small_scale_waterworks
+			owns_state = 802
 		}
 		visible = {
 			has_completed_focus = LEP_small_scale_waterworks
 			has_country_flag = LEP_showcase_industrial_construction_on
+			owns_state = 802
+		}
+
+		highlight_states = {
+			highlight_state_targets = { state = 802 }
 		}
 		
         cost = 50
@@ -5197,7 +5286,7 @@ LEP_national_reconstruction_bureau = {
 			civilian_factory_use = 1
 		}
 
-		complete_effect = {
+		remove_effect = {
 			802 = { increase_state_category_by_two_levels = yes }
 			802 = {
 			    if = {
@@ -5207,12 +5296,20 @@ LEP_national_reconstruction_bureau = {
 			    else = {
 				    add_extra_state_shared_building_slots = 1
 				    custom_effect_tooltip = tooltip_white_line
-				    add_building_construction = {
-					    type = dam
-					    level = 1
-					    province = 7071
-					    instant_build = yes
-				    }
+				    custom_override_tooltip = {
+						add_building_construction = {
+							type = dam
+							level = 1
+							province = 7071
+							instant_build = yes
+						}
+						tooltip = {
+							localization_key = tooltip_add_building_on_victory_point
+							BUILDING = dam
+							NUMBER = 1
+							VP = 7071
+						}
+					}
 			    }
 			    prioritize_state = yes
 		    }
@@ -5236,10 +5333,12 @@ LEP_national_reconstruction_bureau = {
 		available = {
 			num_of_civilian_factories_available_for_projects > 1
 			has_completed_focus = LEP_small_scale_waterworks
+			owns_state = 613
 		}
 		visible = {
 			has_completed_focus = LEP_small_scale_waterworks
 			has_country_flag = LEP_showcase_industrial_construction_on
+			owns_state = 613
 		}
 
 		highlight_states = {
@@ -5257,7 +5356,7 @@ LEP_national_reconstruction_bureau = {
 			civilian_factory_use = 1
 		}
 
-		complete_effect = {
+		remove_effect = {
 			613 = { increase_state_category_by_two_levels = yes }
 			613 = {
 			    if = {
@@ -5267,12 +5366,20 @@ LEP_national_reconstruction_bureau = {
 			    else = {
 				    add_extra_state_shared_building_slots = 1
 				    custom_effect_tooltip = tooltip_white_line
-				    add_building_construction = {
-					    type = dam
-					    level = 1
-					    province = 7120
-					    instant_build = yes
-				    }
+					custom_override_tooltip = {
+						add_building_construction = {
+							type = dam
+							level = 1
+							province = 10076
+							instant_build = yes
+						}
+						tooltip = {
+							localization_key = tooltip_add_building_on_victory_point
+							BUILDING = dam
+							NUMBER = 1
+							VP = 10076
+						}
+					}
 			    }
 			    prioritize_state = yes
 		    }
@@ -5319,7 +5426,7 @@ LEP_national_reconstruction_bureau = {
 			civilian_factory_use = 1
 		}
 
-		complete_effect = {
+		remove_effect = {
 			country_event = {
 				id = league_industry.7
 				days = 12
@@ -5333,12 +5440,20 @@ LEP_national_reconstruction_bureau = {
 			    else = {
 				    add_extra_state_shared_building_slots = 1
 				    custom_effect_tooltip = tooltip_white_line
-				    add_building_construction = {
-					    type = dam
-					    level = 1
-					    province = 9974
-					    instant_build = yes
-				    }
+				    custom_override_tooltip = {
+						add_building_construction = {
+							type = dam
+							level = 1
+							province = 9974
+							instant_build = yes
+						}
+						tooltip = {
+							localization_key = tooltip_add_building_on_victory_point
+							BUILDING = dam
+							NUMBER = 1
+							VP = 9974
+						}
+					}
 			    }
 			    prioritize_state = yes
 		    }
@@ -5350,6 +5465,833 @@ LEP_national_reconstruction_bureau = {
 			    }
 			    custom_effect_tooltip = tooltip_white_line
 		    }
+		}
+	}
+
+	LEP_decision_huaiyang_dam = {
+		icon = GFX_decision_hol_drain_water_lines
+        allowed = {
+            tag = LEP
+        }
+		available = {
+			num_of_civilian_factories_available_for_projects > 2
+			has_completed_focus = LEP_public_works_projects
+			owns_state = 598 #yanzhou huaian
+		}
+		visible = {
+			has_completed_focus = LEP_public_works_projects
+			has_country_flag = LEP_showcase_industrial_construction_on
+			owns_state = 598 #yanzhou huaian
+		}
+
+		highlight_states = {
+			highlight_state_targets = { state = 598}
+		}
+		
+        cost = 50
+		ai_will_do = {
+			base = 100
+		}
+        days_remove = 60
+		fire_only_once = yes
+
+		modifier = {
+			civilian_factory_use = 2
+		}
+
+		remove_effect = {			
+			598 = {
+			    if = {
+				    limit = { dam > 0 }
+				    increase_state_category_by_one_level = yes
+			    }
+			    else = {
+					add_extra_state_shared_building_slots = 1
+					custom_effect_tooltip = tooltip_white_line
+					increase_state_category_by_one_level = yes				    
+				    custom_effect_tooltip = tooltip_white_line
+					custom_override_tooltip = {
+						add_building_construction = {
+							type = dam
+							level = 1
+							province = 4091
+							instant_build = yes
+						}
+						tooltip = {
+							localization_key = tooltip_add_building_on_victory_point
+							BUILDING = dam
+							NUMBER = 1
+							VP = 4091
+						}
+					}
+			    }
+			    prioritize_state = yes
+		    }
+			if = {
+			    limit = { 598 = { dam < 1 } } #separate due to tooltip indentation
+			    custom_effect_tooltip = {
+				    localization_key = building_state_modifier|dam
+				    INDENT = "    "
+			    }
+			    custom_effect_tooltip = tooltip_white_line
+		    }
+		}
+	}
+
+	LEP_decision_north_east_dam = {
+		icon = GFX_decision_electrify
+        allowed = {
+            tag = LEP
+        }
+		available = {
+			num_of_civilian_factories_available_for_projects > 3
+			has_completed_focus = LEP_public_works_projects
+			has_full_control_of_state = 328
+			has_full_control_of_state = 886
+			has_full_control_of_state = 885
+			FNG = {
+				NOT = {
+					has_completed_focus = FNG_Yalu_and_Songhua_Hydroelectricity
+				}
+			}
+			hidden_effect = {
+				NOT = {
+				    328 = { dam > 0 }
+				    886 = { dam > 0 }
+				    885 = { dam > 0 }
+			    }
+			}			
+		}
+		visible = {
+			has_completed_focus = LEP_public_works_projects
+			has_country_flag = LEP_showcase_industrial_construction_on
+			has_full_control_of_state = 328
+			has_full_control_of_state = 886
+			has_full_control_of_state = 885
+			hidden_effect = {
+				NOT = {
+				    328 = { dam > 0 }
+				    886 = { dam > 0 }
+				    885 = { dam > 0 }
+			    }
+			}
+		}
+
+		highlight_states = {
+			highlight_state_targets = { 
+				state = 328
+				state = 886 
+				state = 885 
+			}
+		}
+		
+        cost = 100
+		ai_will_do = {
+			base = 100
+		}
+        days_remove = 60
+		fire_only_once = yes
+
+		modifier = {
+			civilian_factory_use = 4
+		}	
+
+		remove_effect = {			
+			FNG_yalu_and_songhua_hydroelectricity_effect = yes
+		}
+	}
+
+	LEP_decision_fix_guanzhong_bahui = {
+		icon = GFX_decision_hol_drain_water_lines
+        allowed = {
+            tag = LEP
+        }
+		available = {
+			num_of_civilian_factories_available_for_projects > 1
+			has_completed_focus = LEP_restore_infrastructure
+			owns_state = 799 #xi'an	
+			owns_state = 607 #luoyang
+		}
+		visible = {
+			has_completed_focus = LEP_restore_infrastructure
+			has_country_flag = LEP_showcase_industrial_construction_on
+			owns_state = 799 #xi'an	
+			owns_state = 607 #luoyang
+		}
+
+		highlight_states = {
+			highlight_state_targets = { 
+				state = 799 #xi'an	
+				state = 607 #luoyang
+			}
+		}
+		
+        cost = 50
+		ai_will_do = {
+			base = 100
+		}
+        days_remove = 60
+		fire_only_once = yes
+
+		modifier = {
+			civilian_factory_use = 2
+		}	
+
+		remove_effect = {			
+			799 = {
+			    if = {
+				    limit = { dam > 0 }
+				    increase_state_category_by_one_level = yes
+			    }
+			    else = {
+					add_extra_state_shared_building_slots = 1
+					custom_effect_tooltip = tooltip_white_line
+					increase_state_category_by_one_level = yes				    
+				    custom_effect_tooltip = tooltip_white_line
+					custom_override_tooltip = {
+						add_building_construction = {
+							type = dam
+							level = 1
+							province = 7301
+							instant_build = yes
+						}
+						tooltip = {
+							localization_key = tooltip_add_building_on_victory_point
+							BUILDING = dam
+							NUMBER = 1
+							VP = 7301
+						}
+					}
+			    }
+			    prioritize_state = yes
+		    }
+			if = {
+			    limit = { 799 = { dam < 1 } } #separate due to tooltip indentation
+			    custom_effect_tooltip = {
+				    localization_key = building_state_modifier|dam
+				    INDENT = "    "
+			    }
+			    custom_effect_tooltip = tooltip_white_line
+		    }
+			custom_effect_tooltip = tooltip_dash_line
+            custom_effect_tooltip = tooltip_white_line
+			607 = {
+				increase_state_category_by_one_level = yes
+		    }
+		}
+	}
+
+	LEP_decision_fix_suiyuan_minsheng = {
+		icon = GFX_decision_hol_drain_water_lines
+        allowed = {
+            tag = LEP
+        }
+		available = {
+			num_of_civilian_factories_available_for_projects > 1
+			has_completed_focus = LEP_restore_infrastructure
+			owns_state = 621 #suiyuan
+		}
+		visible = {
+			has_completed_focus = LEP_restore_infrastructure
+			has_country_flag = LEP_showcase_industrial_construction_on
+			owns_state = 621 #suiyuan
+		}
+
+		highlight_states = {
+			highlight_state_targets = { 
+				state = 621 #suiyuan
+			}
+		}
+		
+        cost = 50
+		ai_will_do = {
+			base = 100
+		}
+        days_remove = 60
+		fire_only_once = yes
+
+		modifier = {
+			civilian_factory_use = 2
+		}	
+
+		remove_effect = {			
+			621 = {
+			    if = {
+				    limit = { dam > 0 }
+				    increase_state_category_by_one_level = yes
+			    }
+			    else = {
+					add_extra_state_shared_building_slots = 1
+					custom_effect_tooltip = tooltip_white_line
+					increase_state_category_by_one_level = yes				    
+				    custom_effect_tooltip = tooltip_white_line
+					custom_override_tooltip = {
+						add_building_construction = {
+							type = dam
+							level = 1
+							province = 10424
+							instant_build = yes
+						}
+						tooltip = {
+							localization_key = tooltip_add_building_on_victory_point
+							BUILDING = dam
+							NUMBER = 1
+							VP = 10424
+						}
+					}
+			    }
+			    prioritize_state = yes
+		    }
+			if = {
+			    limit = { 621 = { dam < 1 } } #separate due to tooltip indentation
+			    custom_effect_tooltip = {
+				    localization_key = building_state_modifier|dam
+				    INDENT = "    "
+			    }
+			    custom_effect_tooltip = tooltip_white_line
+		    }
+		}
+	}
+
+	LEP_decision_chongqing_dam = {
+		icon = GFX_decision_electrify
+        allowed = {
+            tag = LEP
+        }
+		available = {
+			num_of_civilian_factories_available_for_projects > 1
+			has_completed_focus = LEP_public_works_projects
+			owns_state = 650 #chongqing
+		}
+		visible = {
+			has_completed_focus = LEP_public_works_projects
+			has_country_flag = LEP_showcase_industrial_construction_on
+			owns_state = 650 #chongqing
+		}
+
+		highlight_states = {
+			highlight_state_targets = { 
+				state = 650 #chongqing
+			}
+		}
+		
+        cost = 50
+		ai_will_do = {
+			base = 100
+		}
+        days_remove = 60
+		fire_only_once = yes
+
+		modifier = {
+			civilian_factory_use = 2
+		}	
+
+		remove_effect = {			
+			650 = {
+			    if = {
+				    limit = { dam > 0 }
+				    increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+			    }
+			    else = {
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_extra_state_shared_building_slots = 1
+					custom_effect_tooltip = tooltip_white_line
+					increase_state_category_by_one_level = yes				    
+				    custom_effect_tooltip = tooltip_white_line
+				    custom_override_tooltip = {
+						add_building_construction = {
+							type = dam
+							level = 1
+							province = 6999
+							instant_build = yes
+						}
+						tooltip = {
+							localization_key = tooltip_add_building_on_victory_point
+							BUILDING = dam
+							NUMBER = 1
+							VP = 6999
+						}
+					}
+			    }
+			    prioritize_state = yes
+		    }
+			if = {
+			    limit = { 650 = { dam < 1 } } #separate due to tooltip indentation
+			    custom_effect_tooltip = {
+				    localization_key = building_state_modifier|dam
+				    INDENT = "    "
+			    }
+			    custom_effect_tooltip = tooltip_white_line
+		    }
+		}
+	}
+
+	LEP_decision_zhejiang_drain_fix = {
+		icon = GFX_decision_hol_drain_water_lines
+        allowed = {
+            tag = LEP
+        }
+		available = {
+			num_of_civilian_factories_available_for_projects > 3
+			has_completed_focus = LEP_restore_infrastructure
+			owns_state = 596 #hanzhou
+			owns_state = 1067 #jinghua
+			owns_state = 803 #温州
+		}
+		visible = {
+			has_completed_focus = LEP_restore_infrastructure
+			has_country_flag = LEP_showcase_industrial_construction_on
+			owns_state = 596 #hanzhou
+			owns_state = 1067 #jinghua
+			owns_state = 1069 #lishui
+			owns_state = 803 #温州
+		}
+
+		highlight_states = {
+			highlight_state_targets = { 
+				state = 596 #hanzhou
+				state = 1067 #jinghua
+				state = 1069 #lishui
+				state = 803 #温州
+			}
+		}
+		
+        cost = 150
+		ai_will_do = {
+			base = 100
+		}
+        days_remove = 60
+		fire_only_once = yes
+
+		modifier = {
+			civilian_factory_use = 4
+		}	
+
+		remove_effect = {			
+			1069 = {
+			    if = {
+				    limit = { dam > 0 }
+				    increase_state_category_by_one_level = yes
+			    }
+			    else = {
+					add_extra_state_shared_building_slots = 1
+					custom_effect_tooltip = tooltip_white_line
+					increase_state_category_by_one_level = yes				    
+				    custom_effect_tooltip = tooltip_white_line
+					custom_override_tooltip = {
+						add_building_construction = {
+							type = dam
+							level = 1
+							province = 11947
+							instant_build = yes
+						}
+						tooltip = {
+							localization_key = tooltip_add_building_on_victory_point
+							BUILDING = dam
+							NUMBER = 1
+							VP = 11947
+						}
+					}
+			    }
+			    prioritize_state = yes
+		    }
+			if = {
+			    limit = { 799 = { dam < 1 } } #separate due to tooltip indentation
+			    custom_effect_tooltip = {
+				    localization_key = building_state_modifier|dam
+				    INDENT = "    "
+			    }
+			    custom_effect_tooltip = tooltip_white_line
+		    }
+			custom_effect_tooltip = tooltip_dash_line
+            custom_effect_tooltip = tooltip_white_line
+			596 = {
+				increase_state_category_by_one_level = yes
+		    }
+			1067 = {
+				increase_state_category_by_one_level = yes
+		    }
+			803 = {
+				increase_state_category_by_one_level = yes
+		    }
+		}
+	}
+
+	LEP_decision_ningxia_yunting_drain_fix = {
+		icon = GFX_decision_hol_drain_water_lines
+        allowed = {
+            tag = LEP
+        }
+		available = {
+			num_of_civilian_factories_available_for_projects > 1
+			has_completed_focus = LEP_restore_infrastructure
+			owns_state = 1120 #ningxia
+		}
+		visible = {
+			has_completed_focus = LEP_restore_infrastructure
+			has_country_flag = LEP_showcase_industrial_construction_on
+			owns_state = 1120 #ningxia
+		}
+
+		highlight_states = {
+			highlight_state_targets = { 
+				state = 1120 #ningxia
+			}
+		}
+		
+        cost = 50
+		ai_will_do = {
+			base = 100
+		}
+        days_remove = 60
+		fire_only_once = yes
+
+		modifier = {
+			civilian_factory_use = 2
+		}	
+
+		remove_effect = {			
+			1120 = {
+			    if = {
+				    limit = { dam > 0 }
+				    increase_state_category_by_one_level = yes
+			    }
+			    else = {
+					add_extra_state_shared_building_slots = 1
+					custom_effect_tooltip = tooltip_white_line
+					increase_state_category_by_one_level = yes				    
+				    custom_effect_tooltip = tooltip_white_line
+					custom_override_tooltip = {
+						add_building_construction = {
+							type = dam
+							level = 1
+							province = 10724
+							instant_build = yes
+						}
+						tooltip = {
+							localization_key = tooltip_add_building_on_victory_point
+							BUILDING = dam
+							NUMBER = 1
+							VP = 10724
+						}
+					}
+			    }
+			    prioritize_state = yes
+		    }
+			if = {
+			    limit = { 1120 = { dam < 1 } } #separate due to tooltip indentation
+			    custom_effect_tooltip = {
+				    localization_key = building_state_modifier|dam
+				    INDENT = "    "
+			    }
+			    custom_effect_tooltip = tooltip_white_line
+		    }
+		}
+	}
+
+	LEP_decision_sik_aks_drain_fix = {
+		icon = GFX_decision_hol_drain_water_lines
+        allowed = {
+            tag = LEP
+        }
+		available = {
+			num_of_civilian_factories_available_for_projects > 1
+			has_completed_focus = LEP_restore_infrastructure
+			owns_state = 617 #dihua
+			owns_state = 619 #kashi
+		}
+		visible = {
+			has_completed_focus = LEP_restore_infrastructure
+			has_country_flag = LEP_showcase_industrial_construction_on
+			owns_state = 617 #dihua
+			owns_state = 619 #kashi
+		}
+
+		highlight_states = {
+			highlight_state_targets = { 
+				state = 617 #dihua
+				state = 619 #kashi
+			}
+		}
+		
+        cost = 50
+		ai_will_do = {
+			base = 100
+		}
+        days_remove = 60
+		fire_only_once = yes
+
+		modifier = {
+			civilian_factory_use = 2
+		}	
+
+		remove_effect = {			
+			617 = {
+			    if = {
+				    limit = { dam > 0 }
+				    increase_state_category_by_one_level = yes
+			    }
+			    else = {
+					add_extra_state_shared_building_slots = 1
+					custom_effect_tooltip = tooltip_white_line
+					increase_state_category_by_one_level = yes				    
+				    custom_effect_tooltip = tooltip_white_line
+				    custom_override_tooltip = {
+						add_building_construction = {
+							type = dam
+							level = 1
+							province = 4682
+							instant_build = yes
+						}
+						tooltip = {
+							localization_key = tooltip_add_building_on_victory_point
+							BUILDING = dam
+							NUMBER = 1
+							VP = 4682
+						}
+					}
+			    }
+			    prioritize_state = yes
+		    }
+			if = {
+			    limit = { 617 = { dam < 1 } } #separate due to tooltip indentation
+			    custom_effect_tooltip = {
+				    localization_key = building_state_modifier|dam
+				    INDENT = "    "
+			    }
+			    custom_effect_tooltip = tooltip_white_line
+		    }
+			custom_effect_tooltip = tooltip_white_line
+			619 = {
+				increase_state_category_by_one_level = yes
+		    }
+		}
+	}
+
+	LEP_decision_lanzhou_dam_fix = {
+		icon = GFX_decision_electrify
+        allowed = {
+            tag = LEP
+        }
+		available = {
+			num_of_civilian_factories_available_for_projects > 1
+			has_completed_focus = LEP_restore_infrastructure
+			owns_state = 283 #lanzhou
+		}
+		visible = {
+			has_completed_focus = LEP_restore_infrastructure
+			has_country_flag = LEP_showcase_industrial_construction_on
+			owns_state = 283 #lanzhou
+		}
+
+		highlight_states = {
+			highlight_state_targets = { 
+				state = 283 #lanzhou
+			}
+		}
+		
+        cost = 50
+		ai_will_do = {
+			base = 100
+		}
+        days_remove = 60
+		fire_only_once = yes
+
+		modifier = {
+			civilian_factory_use = 2
+		}	
+
+		remove_effect = {			
+			283 = {
+			    if = {
+				    limit = { dam > 0 }
+				    increase_state_category_by_one_level = yes
+			    }
+			    else = {
+					add_extra_state_shared_building_slots = 1
+					custom_effect_tooltip = tooltip_white_line
+					increase_state_category_by_one_level = yes				    
+				    custom_effect_tooltip = tooltip_white_line
+				    custom_override_tooltip = {
+						add_building_construction = {
+							type = dam
+							level = 1
+							province = 1630
+							instant_build = yes
+						}
+						tooltip = {
+							localization_key = tooltip_add_building_on_victory_point
+							BUILDING = dam
+							NUMBER = 1
+							VP = 1630
+						}
+					}
+			    }
+			    prioritize_state = yes
+		    }
+			if = {
+			    limit = { 283 = { dam < 1 } } #separate due to tooltip indentation
+			    custom_effect_tooltip = {
+				    localization_key = building_state_modifier|dam
+				    INDENT = "    "
+			    }
+			    custom_effect_tooltip = tooltip_white_line
+		    }
+		}
+	}
+
+	LEP_decision_xikang_dam_fix = {
+		icon = GFX_decision_electrify
+        allowed = {
+            tag = LEP
+        }
+		available = {
+			num_of_civilian_factories_available_for_projects > 1
+			has_completed_focus = LEP_public_works_projects
+			owns_state = 601
+			601 = { dam < 1 } 
+		}
+		visible = {
+			has_completed_focus = LEP_public_works_projects
+			has_country_flag = LEP_showcase_industrial_construction_on
+			owns_state = 601
+			601 = { dam < 1 } 
+		}
+
+		highlight_states = {
+			highlight_state_targets = { 
+				state = 601
+			}
+		}
+		
+        cost = 50
+		ai_will_do = {
+			base = 100
+		}
+        days_remove = 60
+		fire_only_once = yes
+
+		modifier = {
+			civilian_factory_use = 2
+		}	
+
+		remove_effect = {	
+			601 = {
+				if = {
+					limit = { dam > 0 }
+					increase_state_category_by_one_level = yes
+				}
+				else = {
+					increase_state_category_by_one_level = yes
+					add_extra_state_shared_building_slots = 1
+					custom_effect_tooltip = tooltip_white_line
+					custom_override_tooltip = {
+						add_building_construction = {
+							type = dam
+							level = 1
+							province = 4999
+							instant_build = yes
+						}
+						tooltip = {
+							localization_key = tooltip_add_building_on_victory_point
+							BUILDING = dam
+							NUMBER = 1
+							VP = 4999
+						}
+					}
+				}
+				prioritize_state = yes
+			}
+			if = {
+				limit = { 601 = { dam < 1 } } #separate due to tooltip indentation
+				custom_effect_tooltip = {
+					localization_key = building_state_modifier|dam
+					INDENT = "    "
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
+		}
+	}
+
+	LEP_decision_wengjiang_dam_fix = {
+		icon = GFX_decision_electrify
+        allowed = {
+            tag = LEP
+        }
+		available = {
+			num_of_civilian_factories_available_for_projects > 1
+			has_completed_focus = LEP_public_works_projects
+			owns_state = 800
+			800 = { dam < 1 } 
+		}
+		visible = {
+			has_completed_focus = LEP_public_works_projects
+			has_country_flag = LEP_showcase_industrial_construction_on
+			owns_state = 601
+			800 = { dam < 1 } 
+		}
+
+		highlight_states = {
+			highlight_state_targets = { 
+				state = 800
+			}
+		}
+		
+        cost = 50
+		ai_will_do = {
+			base = 100
+		}
+        days_remove = 60
+		fire_only_once = yes
+
+		modifier = {
+			civilian_factory_use = 2
+		}	
+
+		remove_effect = {	
+			800 = {
+				if = {
+					limit = { dam > 0 }
+					increase_state_category_by_one_level = yes
+				}
+				else = {
+					increase_state_category_by_one_level = yes
+					add_extra_state_shared_building_slots = 1
+					custom_effect_tooltip = tooltip_white_line
+					custom_override_tooltip = {
+						add_building_construction = {
+							type = dam
+							level = 1
+							province = 1120
+							instant_build = yes
+						}
+						tooltip = {
+							localization_key = tooltip_add_building_on_victory_point
+							BUILDING = dam
+							NUMBER = 1
+							VP = 1120
+						}
+					}
+				}
+				prioritize_state = yes
+			}
+			if = {
+				limit = { 800 = { dam < 1 } } #separate due to tooltip indentation
+				custom_effect_tooltip = {
+					localization_key = building_state_modifier|dam
+					INDENT = "    "
+				}
+				custom_effect_tooltip = tooltip_white_line
+			}
 		}
 	}
 
@@ -5654,6 +6596,52 @@ LEP_national_reconstruction_bureau = {
 				add_resource = {
 				   type = chromium
 				    amount = 8
+			    }
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}				
+		}	
+	}
+
+	LEPEXP_panzhihua_steel= {
+		icon = steel
+        allowed = {
+            tag = LEP
+        }
+		visible = {
+			has_completed_focus = LEP_grasp_key_resources
+			has_country_flag = LEP_showcase_industrial_construction_on
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 2
+			1015 = { is_owned_by_ROOT_or_subject = yes } 
+		}
+		cost = 30
+		ai_will_do = {
+			base = 100
+		}
+        days_remove = 30
+		fire_only_once = yes
+		modifier = {
+			civilian_factory_use = 2
+		}
+		remove_effect = {
+			add_tech_bonus = {
+				name = LEPEXP_chuanbian_chromium
+				bonus = 0.8
+				uses = 2
+				category = LEPEXP_panzhihua_steel
+			}	
+			custom_effect_tooltip = tooltip_white_line
+			1015 = {
+				increase_state_category_by_two_levels = yes
+				add_extra_state_shared_building_slots = 2
+				add_resource = {
+				   type = steel
+				    amount = 10
 			    }
 				add_building_construction = {
 					type = infrastructure
