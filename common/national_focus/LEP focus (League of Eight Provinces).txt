@@ -832,7 +832,7 @@ focus_tree = {
 	}
 	focus = {
 		id = LEP_autonomy_outline
-		icon = GFX_goal_constitutional_guarantees
+		icon = GFX_goal_LEP_autonomy_outline
 		cost = 3.00
 		ai_will_do = {
 			factor = 50
@@ -7977,7 +7977,7 @@ focus_tree = {
 	}
 	focus = {
 		id = LEP_expand_foreign_trade
-		icon = GFX_goal_generic_shipyard
+		icon = GFX_goal_LEP_expand_foreign_trade
 		x = 6
 		y = 1
 		relative_position_id = LEP_ministry_of_industry
@@ -8409,7 +8409,7 @@ focus_tree = {
 	}
 	focus = {
 		id = LEP_attract_overseas_chinese_capital
-		icon = GFX_focus_GRE_reevaluating_the_drachma
+		icon = GFX_goal_LEP_attract_overseas_chinese_capital
 		x = -1
 		y = 1
 		relative_position_id = LEP_silk_tea_and_tung_oil_export

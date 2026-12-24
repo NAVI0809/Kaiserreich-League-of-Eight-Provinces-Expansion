@@ -127,7 +127,6 @@ spriteTypes = {
 		name = "GFX_goal_LEP_silk_tea_and_tung_oil_export"
 		texturefile = "gfx/interface/goals/LEP_silk_tea_and_tung_oil_export.png"
 	}
-	#WB fix: 三个海军国策图标（原先缺 GFX 定义，导致显示默认图标）
 	SpriteType = {
 		name = "GFX_goal_LEP_naval_guns_targeting"
 		texturefile = "gfx/interface/goals/LEP_naval_guns_targeting.png"
@@ -139,5 +138,17 @@ spriteTypes = {
 	SpriteType = {
 		name = "GFX_goal_LEP_new_and_young_thought_navy"
 		texturefile = "gfx/interface/goals/LEP_new_and_young_thought_navy.png"
+	}
+	SpriteType = {
+		name = "GFX_goal_LEP_attract_overseas_chinese_capital"
+		texturefile = "gfx/interface/goals/LEP_attract_overseas_chinese_capital.png"
+	}
+	SpriteType = {
+		name = "GFX_goal_LEP_autonomy_outline"
+		texturefile = "gfx/interface/goals/LEP_autonomy_outline.png"
+	}
+	SpriteType = {
+		name = "GFX_goal_LEP_expand_foreign_trade"
+		texturefile = "gfx/interface/goals/LEP_expand_foreign_trade.png"
 	}
 }
